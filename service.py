@@ -4,15 +4,40 @@ from pathlib import Path
 state=None
 REGIONS=engine.R
 
+def expand_roster(s):
+ # Add new entrants without rewriting historical events or existing players.
+ manifest=json.loads(Path('roster_expansion_07.json').read_text(encoding='utf-8'))
+ existing={p['id']:p for p in s['players']}
+ import random, unicodedata
+ def norm(v):
+  return ''.join(c for c in unicodedata.normalize('NFKC',v).lower() if unicodedata.category(c)[0] not in ('P','Z','S') and unicodedata.category(c)!='Cf')
+ names={norm(p['name']) for p in s['players']}
+ for i,entry in enumerate(manifest['players'],1):
+  home=entry['home'];pid=f'{home}-X07-{i:04}'
+  if pid in existing:
+   if existing[pid]['name']!=entry['name'] or existing[pid]['home']!=home:raise ValueError('Roster ID conflict: '+pid)
+   continue
+  if norm(entry['name']) in names:continue
+  rng=random.Random(s['seed']+707000+i)
+  base=rng.uniform(54,76) if 'ASIA ON TOUR' in entry['home_basis'] else rng.uniform(68,84)
+  abilities={k:round(max(40,min(94,base+rng.uniform(-8,8))),2) for k in ai.SKILLS}
+  travel=round(rng.uniform(.08,.34) if 'ASIA ON TOUR' in entry['home_basis'] else rng.uniform(.025,.16),3)
+  p=dict(id=pid,name=entry['name'],home=home,home_basis=entry['home_basis'],real_player=True,source_url=entry['source_url'],aliases=entry.get('aliases',[]),source_event='Roster expansion 0.7',source_team_rank=None,source_partner=None,same_display_name_across_regions=False,duo_id=None,duo_chemistry=round(rng.uniform(65,90),2),abilities=abilities,potential=round(min(99,max(abilities.values())+rng.uniform(4,17)),2),form=0,travel_tendency=travel,total=0,overseas=0,wins=0,events_played=0,weekly=[0]*s['week'],lan=0,vr=0,by_event={},by_region={},joined_week=s['week']+1)
+  p['career']=dict(role='IGL' if abilities['rotation']>=abilities['fighting'] else 'Fragger',ambition=round(rng.uniform(.35,1),3),loyalty=round(rng.uniform(.2,.95),3),work_ethic=round(rng.uniform(.4,1),3),fatigue=0,morale=70,focus='balanced',org=None,contract_until=0,salary=0,salary_total=0,duo_since=s['week'],duo_changes=0,org_changes=0,poor_weeks=0,recent_performance=.5,base_travel=travel,rating_history=[round(ai.rating(p),3)]*(s['week']+1),org_history=[],duo_history=[])
+  s['players'].append(p);existing[pid]=p;names.add(norm(p['name']))
+ s['roster_size']=len(s['players'])
+ s['rules']['roster_expansion_07']='Sourced names; provisional home region; game-only abilities; previous weeks zero padded for new entrants. Existing save history preserved.'
+ return s
+
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);engine.validate(s);ai.validate_careers(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
 def player(p):
- c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],total=p['total'],overseas=p['overseas'],lan=p['lan'],weekly=p['weekly'],rating=round(ai.rating(p),2),role=c['role'],org=c['org'],duo=p['duo_id'],last=p['weekly'][-1] if p['weekly'] else 0,salary=c['salary'],salary_total=c['salary_total'],wins=p['wins'],vr=p['vr'],events_played=p['events_played'],duo_changes=c['duo_changes'],org_changes=c['org_changes'])
+ c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],joined_week=p.get('joined_week',1),total=p['total'],overseas=p['overseas'],lan=p['lan'],weekly=p['weekly'],rating=round(ai.rating(p),2),role=c['role'],org=c['org'],duo=p['duo_id'],last=p['weekly'][-1] if p['weekly'] else 0,salary=c['salary'],salary_total=c['salary_total'],wins=p['wins'],vr=p['vr'],events_played=p['events_played'],duo_changes=c['duo_changes'],org_changes=c['org_changes'])
 def calendar_rules(s):
  # The engine uses 12-week seasons. Major/Reload/LAN dates are fixed in advance().
  schedule={k:list(s['rules']['calendar'][k]) for k in ('victory_br','victory_reload','victory_duo_reload','cash')}
