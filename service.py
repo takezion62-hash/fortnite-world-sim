@@ -29,10 +29,75 @@ def expand_roster(s):
  s['rules']['roster_expansion_07']='Sourced names; provisional home region; game-only abilities; previous weeks zero padded for new entrants. Existing save history preserved.'
  return s
 
+# Real organization names are labels only; all affiliation and contracts are simulated.
+ORG_LABELS = {
+  "EU-Aurora": "Team HavoK",
+  "EU-Vertex": "XP42",
+  "EU-Orbit": "Gentle Mates",
+  "EU-Atlas": "BIG",
+  "EU-Nova": "T1",
+  "EU-Apex": "Lyost Esport",
+  "NAC-Aurora": "XSET",
+  "NAC-Vertex": "Twisted Minds",
+  "NAC-Orbit": "Elite Esports",
+  "NAC-Atlas": "Gen.G Esports",
+  "NAC-Nova": "Dignitas",
+  "NAC-Apex": "Cynapse Esports",
+  "NAW-Aurora": "ONIC",
+  "NAW-Vertex": "JOGO",
+  "NAW-Orbit": "ONEUP ESPORTS",
+  "NAW-Atlas": "Void Esports",
+  "NAW-Nova": "Team Pulsar",
+  "NAW-Apex": "Aurum Esports",
+  "BR-Aurora": "LOUD",
+  "BR-Vertex": "Hero Base",
+  "BR-Orbit": "F4TALITY",
+  "BR-Atlas": "VENLY eSports",
+  "BR-Nova": "Fluxo W7M",
+  "BR-Apex": "SmokeSolid Gaming",
+  "ASIA-Aurora": "ZETA DIVISION",
+  "ASIA-Vertex": "NEXUS",
+  "ASIA-Orbit": "REJECT",
+  "ASIA-Atlas": "Riddle",
+  "ASIA-Nova": "ENTER FORCE.36",
+  "ASIA-Apex": "Crazy Raccoon",
+  "ME-Aurora": "Team Falcons",
+  "ME-Vertex": "AlUla Club",
+  "ME-Orbit": "ROC Esports",
+  "ME-Atlas": "RVL eSports",
+  "ME-Nova": "F2 Esport",
+  "ME-Apex": "21 Esports",
+  "OCE-Aurora": "PWR",
+  "OCE-Vertex": "JFT Esports",
+  "OCE-Orbit": "Hawk Esports",
+  "OCE-Atlas": "Loyal Esports",
+  "OCE-Nova": "DVS Esports",
+  "OCE-Apex": "ZO"
+}
+ORG_REGION_SOURCES = {
+  "EU": "https://fortnitetracker.com/esports?region=EU",
+  "NAC": "https://fortnitetracker.com/esports?region=NAC",
+  "NAW": "https://fortnitetracker.com/events/powerrankings?platform=PC&region=NAW",
+  "BR": "https://fortnitetracker.com/esports?region=BR",
+  "ASIA": "https://fortnitetracker.com/esports?region=ASIA",
+  "ME": "https://fortnitetracker.com/esports?region=ME",
+  "OCE": "https://fortnitetracker.com/esports?region=OCE"
+}
+ORG_EXTRA_SOURCES = {"BR-Aurora":"https://liquipedia.net/fortnite/Portal:Teams/Brazil","BR-Vertex":"https://liquipedia.net/fortnite/Hero_Base","ME-Aurora":"https://fortnite-esports.fandom.com/wiki/Falcons_Esport","ASIA-Apex":"https://fortnitetracker.com/esports","NAC-Apex":"https://fortnitetracker.com/esports","BR-Apex":"https://fortnitetracker.com/esports"}
+def apply_real_org_names(s):
+ for key,o in s['organizations'].items():
+  if key not in ORG_LABELS:continue
+  o['name']=ORG_LABELS[key]
+  o['real_name']=True
+  o['source_url']=ORG_EXTRA_SOURCES.get(key,ORG_REGION_SOURCES[o['region']])
+  o['simulated_affiliation']=True
+ s['rules']['organization_labels']='Real esports organization names used in fictional regional recruitment slots; historical participation does not imply current Fortnite operations, affiliation, endorsement, or actual salary. Existing organization IDs and contracts preserved; historical display names relabeled.'
+ return s
+
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);engine.validate(s);ai.validate_careers(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);engine.validate(s);ai.validate_careers(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
