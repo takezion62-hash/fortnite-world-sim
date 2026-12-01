@@ -1,0 +1,90 @@
+"""Fictional autonomous career layer. No simulated behavior describes real people."""
+import random, math, statistics, copy
+from collections import defaultdict, Counter
+REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
+SKILLS=('fighting','rotation','endgame','consistency','adaptability')
+ORG_NAMES=('Aurora','Vertex','Orbit','Atlas','Nova','Apex')
+def clamp(x,a,b):return max(a,min(b,x))
+def rating(p):return sum(p['abilities'][k]*v for k,v in zip(SKILLS,(.29,.27,.23,.15,.06)))
+def migrate(s):
+ assert s['version']=='0.4' and s['week']==0 and len(s['players'])==1068 and all(p['total']==0 for p in s['players'])
+ s=copy.deepcopy(s);s['version']='0.5';s['news']=[];s['organizations']={f'{r}-{n}':{'name':f'{n} {r} (SIM)','region':r,'capacity':8,'weekly_budget':16000} for r in REGIONS for n in ORG_NAMES}
+ rng=random.Random(s['seed']+505)
+ for p in s['players']:
+  a=p['abilities'];p['career']={'role':'IGL' if a['rotation']+rng.uniform(-8,8)>a['fighting'] else 'Fragger','ambition':round(rng.uniform(.35,1),3),'loyalty':round(rng.uniform(.2,.95),3),'work_ethic':round(rng.uniform(.4,1),3),'fatigue':round(rng.uniform(0,12),2),'morale':70,'focus':'balanced','org':None,'contract_until':0,'salary':0,'salary_total':0,'duo_since':0,'duo_changes':0,'org_changes':0,'poor_weeks':0,'recent_performance':.5,'base_travel':p['travel_tendency'],'rating_history':[round(rating(p),3)],'org_history':[],'duo_history':[]}
+ s['rules']['career_ai']='seeded weekly training, recovery, morale, results-driven duo decisions, fictional organizations; qualified duos locked until LAN; no home-region changes; salary separate from prize money'
+ return s
+
+def tick(s,w):
+ rng=random.Random(s['seed']+700001*w);ps={p['id']:p for p in s['players']};news=[];sw=(w-1)%12+1
+ def log(kind,ids,**kwargs):news.append(dict(week=w,kind=kind,players=ids,**kwargs))
+ locked={i for t in s['world_slots'] for i in t} if sw!=1 else set()
+ # Prior-week results drive morale, training and pair choices; qualifying together matters.
+ perf=defaultdict(list);work=Counter();pair_perf=defaultdict(list)
+ if s['weeks']:
+  for e in s['weeks'][-1]['events']:
+   for t in e['entrants']:
+    for i in t:work[i]+=1
+   q={tuple(x['players']):x for x in e['qualifier']};f={tuple(x['players']):x for x in e['results']}
+   for t0 in e['entrants']:
+    t=tuple(t0);x=f.get(t);y=q.get(t)
+    score=(.55+.45*(1-(x['rank']-1)/max(1,len(f)-1))) if x else (.55*(1-(y['rank']-1)/max(1,len(q)-1))) if y else .1
+    for i in t:perf[i].append(score)
+    if len(t)==2 and e['kind']!='world':pair_perf[frozenset(t)].append(score)
+ for p in ps.values():
+  c=p['career'];prev=statistics.mean(perf[p['id']]) if perf[p['id']] else .5;c['recent_performance']=round(.65*c['recent_performance']+.35*prev,3);c['poor_weeks']=c['poor_weeks']+1 if c['recent_performance']<.46 else 0
+  c['morale']=round(clamp(c['morale']*.8+(45+45*prev)*.2+rng.gauss(0,2),0,100),2)
+  c['fatigue']=round(clamp(c['fatigue']+work[p['id']]*2.3-9,0,100),2)
+  old=rating(p);a=p['abilities'];focus='recovery' if c['fatigue']>28 else min(SKILLS,key=lambda k:a[k]+rng.uniform(-5,5));c['focus']=focus
+  if focus=='recovery':c['fatigue']=max(0,c['fatigue']-19)
+  else:c['fatigue']=min(100,c['fatigue']+4)
+  for k in SKILLS:
+   gain=(.035+.10*c['work_ethic']+.003*(p['potential']-a[k]))*(1-c['fatigue']/140)
+   if k==focus:gain+=.16
+   if focus=='recovery':gain*=.25
+   a[k]=round(clamp(a[k]+gain+rng.gauss(0,.18),40,99),2)
+  p['form']=round(clamp(p['form']*.55+rng.gauss(0,2.8)+(c['morale']-70)*.035-c['fatigue']*.045,-8,8),2)
+  p['travel_tendency']=round(clamp(c['base_travel']*(.7+.6*c['ambition'])*(1-c['fatigue']/110)*(1.2-.4*c['recent_performance']),.01,.8),3)
+  c['rating_history'].append(round(rating(p),3))
+ # Split mutually, protect global slots and minimum competitive field by re-pairing same week.
+ for p in list(ps.values()):
+  i=p['id'];j=p['duo_id'];c=p['career']
+  if not j or i>j:continue
+  q=ps[j];d=q['career'];pair=pair_perf[frozenset((i,j))];observed=statistics.mean(pair) if pair else .6
+  target=65+25*observed+ (5 if c['role']!=d['role'] else -3);chem=round(clamp(.85*p['duo_chemistry']+.15*target+rng.gauss(0,1.8),35,99),2);p['duo_chemistry']=q['duo_chemistry']=chem
+  if i in locked or j in locked or w-max(c['duo_since'],d['duo_since'])<4:continue
+  mismatch=abs(rating(p)-rating(q));prob=clamp(.012+max(0,80-chem)*.004+max(0,.65-observed)*.2+max(0,mismatch-8)*.004+(c['poor_weeks']+d['poor_weeks'])*.009,0,.27)*(1-.55*statistics.mean([c['loyalty'],d['loyalty']]))
+  if rng.random()<prob*.43:
+   for x,other in [(p,j),(q,i)]:x['duo_id']=None;x['career']['duo_changes']+=1;x['career']['duo_history'].append({'week':w,'action':'split','partner':other})
+   log('split',[i,j],chemistry=chem,reason='performance/chemistry model')
+ for r in REGIONS:
+  pool=[p for p in ps.values() if p['home']==r and not p['duo_id'] and p['id'] not in locked];rng.shuffle(pool);pool.sort(key=rating,reverse=True)
+  while len(pool)>1:
+   p=pool.pop(0);c=p['career'];q=max(pool,key=lambda x: -abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
+   for x,other in [(p,j),(q,i)]:x['duo_id']=other;x['duo_chemistry']=chem;x['career']['duo_since']=w;x['career']['duo_history'].append({'week':w,'action':'join','partner':other})
+   log('duo',[i,j],chemistry=chem)
+ # Fictional organizations scout in-region and make bounded contracts. Prize money untouched.
+ for p in ps.values():
+  c=p['career']
+  if c['org'] and c['contract_until']<w:
+   old=c['org'];c['org']=None;c['salary']=0;c['org_history'].append({'week':w,'action':'expire','org':old});log('contract_end',[p['id']],org=old)
+ for r in REGIONS:
+  agents=[p for p in ps.values() if p['home']==r and not p['career']['org']];rng.shuffle(agents);agents.sort(key=lambda p:rating(p)+12*p['career']['recent_performance']+rng.gauss(0,4),reverse=True)
+  orgs=[(k,o) for k,o in s['organizations'].items() if o['region']==r];rng.shuffle(orgs)
+  for k,o in orgs:
+   members=[p for p in ps.values() if p['career']['org']==k];budget=o['weekly_budget']-sum(p['career']['salary'] for p in members);slots=o['capacity']-len(members)
+   for _ in range(min(slots,2 if w>1 else 6)):
+    if not agents:break
+    p=agents[0];c=p['career'];pay=int(clamp(250+(rating(p)-55)*35+c['recent_performance']*350,250,2200)//25*25)
+    if pay>budget:break
+    agents.pop(0);old=next((h['org'] for h in reversed(c['org_history']) if h['action']=='expire'),None);c['org']=k;c['salary']=pay;c['contract_until']=w+rng.choice([7,11,15]);c['org_changes']+=int(old is not None and old!=k);c['org_history'].append({'week':w,'action':'sign','org':k,'previous':old});budget-=pay;log('transfer' if old and old!=k else 'renew' if old==k else 'sign',[p['id']],org=k,previous=old,salary=pay,until=c['contract_until'])
+ for p in ps.values():p['career']['salary_total']+=p['career']['salary']
+ s['news'].extend(news);return news
+
+def validate_careers(s):
+ ps={p['id']:p for p in s['players']};assert all(len(p['career']['rating_history'])==s['week']+1 for p in ps.values())
+ for k,o in s['organizations'].items():
+  m=[p for p in ps.values() if p['career']['org']==k];assert len(m)<=o['capacity'] and sum(p['career']['salary'] for p in m)<=o['weekly_budget'];assert all(p['home']==o['region'] for p in m)
+ assert len({i for t in s['world_slots'] for i in t})==2*len(s['world_slots'])
+ for p in ps.values():
+  c=p['career'];assert 0<=c['fatigue']<=100 and 0<=c['morale']<=100 and c['salary_total']>=0;assert c['org'] in s['organizations'] or c['org'] is None
