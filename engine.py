@@ -1,0 +1,182 @@
+"""Offline fictional competitive simulator v0.4. python ... SAVE --weeks 1 --out NEXT.json"""
+import argparse, json, random, math, statistics, copy
+import ai
+from collections import Counter, defaultdict
+from pathlib import Path
+R=('EU','NAC','NAW','BR','ASIA','ME','OCE'); ORDER=('OCE','ASIA','ME','EU','BR','NAC','NAW')
+small=[16000,12000,8000,6000,4000,2000,1800,1600,1400,1200]+[1000]*10+[500]*10+[400]*10+[200]*10
+mid=[30000,15000,10000,8000,6000,5000,4000,3500,3000,2500]+[2000]*10+[1500]*10+[1000]*10+[500]*10
+major={r:small if r in ('ASIA','ME','OCE') else mid for r in R}
+major.update(EU=[120000,80000,60000,50000,40000,30000,25000,20000,18000,16000,14000,12000,10000,8000,6000,5500,5000,4500,4000,3500]+[3000]*10+[2000]*10+[1000]*10,NAC=[100000,50000,40000,30000,25000,20000,16000,14000,12000,10000,9000,8000,7000,6000,5000,4500,4000,3500,3000,2500]+[2000]*10+[1500]*10+[750]*10)
+major={r:[v//2 for v in vals] for r,vals in major.items()}
+cash={r:([2400,1200,800,680,520]+[320]*5+[160]*5) if r in ('ASIA','ME','OCE') else ([3000,1800,1200,1020,780]+[480]*5+[240]*5+[120]*5) for r in R}
+cash.update(EU=[8000,4800,3200,2240,1760]+[1280]*5+[640]*5+[320]*5+[160]*5,NAC=[5000,3000,2000,1400,1100]+[800]*5+[400]*5+[200]*5+[100]*5)
+reload={r:[7000,4000,3000,2000,1500,1250,1000,750,500,400]+[300]*10+[200]*20 for r in R}
+reload.update(EU=[60000,40000,25000,15000,12500,10000,9000,8000,6000,5000,4000,3000,2500,2000,1500]+[1250]*5+[1000]*5+[750]*15,NAC=[50000,30000,20000,10000,8000,6000,5000,4000,3000,2500,2000,1750,1500,1250,1000]+[750]*5+[500]*5+[400]*15,BR=[15000,10000,7500,5000,4000,3000,2000,1500,1000,750]+[500]*10+[300]*20,NAW=[12500,8000,6000,4000,3000,2000,1500,1250,1000,750]+[500]*10+[300]*20)
+world=[200000,120000,80000,60000,50000,40000,35000,30000,25000,20000,19000,18000,17000,16000,15000,14000,13000,12000,11000,10000]+[9000]*5+[8000]*5+[7000]*5+[6000]*5+[5000]*5+[4000]*5
+BR=[60,53,49]+list(range(47,0,-1)); FN=[65,56,52,48,44,40]+list(range(38,0,-2)); RE=[60,54,50,46,43,40,37,34,31,28,25,23,21,19,17,15]+list(range(14,0,-1))
+SOURCES={'major':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-championship-series-fncs-2026-official-rules?region=NAC','victory':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-victory-cups-chapter-7-season-4-official-rules?region=NAC','cash':'https://www.fortnite.com/news/fortnite-solo-cash-cups-chapter-6-season-2-official-rules?lang=en-US','reload':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-championship-series-fncs-solos-reload-2026-official-rules?region=NAC','world':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-global-championship-2026-official-rules?region=NAC'}
+QUOTAS={r:9 if r=='EU' else 6 if r=='NAC' else 2 for r in R}
+CAPS={'victory_br':dict(zip(R,[80,65,40,40,40,40,40])),'victory_reload':dict(zip(R,[64,48,32,32,32,32,32])),'victory_duo_reload':dict(zip(R,[32,24,16,16,16,16,16])),'cash':{r:60 for r in R}}
+OFFICIAL={'victory_br':dict(zip(R,[4000,2000,800,800,800,800,800])),'victory_reload':dict(zip(R,[1600,800,320,320,320,320,320])),'victory_duo_reload':dict(zip(R,[300,300,120,120,120,120,120])),'cash':{r:600 for r in R}}
+def rating(p):
+ a=p['abilities'];return sum(a[k]*v for k,v in zip(('fighting','rotation','endgame','consistency','adaptability'),(.29,.27,.23,.15,.06)))
+def migrate(s):
+ assert s['version']=='0.2' and s['week']==0 and len(s['players'])==700 and all(p['total']==0 for p in s['players'])
+ s=copy.deepcopy(s);s['version']='0.3';s.pop('region_pools',None);s.pop('prize_percentages',None)
+ s['rules'].update({'prize_rules':'official historical tables; mixed-year fantasy calendar','competition_model':'per-match stochastic placement/elimination model, compressed tracked-only qualification','season_weeks':12,'sources':SOURCES,'calendar':{'victory_br':list(range(1,13)),'victory_reload':[1,3,5,7,9,11],'victory_duo_reload':[2,4,6,8,10,12],'cash':[1,3,5,7,9,11],'major':[4,8],'reload':[10],'world':[12]},'official_qualifier_caps':OFFICIAL,'sim_qualifier_caps':CAPS,'major_qualification':'50 home duos directly seeded; no heats until roster expands','world_qualification':'9 EU,6 NAC,2 each other region per Major; already qualified skip to next rank; adapted format','away':'up to one extra region per open cup; fatigue; no FNCS travel; LAN separate','reload_qualifier':'compressed single preliminary stage top 40; no heats/LCQ','reload_victory_scoring':'proxy FNCS Reload placement and 2 per elimination; actual in-game not verified'})
+ for k in ['solo_event_per_region_per_week','duo_event_weeks','duo_pool_multiplier']:s['rules'].pop(k,None)
+ s['prize_each_tables']={'major':major,'cash':cash,'reload':reload,'world':{'LAN':world}};s['world_slots']=[]
+ for p in s['players']:p.update(lan=0,vr=0,by_event={},by_region={})
+ return s
+
+def chunks(a,n,rng):
+ a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
+
+def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None):
+ rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
+ for m in range(matches):
+  for li,lobby in enumerate(chunks(teams,cap,rng),1):
+   def strength(t):
+    return statistics.mean(rating(ps[i])+ps[i]['form']-(0 if r=='LAN' or ps[i]['home']==r else 9*(1-ps[i]['abilities']['adaptability']/160))-(fatigue or {}).get(i,0)*1.7 for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
+   strengths={t:strength(t) for t in lobby};ordered=sorted(lobby,key=lambda t:strengths[t]+rng.gauss(0,13),reverse=True)
+   # Allocate finite elimination budget; eliminated teams cannot get more than player slots removed in lobby (Reload is a proxy).
+   weights=[math.exp((strengths[t]-75)/21)*(1.6-(i/max(1,len(ordered)))*.8) for i,t in enumerate(ordered)]
+   kills=Counter(rng.choices(ordered,weights=weights,k=(len(ordered)-1)*len(ordered[0])))
+   for i,t in enumerate(ordered,1):
+    x=rows[t];v=int(i==1);k=kills[t];pt=v if mode=='vr' else (table[i-1] if i<=len(table) else 0)+k*kp
+    x['points']+=pt;x['kills']+=k;x['vr']+=v;x['placement_sum']+=i;x['matches'].append([m+1,li,i,k,pt])
+ result=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
+ for i,x in enumerate(result,1):x['rank']=i
+ return result
+
+def knockout(teams,ps,r,rng,games,kp):
+    # One fixed lobby, qualified winners are removed immediately; retain full per-match records.
+    active=list(teams);rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams};winners=[]
+    for m in range(1,games+1):
+        result=simulate(active,ps,r,rng,1,50,FN,kp)
+        winner=next(tuple(x['players']) for x in result if x['vr']);winners.append(winner)
+        for x in result:
+            t=tuple(x['players']);row=rows[t];_,li,pl,k,pt=x['matches'][0];pt=1000 if pl==1 else pt
+            row['points']+=pt;row['kills']+=k;row['vr']+=int(pl==1);row['placement_sum']+=pl;row['matches'].append([m,li,pl,k,pt])
+        active.remove(winner)
+    ordered=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum']/len(x['matches']),x['players']))
+    for rank,x in enumerate(ordered,1):x['rank']=rank
+    return ordered,winners
+
+def major_path(teams,ps,r,rng):
+    big=r in ('EU','NAC');groups=3 if big else 2;slots=10 if big else 18;last=5 if big else 4
+    # Preserve real qualification quotas, compress field size; keep some teams outside heats.
+    heat_count=min(groups*50, max(groups*(5+slots+1),int(len(teams)*.85)//groups*groups))
+    assert heat_count<=len(teams) and len(teams)>=50
+    q=simulate(teams,ps,r,rng,22,50,FN,2);seed=[[] for _ in range(groups)]
+    for idx,x in enumerate(q[:heat_count]):
+        k=idx%groups;g=k if (idx//groups)%2==0 else groups-1-k;seed[g].append(tuple(x['players']))
+    heats=[];qualified=[]
+    for idx,ts in enumerate(seed,1):
+        res,vr=knockout(ts,ps,r,rng,5,3);points=[tuple(x['players']) for x in res if not x['vr']][:slots];qualified+=vr+points
+        heats.append({'heat':idx,'results':res,'vr_qualified':[list(t) for t in vr],'points_qualified':[list(t) for t in points]})
+    remaining=[t for t in teams if t not in set(qualified)];lcq=simulate(remaining,ps,r,rng,11,50,FN,1)
+    lcl,vr=knockout([tuple(x['players']) for x in lcq[:50]],ps,r,rng,last,0);qualified+=vr
+    assert len(set(qualified))==len(qualified)==50
+    final=simulate(qualified,ps,r,rng,12,50,FN,4)
+    return q,{'heats':heats,'lcq':lcq,'lcl':lcl,'lcl_qualified':[list(t) for t in vr],'play_in_cutoff':heat_count},final
+
+def validate_major(e):
+    st=e['stages'];r=e['region'];big=r in ('EU','NAC');groups=3 if big else 2;slots=10 if big else 18;last=5 if big else 4
+    def ids(rows):return {tuple(x['players']) for x in rows}
+    def check_rows(rows,kp,games,knock=False):
+        for rank,x in enumerate(rows,1):
+            ms=x['matches'];assert x['rank']==rank and len(ms)<=games and len(ms)>0
+            assert x['vr']==sum(m[2]==1 for m in ms) and x['kills']==sum(m[3] for m in ms) and x['points']==sum(m[4] for m in ms)
+            for m in ms:assert m[4]==(1000 if knock and m[2]==1 else (FN[m[2]-1] if m[2]<=len(FN) else 0)+m[3]*kp)
+            if knock:assert x['vr']<=1 and (not x['vr'] or ms[-1][2]==1)
+            else:assert len(ms)==games
+    ent={tuple(t) for t in e['entrants']};assert ids(e['qualifier'])==ent;check_rows(e['qualifier'],2,22)
+    seed=set();qualified=set();assert len(st['heats'])==groups
+    for h in st['heats']:
+        rows=h['results'];hs=ids(rows);assert not seed&hs;seed|=hs;check_rows(rows,3,5,True)
+        vr={tuple(t) for t in h['vr_qualified']};points={tuple(t) for t in h['points_qualified']};assert len(vr)==5 and len(points)==slots and vr=={tuple(x['players']) for x in rows if x['vr']} and points==ids([x for x in rows if not x['vr']][:slots]);qualified|=vr|points
+    assert seed==ids(e['qualifier'][:st['play_in_cutoff']]);assert ids(st['lcq'])==ent-qualified;check_rows(st['lcq'],1,11)
+    assert ids(st['lcl'])==ids(st['lcq'][:50]);check_rows(st['lcl'],0,last,True);vr={tuple(t) for t in st['lcl_qualified']};assert len(vr)==last and vr=={tuple(x['players']) for x in st['lcl'] if x['vr']};qualified|=vr
+    assert len(qualified)==50 and ids(e['results'])==qualified;check_rows(e['results'],4,12)
+
+def advance(s,weeks):
+ assert s['version']=='0.5';ps={p['id']:p for p in s['players']}
+ for _ in range(weeks):
+  w=s['week']+1;season=(w-1)//12+1;sw=(w-1)%12+1;rng=random.Random(s['seed']+104729*w);events=[]
+  if sw==1:s['world_slots']=[]
+  ai.tick(s,w)
+  for p in ps.values():p['weekly'].append(0)
+  home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in R};duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in R}
+  def record(kind,r,entrants,qual,fin,prizes=None):
+   n=len(entrants[0]);paid=0;final_ids={tuple(x['players']) for x in fin}
+   for x in fin:
+    money=100*x['vr'] if kind.startswith('victory') else prizes[x['rank']-1] if x['rank']<=len(prizes) else 0
+    x['prize_each']=money;x['team_prize']=money*n;paid+=money*n
+    for pid in x['players']:
+     p=ps[pid];p['total']+=money;p['weekly'][-1]+=money;p['vr']+=x['vr'];p['wins']+=int(x['rank']==1 and not kind.startswith('victory'))
+     p['by_event'][kind]=p['by_event'].get(kind,0)+money;p['by_region'][r]=p['by_region'].get(r,0)+money
+     if r=='LAN':p['lan']+=money
+     elif p['home']!=r:p['overseas']+=money
+   for t in entrants:
+    for pid in t:ps[pid]['events_played']+=1
+   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format='solo' if n==1 else 'duo',entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid))
+  def open_cup(kind):
+   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned={r:list(src[r]) for r in R};fatigue=Counter()
+   for r in R:
+    for t in src[r]:
+     if rng.random()<statistics.mean(ps[i]['travel_tendency'] for i in t):
+      dest=rng.choice([x for x in R if x!=r]);assigned[dest].append(t)
+   for r in ORDER:
+    ents=assigned[r];cap=20 if duo else 40 if rel else 100;table=RE if rel else BR
+    q=simulate(ents,ps,r,rng,8 if kind!='cash' else 10,cap,table,2,fatigue=fatigue)
+    finals=[tuple(x['players']) for x in q[:CAPS[kind][r]]];f=simulate(finals,ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
+    record(kind,r,ents,q,f,cash[r] if kind=='cash' else None)
+    for t in ents:
+     for i in t:fatigue[i]+=1
+  for kind in ('victory_br','victory_reload','victory_duo_reload','cash'):
+   if sw in s['rules']['calendar'][kind]:open_cup(kind)
+  if sw in (4,8):
+   already={tuple(t) for t in s['world_slots']}
+   for r in R:
+    q,stages,f=major_path(duos[r],ps,r,rng);record('major',r,duos[r],q,f,major[r]);events[-1]['stages']=stages;new=[tuple(x['players']) for x in f if tuple(x['players']) not in already][:QUOTAS[r]];s['world_slots'] += [list(t) for t in new]
+  if sw==10:
+   for r in R:
+    q=simulate(home[r],ps,r,rng,12,40,RE,2);f=simulate([tuple(x['players']) for x in q[:40]],ps,r,rng,10,40,RE,5);record('reload',r,home[r],q,f,reload[r])
+  if sw==12:
+   assert len(s['world_slots'])==50;ents=[tuple(t) for t in s['world_slots']];f=simulate(ents,ps,'LAN',rng,12,50,FN,4);record('world','LAN',ents,[],f,world)
+  s.update(week=w,season=season,week_in_season=sw);s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=events))
+ validate(s);ai.validate_careers(s);return s
+
+def validate(s):
+ ps={p['id']:p for p in s['players']};assert len(ps)==len(s['players'])==s['roster_size'] and s['week']==len(s['weeks']);tot=Counter();away=Counter();lan=Counter();wt=Counter();vr=Counter();wins=Counter();appear=Counter();bykind=defaultdict(Counter);byregion=defaultdict(Counter);eventids=set()
+ for w in s['weeks']:
+  for e in w['events']:
+   assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n=1 if e['format']=='solo' else 2;ent={tuple(t) for t in e['entrants']};seen=set();payout=0
+   assert len(ent)==len(e['entrants']) and len({i for t in ent for i in t})==len(ent)*n
+   for t in ent:
+    for i in t:appear[i]+=1;assert i in ps
+    if kind in ('major','reload'):assert all(ps[i]['home']==r for i in t)
+   if kind=='major':
+    validate_major(e)
+   elif e['qualifier']:
+    assert {tuple(x['players']) for x in e['qualifier']}==ent
+    limit=40 if kind=='reload' else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+   for rank,x in enumerate(e['results'],1):
+    t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
+    assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
+    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=100*x['vr'] if kind.startswith('victory') else table[rank-1] if rank<=len(table) else 0
+    assert x['prize_each']==money and x['team_prize']==n*money;payout+=n*money
+    for i in t:
+     tot[i]+=money;wt[i,w['week']]+=money;vr[i]+=x['vr'];wins[i]+=int(rank==1 and not kind.startswith('victory'));bykind[i][kind]+=money;byregion[i][r]+=money
+     if r=='LAN':lan[i]+=money
+     elif ps[i]['home']!=r:away[i]+=money
+   assert payout==e['pool']
+ for i,p in ps.items():
+  assert (p['total'],p['overseas'],p['lan'],p['vr'],p['wins'],p['events_played'])==(tot[i],away[i],lan[i],vr[i],wins[i],appear[i]);assert p['weekly']==[wt[i,w] for w in range(1,s['week']+1)];assert p['by_event']==dict(bykind[i]) and p['by_region']==dict(byregion[i]);assert p['duo_id'] is None or (ps[p['duo_id']]['duo_id']==i and ps[p['duo_id']]['home']==p['home'])
+ return dict(players=len(ps),weeks=s['week'],events=len(eventids),total=sum(tot.values()),overseas=sum(away.values()),lan=sum(lan.values()),earners=sum(v>0 for v in tot.values()))
+def main():
+ p=argparse.ArgumentParser();p.add_argument('save',type=Path);p.add_argument('--weeks',type=int,default=0);p.add_argument('--out',type=Path);a=p.parse_args();assert a.weeks>=0;s=json.loads(a.save.read_text());validate(s);advance(s,a.weeks);print(validate(s));print([(x['name'],x['home'],x['total']) for x in sorted(s['players'],key=lambda x:-x['total'])[:10]]);
+ if a.out:a.out.write_text(json.dumps(s,ensure_ascii=False,separators=(',',':')))
+if __name__=='__main__':main()
