@@ -44,7 +44,7 @@ def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None):
    weights=[math.exp((strengths[t]-75)/21)*(1.6-(i/max(1,len(ordered)))*.8) for i,t in enumerate(ordered)]
    kills=Counter(rng.choices(ordered,weights=weights,k=(len(ordered)-1)*len(ordered[0])))
    for i,t in enumerate(ordered,1):
-    x=rows[t];v=int(i==1);k=kills[t];pt=v if mode=='vr' else (table[i-1] if i<=len(table) else 0)+k*kp
+    x=rows[t];v=int(i==1);k=kills[t];pt=100*v if mode=='vr100' else v if mode=='vr' else (table[i-1] if i<=len(table) else 0)+k*kp
     x['points']+=pt;x['kills']+=k;x['vr']+=v;x['placement_sum']+=i;x['matches'].append([m+1,li,i,k,pt])
  result=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
  for i,x in enumerate(result,1):x['rank']=i
@@ -101,6 +101,92 @@ def validate_major(e):
     assert ids(st['lcl'])==ids(st['lcq'][:50]);check_rows(st['lcl'],0,last,True);vr={tuple(t) for t in st['lcl_qualified']};assert len(vr)==last and vr=={tuple(x['players']) for x in st['lcl'] if x['vr']};qualified|=vr
     assert len(qualified)==50 and ids(e['results'])==qualified;check_rows(e['results'],4,12)
 
+# v0.9: compressed fictional league and additional tournament calendar.
+DIV_WEEKS=(1,2,5,6,9,10)
+PRACTICE_WEEKS=(3,7,11)
+PERF_WEEKS=(2,6,10,11)
+EXTRA_KINDS=('division1','division2','division3','practice','performance')
+PRACTICE_PTS=[65,56,52,48,44]+list(range(40,0,-2))
+practice_small=[500,250,125,100,75]+[50]*15
+practice_mid=[750,500,250,150,100]+[75]*5+[50]*10
+practice={r:practice_mid if r in ('NAW','BR') else practice_small for r in R}
+practice.update(EU=[2500,1250,625,500,375]+[250]*2+[200]*3+[150]*10+[100]*20,NAC=[1500,750,450,300,225]+[188]*2+[150]*3+[113]*10+[75]*20)
+def prepare_extra(s):
+ if 'extra_start_week' not in s:
+  s['extra_start_week']=s['week']+1
+ s['prize_each_tables']['practice']=practice
+ for r in R:
+  players=sorted((p for p in s['players'] if p['home']==r),key=lambda p:(-rating(p),p['id']))
+  for i,p in enumerate(players):
+   p.setdefault('division',1 if i<max(100,int(len(players)*.4)) else 2 if i<max(100,int(len(players)*.4))+(len(players)-max(100,int(len(players)*.4)))//2 else 3)
+ s['rules']['extra_events']='Game-adapted Division 1/2/3, weekly promotion/relegation, Practice, Performance Evaluation; historic prizes approximate rounded dollar tables; new events begin at extra_start_week, no retroactive results.'
+ return s
+def extra_schedule():
+ return dict(division1=list(DIV_WEEKS),division2=list(DIV_WEEKS),division3=list(DIV_WEEKS),practice=list(PRACTICE_WEEKS),performance=list(PERF_WEEKS))
+def event_money(kind,x,prizes):
+ if kind=='performance':return 400*x['vr']
+ if kind.startswith('victory'):return 100*x['vr']
+ return prizes[x['rank']-1] if x['rank']<=len(prizes) else 0
+def division_groups(teams,ps):
+ # Rebuild balanced tiers around persistent individual qualification when partners change.
+ ordered=sorted(teams,key=lambda t:(max(ps[i]['division'] for i in t),-statistics.mean(rating(ps[i]) for i in t),t))
+ n=len(ordered);d1=min(n-12,max(60,int(n*.4))) if n>=15 else max(1,n-2)
+ d2=(n-d1)//2
+ groups=[ordered[:d1],ordered[d1:d1+d2],ordered[d1+d2:]]
+ for level,ts in enumerate(groups,1):
+  for t in ts:
+   for i in t:ps[i]['division']=level
+ return groups
+def run_extras(s,w,sw,ps,duos,home,record,events):
+ if w<s.get('extra_start_week',10**12):return
+ # Separate RNG: existing event outcomes are not perturbed by extra event simulation.
+ rng=random.Random(s['seed']+900019*w)
+ groups={}
+ if sw in DIV_WEEKS or sw in PRACTICE_WEEKS:
+  groups={r:division_groups(duos[r],ps) for r in R}
+ if sw in DIV_WEEKS:
+  for r in R:
+   rows=[simulate(ts,ps,r,rng,8,50,FN,2) for ts in groups[r]]
+   # Swap equal numbers across adjacent divisions; never move the same middle team twice.
+   a=min(max(1,len(rows[1])//5),len(rows[0])//4,len(rows[1])//2)
+   b=min(max(1,len(rows[2])//5),len(rows[2]),max(0,len(rows[1])-a),len(rows[1])//2)
+   for level,rs in enumerate(rows,1):
+    for idx,x in enumerate(rs):
+     new=level
+     if level==1 and a and idx>=len(rs)-a:new=2
+     elif level==2:
+      if idx<a:new=1
+      elif b and idx>=len(rs)-b:new=3
+     elif level==3 and idx<b:new=2
+     x['division_before']=level;x['division_after']=new
+     for i in x['players']:ps[i]['division']=new
+    record('division'+str(level),r,groups[r][level-1],[],rs,[])
+    events[-1]['division_movements']={'promoted':sum(x['division_after']<level for x in rs),'relegated':sum(x['division_after']>level for x in rs)}
+ def assign(src):
+  assigned={r:list(src[r]) for r in R}
+  for r in R:
+   for t in src[r]:
+    if rng.random()<statistics.mean(ps[i]['travel_tendency'] for i in t):
+     assigned[rng.choice([x for x in R if x!=r])].append(t)
+  return assigned
+ if sw in PRACTICE_WEEKS:
+  assigned=assign({r:groups[r][0] for r in R})
+  for r in ORDER:
+   ts=assigned[r];q=simulate(ts,ps,r,rng,8,50,FN,2)
+   f=simulate([tuple(x['players']) for x in q[:50]],ps,r,rng,6,50,PRACTICE_PTS,4)
+   record('practice',r,ts,q,f,practice[r])
+ if sw in PERF_WEEKS:
+  trios={}
+  for r in R:
+   ids=[t[0] for t in home[r]]
+   ids.sort(key=lambda i:rating(ps[i])+rng.uniform(-18,18),reverse=True)
+   trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
+  assigned=assign(trios)
+  for r in ORDER:
+   ts=assigned[r];q=simulate(ts,ps,r,rng,8,33,FN,2)
+   f=simulate([tuple(x['players']) for x in q[:26]],ps,r,rng,4,33,FN,0,mode='vr100')
+   record('performance',r,ts,q,f,[])
+
 def advance(s,weeks):
  assert s['version']=='0.5';ps={p['id']:p for p in s['players']}
  for _ in range(weeks):
@@ -112,7 +198,7 @@ def advance(s,weeks):
   def record(kind,r,entrants,qual,fin,prizes=None):
    n=len(entrants[0]);paid=0;final_ids={tuple(x['players']) for x in fin}
    for x in fin:
-    money=100*x['vr'] if kind.startswith('victory') else prizes[x['rank']-1] if x['rank']<=len(prizes) else 0
+    money=event_money(kind,x,prizes or [])
     x['prize_each']=money;x['team_prize']=money*n;paid+=money*n
     for pid in x['players']:
      p=ps[pid];p['total']+=money;p['weekly'][-1]+=money;p['vr']+=x['vr'];p['wins']+=int(x['rank']==1 and not kind.startswith('victory'))
@@ -121,7 +207,7 @@ def advance(s,weeks):
      elif p['home']!=r:p['overseas']+=money
    for t in entrants:
     for pid in t:ps[pid]['events_played']+=1
-   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format='solo' if n==1 else 'duo',entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid))
+   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[n],entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid))
   def open_cup(kind):
    duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned={r:list(src[r]) for r in R};fatigue=Counter()
    for r in R:
@@ -146,6 +232,7 @@ def advance(s,weeks):
     q=simulate(home[r],ps,r,rng,12,40,RE,2);f=simulate([tuple(x['players']) for x in q[:40]],ps,r,rng,10,40,RE,5);record('reload',r,home[r],q,f,reload[r])
   if sw==12:
    assert len(s['world_slots'])==50;ents=[tuple(t) for t in s['world_slots']];f=simulate(ents,ps,'LAN',rng,12,50,FN,4);record('world','LAN',ents,[],f,world)
+  run_extras(s,w,sw,ps,duos,home,record,events)
   s.update(week=w,season=season,week_in_season=sw);s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=events))
  validate(s);ai.validate_careers(s);return s
 
@@ -153,26 +240,30 @@ def validate(s):
  ps={p['id']:p for p in s['players']};assert len(ps)==len(s['players'])==s['roster_size'] and s['week']==len(s['weeks']);tot=Counter();away=Counter();lan=Counter();wt=Counter();vr=Counter();wins=Counter();appear=Counter();bykind=defaultdict(Counter);byregion=defaultdict(Counter);eventids=set()
  for w in s['weeks']:
   for e in w['events']:
-   assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n=1 if e['format']=='solo' else 2;ent={tuple(t) for t in e['entrants']};seen=set();payout=0
+   assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n={'solo':1,'duo':2,'trio':3}[e['format']];ent={tuple(t) for t in e['entrants']};seen=set();payout=0
    assert len(ent)==len(e['entrants']) and len({i for t in ent for i in t})==len(ent)*n
    for t in ent:
     for i in t:appear[i]+=1;assert i in ps
-    if kind in ('major','reload'):assert all(ps[i]['home']==r for i in t)
+    if kind in ('major','reload','division1','division2','division3'):assert all(ps[i]['home']==r for i in t)
    if kind=='major':
     validate_major(e)
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
-    limit=40 if kind=='reload' else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+    limit={'reload':40,'practice':50,'performance':26}.get(kind) if kind in ('reload','practice','performance') else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
-    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=100*x['vr'] if kind.startswith('victory') else table[rank-1] if rank<=len(table) else 0
+    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=event_money(kind,x,table)
     assert x['prize_each']==money and x['team_prize']==n*money;payout+=n*money
     for i in t:
      tot[i]+=money;wt[i,w['week']]+=money;vr[i]+=x['vr'];wins[i]+=int(rank==1 and not kind.startswith('victory'));bykind[i][kind]+=money;byregion[i][r]+=money
      if r=='LAN':lan[i]+=money
      elif ps[i]['home']!=r:away[i]+=money
    assert payout==e['pool']
+   if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4
+   if kind.startswith('division'):
+    assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0
+    level=int(kind[-1]);assert all(x['division_before']==level and 1<=x['division_after']<=3 and abs(x['division_after']-level)<=1 for x in e['results'])
  for i,p in ps.items():
   assert (p['total'],p['overseas'],p['lan'],p['vr'],p['wins'],p['events_played'])==(tot[i],away[i],lan[i],vr[i],wins[i],appear[i]);assert p['weekly']==[wt[i,w] for w in range(1,s['week']+1)];assert p['by_event']==dict(bykind[i]) and p['by_region']==dict(byregion[i]);assert p['duo_id'] is None or (ps[p['duo_id']]['duo_id']==i and ps[p['duo_id']]['home']==p['home'])
  return dict(players=len(ps),weeks=s['week'],events=len(eventids),total=sum(tot.values()),overseas=sum(away.values()),lan=sum(lan.values()),earners=sum(v>0 for v in tot.values()))
