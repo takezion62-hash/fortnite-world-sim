@@ -1,0 +1,28 @@
+name: Verified roster expansion
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/roster-expansion.yml'
+      - 'collect_roster_11.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect verified public tournament participants
+        run: python3 collect_roster_11.py
+      - name: Run full season regression
+        run: python3 test_tournament_expansion.py
+      - name: Preserve validated expansion in separate branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c roster-expansion-11
+          git add roster_expansion_07.json roster_expansion_report_11.json index.html test_tournament_expansion.py
+          git commit -m 'v1.1: verified FNCS Division player expansion'
+          git push origin HEAD:refs/heads/roster-expansion-11
