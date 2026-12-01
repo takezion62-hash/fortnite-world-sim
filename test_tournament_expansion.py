@@ -6,7 +6,7 @@ from pathlib import Path
 old=json.loads(Path('initial.json').read_text(encoding='utf-8'))
 old_players=copy.deepcopy(old['players'])
 v=service.load(old)
-assert len(v['roster'])==2274 and v['total']==0 and v['calendar']['extra_start_week']==1
+assert len(v['roster'])==3280 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
 assert len(v['calendar']['schedule'])==12
 assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==407
