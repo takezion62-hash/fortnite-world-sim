@@ -1,8 +1,12 @@
 {
-  "version": "0.7-roster",
+  "version": "1.0-roster",
   "sources": [
     "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
-    "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json"
+    "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+    "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+    "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+    "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+    "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC"
   ],
   "players": [
     {
@@ -5112,6 +5116,4294 @@
       "home": "ASIA",
       "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
       "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "TaySon",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Merstach",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mappi",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Czb",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TruleX",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Splik",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Karmaa",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ankido",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mikson",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Upl",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "L0WK3Y",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sangild",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "QB",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Predage",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Hyper",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Art1st",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "iFr0zi",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "NeFrizi",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Snayzy",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Icee",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Clement",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ve1ryy",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Detect WaiZ",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kylie",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DMN timu",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Lixium",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Plaazy",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Joji",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DiegoPlayzFN",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "AIMRED",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gary",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Broken",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Brycx",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pykz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ceneto",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "napz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "splashbros cyriz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zirereyli",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fredbot",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Aaron",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kaliper",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Drvzy AZERA",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Scuffys",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zaklz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "rebels khor",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "jig jr iwnl",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Blu",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Bacca",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sxhool",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Raygun",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Freeze",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sourceǃ",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Convic",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Creep",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Highr",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "mannii14",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Yasir",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "flinty",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Diegallo",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zaphase",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "poppin",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "YoSnivy",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "akau",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "c9 plum",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "defiable",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Resypical",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Krim",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BOTIFY",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dolla",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Flech",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "clukzG6",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tamakii",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zenith sesroǃ",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LuckyPenguin20",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "clouds 780",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "i lost the plot",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kika",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "petercrot 2bǃ",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LLDAROSE",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "cynical 1024",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gucciburgers50",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KerNaruSama",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Smitty",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Yen",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "wtj marx",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "jajaja yakfn",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Wey",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Redlee",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Magni",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fuzettin",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dreeamfn",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Grz",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "tallskis",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "kyousuke rn",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "blackoutz",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "kchorro",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Giovani",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Magia Junior",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Jxao",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mxsty",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gu1 Prime",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pulga",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gxT",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sxlo",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mitei",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DEDEGRAAL",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "akla",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "nathes",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mojak",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nozzey",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Royale",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Lucato",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Enzouzzÿ",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Grilo",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "1sa n6hueǃ",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "imattzzzzzzzzzzz",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Merem",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Taiya",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Goki",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Qjac",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "mxrxk",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "FLM ばうてぃん.魔漢",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DayDus",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Shaker",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "nayker",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "swert",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Spirit donkǃ",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "RC Luuuke3kha1l0",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "GENIUS ばちこり",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "reaper",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TTM KabutoER",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ambition",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TTM SPIDER",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "bykn",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "しゃらくっせぇ",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "コタロウDX",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "FTW rupebotǃ ニョ",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "MSMame",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SUAC ぜあにゃんǃ",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SUAC ほーぷとﾁｲｶﾜ",
+      "home": "ASIA",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fatla",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TuNa",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dandir",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SnozQ",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rapit",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "P5EK",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "eL Nino 7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Leonardö_ǃ",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CL PerryPlatypus",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Solid",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ŁvR",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "7xde",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sacerd Try",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rovl bää",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pluey",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "3jmy ネ",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Saud",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "WAR",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Saw saw7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Elite",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "hamni3k Q8",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "305 Baasl",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tam1ksheku",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "VOLTAGE PAPADAS",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Frag1x",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "FindZylo7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Twitch RinzY10",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "kaezumer",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Epik Rojo Par",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Adri rojo impar",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LNX Mkh",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "بو اليـُز",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Hza3fv",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LWA",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "hаsona",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kenpachi BK",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "OSAMA 901",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "NW Marcoǃ",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Beso حريقه",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BNTH THE SPEAKER",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zak2",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Span",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Merc",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sanjog",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sorif23",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "saiu",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Eshz",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Lethal Zinxii",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ice",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "linky",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Drvcz",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KL Carti",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "malodoxie",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gwooble",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "willfpss",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "EditOrDieTryinXD",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "boltnz",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "mana",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rhys",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "hxlo",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "maxnada",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "skydox",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Filet-O-Foot",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "footmasHD",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sully",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Orix74",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "evergarden",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "wpuc",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "muffy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Core",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Adzy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "shane",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "kazayur",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Charles Leclerc",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "almounto",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2025-live-results-leaderboard/",
+      "source_event": "2025 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kiduoo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Xsweeze",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ricbo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Zara",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Srapt",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Blacha",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Noia",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Misha",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tonyfv",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Polar",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Eulogy",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Yusuf",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Natmozs",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Cillic",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Chaos",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kasz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fuzeac",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Maniac",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Amplify",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sandman",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Jxy",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pollus",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Bacon",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nurface",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Cytriz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Faallen",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nitro",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Jutraz",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mordecai",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dom",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tenley",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Remi",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rays",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ledx",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Roe",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Skeptasia",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Vandal",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kyzin",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Keto",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Slick",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Neverwin",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gord",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Vamon",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Spoon",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fx1ine",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Riot",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Koza",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Vluxt",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Jairo",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Riquess",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LuLuzito",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Bryanvyy",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "N3Wghoost",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Flakes",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Suetam",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "k1nzell",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Romagnoli",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sickss",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Abdouni",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Miller",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Diablo",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Flawless",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Amv",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Hidra",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Guizones",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PinaPantheress",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Guto",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dream1ngz",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Skydeun",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "s3fn",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Almwhbh",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Yonx",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nm7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Loco",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Salvatore",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Oblivion",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "itay1x6",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dekeltryr",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Troppi",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "78.54486",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BenjosJ",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Scofield",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Burrows",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Metab",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ixmp",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Astayona",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Notveryawsome",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Spesho",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Zeynaldo",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PsFN",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "001",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "JWYJH",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "2itay",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pena",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Vysi",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Scorpion",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ali45",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Mighty 818",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Watchyahead",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Raxy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sova",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tribal",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Marlon",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tippzy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Chubby Bunny",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Brock",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Vinky",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Shwarma",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Eggman",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Satisfy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dylan",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sono",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pudstappen",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Walshy",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sah",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Multicuh",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BESTX",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "HLX2",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Splinter",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Senspect",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Takeru",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-2-2025-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2025 FNCS Major 2 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gudnbre",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SillyEmil",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KovaaksXD",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gentelmen polish",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gentelmen wojtuś",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Delayarich",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rz YZY_-",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "FA MATBEй 228",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "VRS CAHЯ 420BRO",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TChypSs.Lyost",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CheapzGOTY",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "filipmonk",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Shaykoz.",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Guiikkkk",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PRM Stormy 2R",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "MOne 1",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Merijn.",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Destru",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Paps Pirozz",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "eltensy 0372",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "NTO Deckzee",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "2Trash1zr",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SPLASH AIM7",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ITZ KryFalse",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DBS Lolo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "qnt neu 7",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "trashy",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Dukez",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Kwanti.",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "young rigby",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Hazard 505",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "freaktecca",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sợ packo",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "poffiee.",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "2AM Floodo",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "smt statix",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Chubs 16",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "dignitas tkay",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Turtle Tavern",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "WTJ freaktonio",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BK Flappy",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "lanXVale dkay",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "XSET Edgey",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sprite dabdabdab",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "tmp shore",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zyfaX",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CYN Sigma3x yt",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "F5 Flo",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "2AM Dynamic",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "summit b7-Y",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "kaizen ktz x",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Binhaoo!",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ZYON shapzk3k",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gaboritelfg",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "w7m frosty",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Menor regresso7",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gsx 01",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "h4wwk chan",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "w7m kurtz",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CG paulo bacana",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "facu on top",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ZZZ Germán S°°?",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Lex chizi",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "lex yunite 12",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "DNSTHELIMITLESS",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Albu BRABOX",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "F4T keanfvn!",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Raymond",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KPI Clone",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KPI KramSu",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Glory SmikyGOT",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KnS Pixo",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "F5 Sceptix",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Trizon",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Titans Puma",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "WAR 101",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Twis Kai",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ba7rb",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury ADC",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BIFP Smash",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury 4u7med",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "scotch 32",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury Abdullah!",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Titans Clapsy",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury BuilderAM",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Wolfizz1",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Evil EpikTay",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "AbuFal 777",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Breathee3",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "SL SOMIN",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gs Swiftylol",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "vimcu",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "IvarTheBoneeLess",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "lets Dancee",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ITZ SULO",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ZNN Nacharrio yk",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "hayperr.",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury Dals",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "GS 1syc0",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "F1lckyy",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Hypexk3k",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Li ZENOX X",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nemo benusha777",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tulsa 3zix511",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "UJI",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zxeneilofn",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Gs 71msky",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Fury Fenix11",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Tulsa BLW",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "BIFP RKN",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "oMxP 911",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TRZ Goated 33",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "i5adx",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Sythic3k",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "IKubars",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "epikrat 23",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ITZ Javix CUCU",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "abbas3kk.",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Rxin8s",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "iTom1x",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "KC Ahmad",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Jamie Oliver",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "JFT Minsu",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CXT Hydrox",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "AA Yunite 93",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ELMT Muka",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "jvano FA",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ATL Ixcas",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PIAZZA DRILLA",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "tojifv",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TROPICAL PUDGRIM",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "V3 azro k",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "V3 pace k",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ELMT Violet",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "v3 magnolia",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PRDGY Bqrbie",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "xlt oo mata mata",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Villain Kuta",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "tropical puz 19",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CXT Shaqbulla",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CXT trixxcuz",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "senw1k3",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ctr greg",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "PWR looter",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "hitzy.",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "MooMooOnMilk",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ATL Mesport",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "fv duo.",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CXT palm 7",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "bas 24.",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Heeney Fan",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "V3 keyz!",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "JOHNDAY2",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CXT Emu 7",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Superfly 32",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Avery &",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "octopusJay",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fncs-major-3-2024-grand-finals-live-results-and-leaderboard/",
+      "source_event": "2024 FNCS Major 3 Grand Finals",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "zpk 21ǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "oreoraga",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Nerve Rogue",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "dazed sleaze 18",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gxvin 464ǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "free durk 2026",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "LuckyTeed",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "dazed crz 9",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Twitch Acrofv",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "CVX P24",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "AVR Child of God",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "majifv",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "krazy 18",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "qte stxrsz fv",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TTV NiteNite",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "qte ttv weezfnǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "sin vixyǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "mopy19",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "snappytron 52",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "7VEN Yawnǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "brennenboiᵀᴵᴷᵀᴼᴷ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "TWITCH Jordn2x",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "leafgutter442",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Twitch Tobi Safe",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Anx lewiii",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Twitch krampruss",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "teramcrazyǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ᶠDxthon",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "city 23",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "NV FatLoserChudǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "ЈBǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Passion 米",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "it is to win",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Pilky lytdk",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "danbotloll",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "12.8.2019",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "gapgapwapcoviX",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "weemsbtww",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "коро supero 289",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "twitch razztfup",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "Ghxst 999",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "tyt cyathya",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
+      "aliases": []
+    },
+    {
+      "name": "xylo 13ǃ",
+      "home": "NAC",
+      "source_url": "https://fncomprankings.com/tournaments/epicgames_S41_FNCSMajor2_HeatsStage_NAC?region=NAC&window=S41_FNCSMajor2_HeatsStage_Heat2_NAC",
+      "source_event": "2026 FNCS Major 2 NAC Heat 2",
+      "home_basis": "Historical FNCS tournament region; provisional, not a verified current home region",
       "aliases": []
     }
   ]
