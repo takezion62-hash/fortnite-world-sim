@@ -1,0 +1,5118 @@
+{
+  "version": "0.7-roster",
+  "sources": [
+    "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+    "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json"
+  ],
+  "players": [
+    {
+      "name": "Prism",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Vanyak3kk",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "frxzify",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Szarik",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "HEADHURTING",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "TEYYDINHO",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Wozah",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Adrx",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Teku",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Calle88",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Kreg",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Kenrop",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "F1n4ik",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "MaxDMG",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "FiTo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Trippernn",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Omexo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Prax",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Samux",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tisma",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Vexi",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Hedra",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Foczka",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Aryan",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Casperinovic",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Matez",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Matrekarrr",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "9UNA",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Cosmo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Ricky",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Flexgotyy",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Ismo",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Sami",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Vinq",
+      "home": "EU",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Monty",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Cyclops",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Mason",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "JairesFire",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Lukin",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Evyn",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Cam",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tank",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "PureBx",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Codack",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Dany",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Boogy",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Jerry",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Khaki",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Regulxrbrd",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "NoahWPlays",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Lie",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Lorizizs",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tragic",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Flxs",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "G1nd",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Aeird",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Jefe",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Croc",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Barney",
+      "home": "NAC",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Resunator",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Ark",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Spooky",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Pepito",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Carboner",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Lukey",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Jeree",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Anix",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Wukong",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tight",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Vugo",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "KommanderK",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Andyyak",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Parz",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Crycz",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "5foot7",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Ollie",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Creek",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tracktor",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Uxsif",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "xinvvs",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Abdibasid",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Denvar",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Vision",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Shrimpzy",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "NobleD1x",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "FatalGinger",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "carbonawesomer",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "dwavyrex13",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "warr 874",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "BrandonFromDaO",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "bricefv",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "chipz",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "kla lwlo",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Danty",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "PrimeManny",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "silv lebon",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "drill pig",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "vBqtify",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Miofvǃ",
+      "home": "NAW",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "avoxyftw.",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "langoni 17",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "zskrr 1",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "SPACE AMA LOIRAS",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "tozeo1x",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "fera fv",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "feehzin 10ǃ",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Fliksǃ",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "TGA Frostyǃ",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "BRDoguito",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "m7 truit",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "FEAR pr0mpt73",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "twitter maxifv99",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "IgorLorens",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "kenyto uiw",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "ruka maybank",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "ZNN vxleen7",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "OTÁVIO MALCRIADO",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tiktok XAmitoS2",
+      "home": "BR",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Mongan",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Hadron 1x",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "3alawi",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Salehhope",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "d7my",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "RKT",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Sairo 19",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "fe1n",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "NOM Kate",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Rvx",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "ROIT7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Speedy",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Bolt BATBOY",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Jab",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Rd Fhdyy7",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Johnkob",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "AlAhli Mhnd",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "K3Q",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Bronze",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Brosky",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Joy",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "SoulFnBrx",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Kairu",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "twitter qro1stt",
+      "home": "ME",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "chrome antzuru",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Calyton BaldinGG",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Metrq",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "DeeJ Geeg 32",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Syncc",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Jakezz1x",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "grands fvǃ",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Tj",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "1x kon.tr",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "kade nzr",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Zec",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "vaxsr",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "qlxtch7777",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "SCOOPY WINS HAHA",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "stalkerfnbrǃ",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Cazo",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Inxnct",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Rakyu.",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "sebjit",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "litoreyli 1x",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Rileybot",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "chrome bayleyzrǃ",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "sinqzy 1x.",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "Huslrr",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "el dictator camz",
+      "home": "OCE",
+      "source_url": "https://esports.gg/news/fortnite/fortnite-solo-fncs-2026/",
+      "home_basis": "Historical FNCS region; provisional",
+      "aliases": []
+    },
+    {
+      "name": "hoimin",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "HOICHQN"
+      ]
+    },
+    {
+      "name": "Acris rqxzr11",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "lef.lef",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "たろくん風呂やねー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぽいずん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "URZB 特別な竜 とくりゅ.ゥ"
+      ]
+    },
+    {
+      "name": "TakoBeL",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ふぁにーぶろ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Gz ふぁにーぶろ ツ"
+      ]
+    },
+    {
+      "name": "Kkkkfdjdfdufdu",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "rsl ふちの弟",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "わらうかも",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TsV 笑"
+      ]
+    },
+    {
+      "name": "るかぽりん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "しょうきurzb"
+      ]
+    },
+    {
+      "name": "dai81mr",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Grape",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "שًٍَِّ今際の際שًٍَِّ"
+      ]
+    },
+    {
+      "name": "Acris 瀬川陽菜乃",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Laimustk",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ごちおです",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "EXV mAximum24",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "FA かっちゃん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "sana",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "なつあいせぶん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "北条時行respectなGORI",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りむた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "A_α Re Syaaz",
+        "A_α Rimuta"
+      ]
+    },
+    {
+      "name": "SH助けて勝つシューター",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "君のはなげをフルピース",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Fuutyan28",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "DX Nicolas67",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ピーターにまけたはっぴ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "朝比奈まふゆӝ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "みんとじゅにおーる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "32歳爆運たひね",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "32歳超絶爆運執念たひね"
+      ]
+    },
+    {
+      "name": "みずるん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "みずるん.",
+        "어뷰징입니다 단데기 단단해지기"
+      ]
+    },
+    {
+      "name": "もんぶ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "tzd monbu_fn"
+      ]
+    },
+    {
+      "name": "miru",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ᵗᶻᵈ 否定から入ります〆"
+      ]
+    },
+    {
+      "name": "まぐろのほっぺ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "tzd Misosqnda",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "SHADE Misomiso"
+      ]
+    },
+    {
+      "name": "ホーリーファカオくん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "とまと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "HELIX BRN とまと"
+      ]
+    },
+    {
+      "name": "Reo",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "IGNUM Reo"
+      ]
+    },
+    {
+      "name": "Hakkun",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "RAGE Hakkun",
+        "TGR はっくん"
+      ]
+    },
+    {
+      "name": "でーもんくらげǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "でーもんくらげ!"
+      ]
+    },
+    {
+      "name": "もみじ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Zst 秋といえばもみじ",
+        "GRE もみじʕᵒᴥᵒʔ"
+      ]
+    },
+    {
+      "name": "Yanagi",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ptt そうま",
+        "ptt やなぎんちょすだにょん"
+      ]
+    },
+    {
+      "name": "VOLARE まろた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Ares.Mea",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "まぁ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "なずな",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TsV NazuSimple!",
+        "TsV NazuSimpleǃ",
+        "TsV なずねぎ"
+      ]
+    },
+    {
+      "name": "31歳 タツヒコ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Cluch_Kawa 双",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ももち",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Ascend アルパカベスト",
+        "Ascend JerenX"
+      ]
+    },
+    {
+      "name": "arim",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "まーまんも海に落ちる.",
+        "arimfv",
+        "fct maxpantvex"
+      ]
+    },
+    {
+      "name": "めるんやけん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "がちのシャーク",
+        "YAKOTA6x"
+      ]
+    },
+    {
+      "name": "goodcottege",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "えいぶか",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "S2 誰かおれを止めてくれ."
+      ]
+    },
+    {
+      "name": "Zagouの弟",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "zagouの弟",
+        "zagou の弟",
+        "NŁT zagouの弟"
+      ]
+    },
+    {
+      "name": "Shiroka",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "IGNUM Shiroka 8ǃ"
+      ]
+    },
+    {
+      "name": "たいが",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NEXUS たいがǃ"
+      ]
+    },
+    {
+      "name": "ちからV2",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ちからv2 DELTA esports",
+        "ちからv2 / NEXUS",
+        "ちからv2"
+      ]
+    },
+    {
+      "name": "まぐろいち",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Zst まぐろいち",
+        "Zst まぐろいち 10",
+        "るいのゲーム部屋 YouTube"
+      ]
+    },
+    {
+      "name": "R1ze",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Helix R1ze 777"
+      ]
+    },
+    {
+      "name": "めいる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かめてぃん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "EDGE かめてぃん.魔女ǃ"
+      ]
+    },
+    {
+      "name": "funny たけえもん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "らいむのすけ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "IGNUM-S Ref",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "のこのこ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "IGNUM-S のこのこ"
+      ]
+    },
+    {
+      "name": "lixx",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "nlt かぶきんvsごんたまん"
+      ]
+    },
+    {
+      "name": "ろみぃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "eniyan duduー",
+        "INNMU Reo"
+      ]
+    },
+    {
+      "name": "vurаdd0",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぴよぴよ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "CH.ぴよぴよ 姫"
+      ]
+    },
+    {
+      "name": "bigsky",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "tzd Ackermanǃ"
+      ]
+    },
+    {
+      "name": "Choco",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "飛べないトリッピー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Moet 飛べないとりっぴー"
+      ]
+    },
+    {
+      "name": "おーくん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "RGL おーくん"
+      ]
+    },
+    {
+      "name": "丫キラーこちン",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "チン族きーさんジャイロ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "む る こ ぎǃlalala",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "resれすまるっくす",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ryz れすまるっくすぽるす"
+      ]
+    },
+    {
+      "name": "ぶんしです",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "wantﾠtoﾠbeﾠhappy",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "chikoheni is bad",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "die gitsuko",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "えるなのくろちゃあんりぽよー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ひつじ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FTW ひつじ 1st"
+      ]
+    },
+    {
+      "name": "o2wing 乙",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りいち",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "りいちぼっちーǃ"
+      ]
+    },
+    {
+      "name": "ぴの",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ecs pino"
+      ]
+    },
+    {
+      "name": "sarukun",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "BRNw sarukunǃǃ"
+      ]
+    },
+    {
+      "name": "ごっとこた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "kopis",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Ξkopis"
+      ]
+    },
+    {
+      "name": "らずのっと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "tsv razfnw",
+        "gre RazNotÿǃ",
+        "GRE RazNotfvǃ"
+      ]
+    },
+    {
+      "name": "ಇれるひなしか勝たんಇ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "始皇帝 yhyh",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "今日排卵日の人おめでとう橋田です",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "misshinyache32",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぴかちゅうらいちゅうきんちゅう",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こがね",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Zst kogane"
+      ]
+    },
+    {
+      "name": "らる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "はあちゃまっちゃまーwwǃǃӜ"
+      ]
+    },
+    {
+      "name": "nezah",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あいりす",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こはこっこ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ZEN こはこっこだっぺ"
+      ]
+    },
+    {
+      "name": "Mrs.大森元貴",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "えるやちぇ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ftw 信じる心が奇跡を起こす",
+        "ぜろむの弟"
+      ]
+    },
+    {
+      "name": "ひろ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "UC.ひろ"
+      ]
+    },
+    {
+      "name": "ちゅん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "EXV ありけんJr.ちゅん",
+        "ありけんJr.ちゅん"
+      ]
+    },
+    {
+      "name": "はるぴん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "LTW はるぴん"
+      ]
+    },
+    {
+      "name": "りーくらむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "IGNUM rirksignzz",
+        "IGNUM rirksignzx"
+      ]
+    },
+    {
+      "name": "らいちん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "チン族らいちん"
+      ]
+    },
+    {
+      "name": "そーすきむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NŁT きむ"
+      ]
+    },
+    {
+      "name": "るるまる 723.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Moet るるまる 723."
+      ]
+    },
+    {
+      "name": "あなたへ旅立ちに寄せるメッセージ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NexF 秋鹿七緒",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "たらこ唇",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "dydゼロビルド勢ではありません"
+      ]
+    },
+    {
+      "name": "さばべる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NŁT 仮面ライダーさばべる",
+        "NŁT SVBL 虎",
+        "NŁT さばべる styk"
+      ]
+    },
+    {
+      "name": "Dartri",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FPG Dartri 龍舞"
+      ]
+    },
+    {
+      "name": "BIG Mаlitryona",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あまひこ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Herb-N オンマガfv"
+      ]
+    },
+    {
+      "name": "taikufv_mini",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "まろやかれおちゃあいと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Anastasyaǃ3",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Т1 demuś 10ǃ"
+      ]
+    },
+    {
+      "name": "軍神 心湊 壱輝",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "VLZ 対面の極意",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぷりなの",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "dyd シンプル編集のぷりなの"
+      ]
+    },
+    {
+      "name": "おーばーとしょうたwwwww",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "音ノ瀬らこなんばーわんǃǃ"
+      ]
+    },
+    {
+      "name": "はりはりはりはりはりはりはりはり",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "逆襲のクイヤ.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Ascend かな",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "まっちゃやけん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "exd 抹茶fvǃ"
+      ]
+    },
+    {
+      "name": "あいむらま",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "XRB IMLLAMADINH0",
+        "麦わらのあいむらま Act1"
+      ]
+    },
+    {
+      "name": "Jack",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Jack ψ pols見て"
+      ]
+    },
+    {
+      "name": "Lucy",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NŁT ルーシー グレイラット"
+      ]
+    },
+    {
+      "name": "漆黒の魔王こたつみかんの右腕",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "れすぶゆりる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "れすぶゆりるかいと",
+        "AURA 後藤進平"
+      ]
+    },
+    {
+      "name": "fuwa",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Rariǃ.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "makomo514",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "favsie",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Silent",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Hagane",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "神里綾華とはがねZbwʕᵒᴥᵒʔ",
+        "神里綾華 ʕᵒᵒʔ"
+      ]
+    },
+    {
+      "name": "Raito",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こいる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Pisco",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "infl 515",
+        "Рisco"
+      ]
+    },
+    {
+      "name": "yuyuudai",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ヒーロー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "REBEL 英雄のヒーロー 轟"
+      ]
+    },
+    {
+      "name": "強き者は多くを語らない",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "fct MLBfn7",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NŁT demuś 10ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "mentos1k7",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "モフモフのキラーマヌル"
+      ]
+    },
+    {
+      "name": "甘いキノコだよ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "MMC 最強れっくすたけるFV",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かぷせる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ftw かぷしーなlcqǃǃ"
+      ]
+    },
+    {
+      "name": "dyd 7z7z7z7z7z7",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りりむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "りりむㅤㅤ"
+      ]
+    },
+    {
+      "name": "Ama",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Lit Player Ama"
+      ]
+    },
+    {
+      "name": "りくとかい",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "りくとかい15才."
+      ]
+    },
+    {
+      "name": "ゆめみるあお",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "BoF ゆめみるあお"
+      ]
+    },
+    {
+      "name": "rilamero",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Msy rilazZzero0"
+      ]
+    },
+    {
+      "name": "センス0",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "calm pepperǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "calmﾠpepperǃ"
+      ]
+    },
+    {
+      "name": "ひまわり",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "in via 七草ナズナ"
+      ]
+    },
+    {
+      "name": "ポテットくらげ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "HY",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "PC勢最弱のHY"
+      ]
+    },
+    {
+      "name": "ぱる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ECG ぱるですｸﾞｷﾞｨｰ"
+      ]
+    },
+    {
+      "name": "Yucky",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "die さくやちぇ.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Unger",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "EDGE Unger"
+      ]
+    },
+    {
+      "name": "れんれんレンレンRENREN恋恋",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "れっどうぃんぐ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ptt れっどうぃんぐ",
+        "ptt れっどにゃんぐ"
+      ]
+    },
+    {
+      "name": "totyafnbr",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Prime Peterb0tǃ"
+      ]
+    },
+    {
+      "name": "らりむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "らりむ 配信中"
+      ]
+    },
+    {
+      "name": "もぶ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "furozon",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "brnw ぼくつよいもん"
+      ]
+    },
+    {
+      "name": "わたあめ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "KC わたあめ亗"
+      ]
+    },
+    {
+      "name": "らみりす",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "SC らみりすとん"
+      ]
+    },
+    {
+      "name": "鳥馬麦黄粉",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ZAKURo0O",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こうきっきー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "dyd こうきっきー"
+      ]
+    },
+    {
+      "name": "たろう",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かめ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "dyd かめ太郎"
+      ]
+    },
+    {
+      "name": "まさし",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "AXIS まさしǃ"
+      ]
+    },
+    {
+      "name": "きみが死ぬまで恋をしたいɞ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NXFZ 今更だって僕は言うかな",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ΨぷにllΨ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りくと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "AXIS りくとψ"
+      ]
+    },
+    {
+      "name": "たけし０１２１",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Forger 氷",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Rabbit",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "知らない人それはまっちゃん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ききジャイロ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "SEVENに負けた雑魚がいるＷＷ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "フォシア",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "REBEL フォシアで検索"
+      ]
+    },
+    {
+      "name": "すたーだよ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "mell",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Blue_P mell 黒狼"
+      ]
+    },
+    {
+      "name": "光ch",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "RVL 光ch res_まぁさん"
+      ]
+    },
+    {
+      "name": "レザリク",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "レザリク０４３０"
+      ]
+    },
+    {
+      "name": "tomyache",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "なぎ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NXFZなぎだっちょǃ"
+      ]
+    },
+    {
+      "name": "世界のブンブン丸",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ごんた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "GR go gonta go"
+      ]
+    },
+    {
+      "name": "らいく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "faction らいくです"
+      ]
+    },
+    {
+      "name": "アンドロイドたかし",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Xero AsianReika7",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "偽キノコ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぶうぶうクッション",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "EGK ぶうぶうクッション"
+      ]
+    },
+    {
+      "name": "でーびるれめる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "MMC お荷物担当なつǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ねむじすた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Alpha Нэмуджиста",
+        "Alpha nemuj1st"
+      ]
+    },
+    {
+      "name": "まめいし",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TsV まめいしψ"
+      ]
+    },
+    {
+      "name": "ないとめあ しんどろーむǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "EXV Sky 10ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "RVL ぐれーぷふぁんぼーい",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Botえもん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ウン！ボクつよい！",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "IPF ウンǃボクつよいǃ"
+      ]
+    },
+    {
+      "name": "ゆあもにーさまの歌を聴けぇǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ずーにんぐくん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "RGN 俺が俺の人生の主人公だǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "白昼なん苦しい",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "AXIS lameloball",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "SPE ぴーぽむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "おさる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "osarufnǃ"
+      ]
+    },
+    {
+      "name": "はむたろう",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "UC.はむたろう"
+      ]
+    },
+    {
+      "name": "BRNw x4lly sǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "habu",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "BRNz habu"
+      ]
+    },
+    {
+      "name": "seriousfaceとばfv",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "マイキーリブリアン",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "HST-O マイキーリブリアン"
+      ]
+    },
+    {
+      "name": "blaze",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "amoris blazesskǃ"
+      ]
+    },
+    {
+      "name": "すらーぷ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "24Łwlr17eqd201kb"
+      ]
+    },
+    {
+      "name": "るた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Crs るた",
+        "Crs くるただにょりーǃǃ"
+      ]
+    },
+    {
+      "name": "どんぐり",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "BRN どんぐりsty",
+        "donguri"
+      ]
+    },
+    {
+      "name": "ゴーゴーチャンスいぶき",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "らいごん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Aile9 敗北は当人の能力不足"
+      ]
+    },
+    {
+      "name": "s.anko1010",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "メラメラしてんじゃねーよ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かになんだyoǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "AUR ウィツィ 78ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "たいたい",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "たいたいしゃまうま"
+      ]
+    },
+    {
+      "name": "ディグダǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ただの白ごま",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "nxfz すぱーく すりごま"
+      ]
+    },
+    {
+      "name": "hqttqrä 8 ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "zerua",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Aim",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ゆったり",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Sutea",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Ｍutu",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Marikoro きーさんの弟",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "しゃか",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Herb しゃか"
+      ]
+    },
+    {
+      "name": "いさろす",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "チン族いさちん"
+      ]
+    },
+    {
+      "name": "Botに負けたフロッパー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Xelyr3k.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "xilit yumuにっきǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "nlt mеah 2ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "KC 特殊作戦群",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "らぶ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "でーもんれめる"
+      ]
+    },
+    {
+      "name": "IGL まなのかも",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "青ヘッドホンスーモくん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Vexel sj ǃ"
+      ]
+    },
+    {
+      "name": "MushyGoose6356",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ЯGN Pinobot ǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ЯGN Pinobot !"
+      ]
+    },
+    {
+      "name": "Amo",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ftw Amoǃ"
+      ]
+    },
+    {
+      "name": "dyd Qrënتǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "えありー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Airy"
+      ]
+    },
+    {
+      "name": "kuki",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "kuk1 ψ"
+      ]
+    },
+    {
+      "name": "ゆわっちなの",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Lisa",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Lisa lil vǃnci"
+      ]
+    },
+    {
+      "name": "えいど",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "私はえいどあなたはだーれ"
+      ]
+    },
+    {
+      "name": "しいら",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Zst C-RA ｼｲﾗｧｧｧ",
+        "NE C-RA ｼｲﾗｧｧｧ"
+      ]
+    },
+    {
+      "name": "りるぽん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Pxrge Trxxxper66"
+      ]
+    },
+    {
+      "name": "なみだ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "RAYZE なみだ３"
+      ]
+    },
+    {
+      "name": "こーくん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ECS ぺぽ推しのこーくん"
+      ]
+    },
+    {
+      "name": "あおっち",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "GRE あおっちǃǃ"
+      ]
+    },
+    {
+      "name": "くどう そうた",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "meruafn6",
+        "merua"
+      ]
+    },
+    {
+      "name": "わんるるなり",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "むぎǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "yuki_ゆ機",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "おろないと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Herbおろろろろろろろろろろ"
+      ]
+    },
+    {
+      "name": "ペンギン",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FCT 波乗りペンギン"
+      ]
+    },
+    {
+      "name": "Lark",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "HST らーくとまろもち"
+      ]
+    },
+    {
+      "name": "Van_fn",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Van_fn powǃ"
+      ]
+    },
+    {
+      "name": "100rebe",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NEOS 100rebe"
+      ]
+    },
+    {
+      "name": "オーマジオウ佐々木",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りっく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NXFZ りっく朝凪海 亗",
+        "NXFZ りっく西宮硝子 聲の形"
+      ]
+    },
+    {
+      "name": "bumi",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Acris Booltz19ǃ"
+      ]
+    },
+    {
+      "name": "まぐr0",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Harufn Ω",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "FitSquirrel1261",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りんねまん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ことねǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ことね!"
+      ]
+    },
+    {
+      "name": "はいよいしょーǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "はいよいしょー!!"
+      ]
+    },
+    {
+      "name": "りおお24",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "gents-c りおお24"
+      ]
+    },
+    {
+      "name": "ミルトピ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ENeS",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ORIUS 片霧の弟ǃ"
+      ]
+    },
+    {
+      "name": "norl にことまろん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "osuko",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "osukofnz"
+      ]
+    },
+    {
+      "name": "しゅうぽん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "GENIUS-A しゅうぽん"
+      ]
+    },
+    {
+      "name": "Ralim",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Herb-N Ralim"
+      ]
+    },
+    {
+      "name": "Kotobukǃ 6",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "はるたん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Œ IGNITE.はるたん"
+      ]
+    },
+    {
+      "name": "りずけん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "りずけんんん"
+      ]
+    },
+    {
+      "name": "rekshi れくしぃー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "とまんと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Herb ジャイロON"
+      ]
+    },
+    {
+      "name": "AUR sussÿ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "気持ちで負けない",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "はためいてる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Rimo",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "KC Rimo"
+      ]
+    },
+    {
+      "name": "みるやちぇ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "orz MilkÿGotyǃ"
+      ]
+    },
+    {
+      "name": "miryfn",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "TENNNKO.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "まならんど",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "manäLqndǃ"
+      ]
+    },
+    {
+      "name": "しろねこらしい",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "瀬田光貴と黒木マティ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぽたえる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "sRs 高倉 イムシンソン",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かいと9018",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Loid",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TW Loidrehx"
+      ]
+    },
+    {
+      "name": "ほちゃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "UC.2 ほちゃ"
+      ]
+    },
+    {
+      "name": "俺は第六感を信じる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ヒロインとオオカミ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "112345abcde",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "RADWIMPSǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "asvaswgernb",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NYa めろ神",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "candyz1a",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "blue p candyz1a"
+      ]
+    },
+    {
+      "name": "kaf",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "kmyt",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "やまもと そうし"
+      ]
+    },
+    {
+      "name": "きおらび",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "SN Season",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "りーく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Wcr r3exk"
+      ]
+    },
+    {
+      "name": "しこぴよフォートナイト",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "switch最強peter",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "そそふぃん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Blue_P-sosofin"
+      ]
+    },
+    {
+      "name": "souheiWingu",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ふぃる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ポルターガイストǃ"
+      ]
+    },
+    {
+      "name": "白組 shink",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Aster",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Ouxzxz",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "むーこにっく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こじゅらいといやー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Yama",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "UC.Yama 橘"
+      ]
+    },
+    {
+      "name": "ねふぁ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "yorufnzǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "渡良瀬佳乃",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "RyoIT",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "りょうITだに"
+      ]
+    },
+    {
+      "name": "ろず",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ptt ろず"
+      ]
+    },
+    {
+      "name": "Harukiyo",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "KENTAch",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "めろんなんばーわん",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "プロGON",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぽっちゃまǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Jaax",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "こう修行中",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "HENTH",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "clxxer",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "隠れもふ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NqRu",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ITACHI",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "raru",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Ehre そーだむ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "suisei_s",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "KanA",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "FPG たこまいきー 爺",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "FPG アイライトかもしれません",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "rukiatteÿ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "すぱいく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NEOS すぱいく"
+      ]
+    },
+    {
+      "name": "チャイニーズダンボ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぴぐれ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ガッツぴぐ"
+      ]
+    },
+    {
+      "name": "Maufin",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Lnano",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "1度だけこの壁を越えさせてやる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "れんむZ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "現在練習中melonsoda",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "愛知県代表だいき君",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "番犬でぐ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "nooooonameeeeee",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かわあと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Blue_P かわあと"
+      ]
+    },
+    {
+      "name": "R10 ⒶⓁⓅⒽⒶ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "mask off420",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ruporupo",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "僕の番だ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ふりすく",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Frisk_freedom"
+      ]
+    },
+    {
+      "name": "Vall",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Vallhd"
+      ]
+    },
+    {
+      "name": "Stay Alivё",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "gents らにりあハンバーガー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ankoro",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "invia Ankoro魅"
+      ]
+    },
+    {
+      "name": "みよしゆうき",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Clover",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Altria natural",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Smile",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ディンカイサーフパオカミウーラ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "匿名362",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Daddy",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "LODSTK",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "mаkise",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "すしくん.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぺぽ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Pepoclip"
+      ]
+    },
+    {
+      "name": "ぱやぱやの和田もひ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "VRS k3nz1xJR"
+      ]
+    },
+    {
+      "name": "うのすけ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TW Unosukëǃ"
+      ]
+    },
+    {
+      "name": "えるy7",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "clxer",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ちゃービィ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "goma",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Lucci",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "みかんわおらんげ",
+        "おらんげ"
+      ]
+    },
+    {
+      "name": "goat playerfnbr",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "IPF ますたーにゃーだ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "URZB まいと",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "wicxsy",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "永瀬さらLOVEじょーじ396",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "神櫻神遊神楽舞",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "alive in love",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "羌瘣.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Beautiful World.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "wtj nannanfs31dd",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ASFA 法的処置",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "しかねき",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "せのくるです",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ℭhromeRet.Player",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ぴぃたこ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "私は3本のガーベラを君に贈ります",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "MAT4DOR.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "お前らグラファいってないんｗｗ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ふーくんかっこいいǃǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "くりたる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FTW kulitalu 10ǃ"
+      ]
+    },
+    {
+      "name": "内海ゆうま",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "なぬ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FPG Nanuǃ"
+      ]
+    },
+    {
+      "name": "Emer4i",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "rakua",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FPG rakua 7"
+      ]
+    },
+    {
+      "name": "ふぐ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Nana"
+      ]
+    },
+    {
+      "name": "ぼんばーずべいび",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "おこっとふー",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あすふぁろず",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あおねこ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Celis あおねこ416"
+      ]
+    },
+    {
+      "name": "DynamicCart1801",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "xyxyxyxyxyxyzz",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/xyxyxyxyxyxyzz/events?id=2efa4bef-89c2-4bec-95aa-1f4041aa5aac",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "はるぱか",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/Lit%20%E3%81%A9%E3%81%86%E3%81%BF%E3%81%A6%E3%82%82%E3%81%AF%E3%82%8B%E3%81%B1%E3%81%8B/events?id=e3837a9f-26f0-4f83-bd9e-08f101fbc107",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "さんげん",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E4%BB%8A%E3%81%95%E3%82%93%E3%81%92%E3%82%93%E3%81%88%E3%81%88%E6%84%9F%E3%81%98%E3%82%84%E3%81%AD%E3%82%93/events?id=6ea598e4-52f9-4352-8133-e74b0155fd06",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あーうw",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%82%E3%83%BC%E3%81%86w/events?id=26ad13ec-491a-4a9c-bedf-1a954fcc04a0",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "たまふぃっしー2号だよーん",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%9F%E3%81%BE%E3%81%B5%E3%81%83%E3%81%A3%E3%81%97%E3%83%BC2%E5%8F%B7%E3%81%A0%E3%82%88%E3%83%BC%E3%82%93/events?id=d7675744-7be2-4b32-8ca2-de65a82de514",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ろる",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/TsV%20%E3%82%8D%E3%82%8B%E3%81%AD%E3%81%8E/events?id=c3203f80-6aa5-4b67-ba1b-ab7899e19aa6",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "TsV ろるねぎ"
+      ]
+    },
+    {
+      "name": "CRT koyful",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/CRT%20koyful/events?id=326d0836-83bb-45b7-a0e6-3acadeda18e4",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "おかっぱがふ子",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%8A%E3%81%8B%E3%81%A3%E3%81%B1%E3%81%8C%E3%81%B5%E5%AD%90/events?id=cb9d78f3-9cc5-4a83-9f56-d2afc0c56d3b",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "グラッセパルフェ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%82%B0%E3%83%A9%E3%83%83%E3%82%BB%E3%83%91%E3%83%AB%E3%83%95%E3%82%A7/events?id=b12ccea1-0ea0-482e-b63b-65004f5bdf9b",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ちゃんおに",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/DYD%20%E3%83%81%E3%83%BC%E7%89%9B%E3%82%A6%E3%83%B3%E5%AD%90%E6%BC%8F%E3%82%89%E3%81%97%E6%BB%85%C7%83%C7%83/events?id=b57bfd8c-3233-4276-afef-571eaf768f1a",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "DYD チー牛ウン子漏らし滅ǃǃ"
+      ]
+    },
+    {
+      "name": "躯中の細胞に火を熾すように",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E8%BA%AF%E4%B8%AD%E3%81%AE%E7%B4%B0%E8%83%9E%E3%81%AB%E7%81%AB%E3%82%92%E7%86%BE%E3%81%99%E3%82%88%E3%81%86%E3%81%AB/events?id=f4546aed-29dc-42f3-b110-e86565d076d3",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あぶやちぇ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%82%E3%81%B6%E3%82%84%E3%81%A1%E3%81%87/events?id=3555d4b5-13ba-4633-914f-bf7c995c43cf",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Rio_ando09",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/Rio_ando09/events?id=3d2820ff-6b6b-46ec-86ad-d622794004e7",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "開業ニキわら",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E9%96%8B%E6%A5%AD%E3%83%8B%E3%82%AD%E3%82%8F%E3%82%89/events?id=bbeda5cf-9426-488f-8965-e2cda1546202",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かなとˢˢʳ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%8B%E3%81%AA%E3%81%A8%CB%A2%CB%A2%CA%B3/events?id=81a7e88c-c001-418a-aeda-bcba98c54304",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "宇宙に行く兄弟募集",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E5%AE%87%E5%AE%99%E3%81%AB%E8%A1%8C%E3%81%8F%E5%85%84%E5%BC%9F%E5%8B%9F%E9%9B%86/events?id=d49c5aba-1a4b-416f-8d10-ea56c4871ec5",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "irodori",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/FA%20irodori/events?id=d9ff98ed-cdcb-461e-b818-0a7b2ce594c4",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FA irodori"
+      ]
+    },
+    {
+      "name": "まなくん",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%BE%E3%81%AA%E3%81%8F%E3%82%93/events?id=ef76081c-71fa-42f7-a03a-6bf1e036213b",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "おにぎりFN",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8AFN/events?id=bbdcb87b-5cde-4aaf-90f6-5ede2b21c804",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "制約と誓約 これは覚悟の証",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E5%88%B6%E7%B4%84%E3%81%A8%E8%AA%93%E7%B4%84%20%E3%81%93%E3%82%8C%E3%81%AF%E8%A6%9A%E6%82%9F%E3%81%AE%E8%A8%BC/events?id=794712d9-1b0c-45fa-b04f-0349a2a8dcb2",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "れっちりーと",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%82%8C%E3%81%A3%E3%81%A1%E3%82%8A%E3%83%BC%E3%81%A8/events?id=7e00a76c-ac8e-4e5f-8300-2233c5995784",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "klutzfnm",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "GR ここより世界に痛みを",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "gxel.lifts Best",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "かなはむだお",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "スイッチ勢黒猫",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "78123819",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "顎",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "invia あごあにひ"
+      ]
+    },
+    {
+      "name": "a72wxdxczha",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "がおおおおおおおおおおおお",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ふとしぃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "NŁT FU-TO-SHI"
+      ]
+    },
+    {
+      "name": "IPF STANDRY",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "IPF ねめしす",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "NBL ぐんさん PULISIC",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ワンパンで一目惚れ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "やわらちゃんねる",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "毒りんごジャム",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "LYNX 毒りんごジャム"
+      ]
+    },
+    {
+      "name": "かに1128.",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "hazerita_FNM",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "むちむちまま",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/AXIS%20%E3%82%80%E3%81%A1%E3%81%BE%E3%81%BE%C7%83%C7%83/events?id=070c85dc-6fa0-4c65-90bb-fa309839c9db",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "AXIS むちままǃǃ"
+      ]
+    },
+    {
+      "name": "ВIG Malitryоna",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%D0%92IG%20Malitry%D0%BEna/events?id=e0216d55-0794-43f4-927c-c551cb1600a5",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Herb merrymint",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/Herb%20merrymint/events?id=16e23c77-a545-4e43-84cd-69fc7fe135d7",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "32773",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/32773/events?id=d57c0f71-68dd-4b65-8092-571f32e75484",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "dyd モクローの羽",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/dyd%20%E3%83%A2%E3%82%AF%E3%83%AD%E3%83%BC%E3%81%AE%E7%BE%BD/events?id=cafc613f-d4ba-4b7c-9b43-c5acd743b576",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "さらちゃん",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/Gz%20%E3%81%95%E3%82%89%E3%81%A1%E3%82%83%E3%82%93%E3%81%A0%E3%81%AB%E3%82%87/events?id=dde6ddf6-4337-47d7-bd92-c22dde33eec2",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "Gz さらちゃんだにょ"
+      ]
+    },
+    {
+      "name": "モルンǃ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%83%A2%E3%83%AB%E3%83%B3%C7%83/events?id=1f6916ac-7ec9-4601-9a3b-b9718fac873d",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "health",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/FA%20health/events?id=c8dc8b2d-3e41-493d-b664-178791d0155d",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FA health"
+      ]
+    },
+    {
+      "name": "orz potesy",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/orz%20potesy/events?id=dd46ad58-3bd6-44fa-b35a-3d2ad6c34d5c",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "coppfvǃ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/coppfv%C7%83/events?id=22e3eae9-0965-4685-887d-898c38efd9d6",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ピヨピヨブレイド",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/cd8%20%E3%81%B7%E3%82%88%E3%81%B7%E3%82%88%E3%81%B6%E3%82%8C%E3%81%84%E3%81%A9fv%C7%83/events?id=0cb0385f-e312-487b-8f5b-ebb48720770e",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "cd8 ぷよぷよぶれいどfvǃ"
+      ]
+    },
+    {
+      "name": "luxa_su",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/luxa_su/events?id=3c592f89-522a-423f-b998-df6645dc5b85",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ガイモンಥ_ಥ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%82%AC%E3%82%A4%E3%83%A2%E3%83%B3%E0%B2%A5_%E0%B2%A5/events?id=a15449c8-5773-4b13-a940-29e2e0fcf7ed",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "Rialy",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/Rialy/events?id=25ea1e72-f303-4595-aeb2-b52cc68d7f96",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "CRPS",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/CRPS/events?id=84fb257e-2db5-48ab-a04b-dad3cd91353e",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "SayarA",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/SayarA/events?id=ad8596d6-7af5-48e9-a0e7-e9ba9e4913c7",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "けーじぇー",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/AXIS%20%E3%81%91%E3%83%BC%E3%81%98%E3%81%87%E3%83%BC%E3%83%9E%E3%83%B3EX/events?id=14a8951c-a981-4234-aacb-d496b88008e3",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "AXIS けーじぇーマンEX"
+      ]
+    },
+    {
+      "name": "素人A",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E7%B4%A0%E4%BA%BAA/events?id=f48bcc92-0dd6-4f2f-8b58-cd77e9a9d2fd",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ルビー",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/INFL%20%E3%83%AB%E3%83%93%E3%83%BC/events?id=3d3f63c0-0888-4b19-b580-7203307cf478",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "INFL ルビー"
+      ]
+    },
+    {
+      "name": "ナルトのかぐやを探しています",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%83%8A%E3%83%AB%E3%83%88%E3%81%AE%E3%81%8B%E3%81%90%E3%82%84%E3%82%92%E6%8E%A2%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99/events?id=a48e6562-6921-423d-96f2-f53c6ea42546",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "あくりゅありー",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%83%80%E3%83%BC%E3%82%AF%E3%83%8D%E3%82%B9%E3%82%A2%E3%82%AF%E3%83%81%E3%83%A5%E3%82%A2%E3%83%AA%E3%83%BC/events?id=f06feadc-08bd-4215-b7e9-783fb2e8f0fb",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "ダークネスアクチュアリー"
+      ]
+    },
+    {
+      "name": "しんむ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/rebel%20%E3%81%97%E3%82%93%E3%82%80/events?id=03b015cc-3489-46f7-b262-3199f8c60cda",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "rebel しんむ"
+      ]
+    },
+    {
+      "name": "h.tr_ .",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/h.tr_%20./events?id=c4727341-e373-4443-9d05-314b9eb8d6a1",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "陸奥 怜.",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E9%99%B8%E5%A5%A5%20%E6%80%9C./events?id=d30a2c9f-8643-4499-af8e-34844b445eff",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "狂乱のネコドラゴン",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E7%8B%82%E4%B9%B1%E3%81%AE%E3%83%8D%E3%82%B3%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3/events?id=80598cd5-c734-4d46-a1cf-4dbb2f6204e6",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "adsbh122b1h",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/adsbh122b1h/events?id=37334ee1-7d8c-4e2b-8396-eaa8d5fcd5fa",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "琉気屋詩寝",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E7%90%89%E6%B0%97%E5%B1%8B%E8%A9%A9%E5%AF%9D/events?id=fe53481b-976d-4da4-8ad3-77c7c5803be4",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "ｍayuto",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%EF%BD%8Dayuto/events?id=1c4357c5-1304-4c07-a5e1-58c163e86fa1",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "しんぴよ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/FTW%20%E3%81%97%E3%82%93%E3%81%B4%E3%82%88/events?id=7e86b1f1-39c0-4a12-bb19-4df48d7bdaee",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "FTW しんぴよ"
+      ]
+    },
+    {
+      "name": "ジョーhit",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/%E3%82%B8%E3%83%A7%E3%83%BChit/events?id=02ae013a-e582-4994-9e71-3bdf94aed00b",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "s2._.にゃんおぇǃ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/s2._.%E3%81%AB%E3%82%83%E3%82%93%E3%81%8A%E3%81%87%C7%83/events?id=af603511-35ab-49e3-92de-f4acbc8926a9",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "PANDA",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/MMC%20PANDA/events?id=46d7aaf9-94e4-4a61-93af-6314df94b2fc",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": [
+        "MMC PANDA"
+      ]
+    },
+    {
+      "name": "mmc sunesama 7ǃ",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/mmc%20sunesama%207%C7%83/events?id=aaad73a7-2e54-4b2a-8d5b-8f8520da0cec",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "orca Roma2006",
+      "home": "ASIA",
+      "source_url": "https://fortnitetracker.com/profile/all/orca%20Roma2006/events?id=07d779d3-7ac0-4ff3-9f3f-550c7f8bd505",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    },
+    {
+      "name": "VAMOS SVǃ",
+      "home": "ASIA",
+      "source_url": "https://github.com/takezion62-hash/asia-on-tour/blob/main/players.json",
+      "home_basis": "ASIA ON TOUR curated roster; provisional home region",
+      "aliases": []
+    }
+  ]
+}
