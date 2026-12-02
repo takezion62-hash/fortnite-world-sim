@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{generate}=require('./commentary.js'),nm=x=>x,src={region:'ASIA',first_match:1,matches:3,knockout:false};
+const row=(id,rank,points,place,k,tactic)=>({players:[id],rank,points,last:[2,1,place,k,20,tactic]});
+const old=[row('Alpha',1,60,1,4,'A'),row('Beta',2,50,2,2,'P'),row('Gamma',8,15,8,0,'B')],rows=[row('Beta',1,100,1,9,'A'),row('Alpha',2,96,4,2,'P'),row('Gamma',3,70,2,4,'A')];
+const text=generate(src,2,rows,old,nm).map(x=>x.text).join('\n');
+assert.match(text,/首位交代！ AlphaからBeta/);assert.match(text,/9K/);assert.match(text,/8位から3位/);assert.match(text,/順位重視.*対面・キル狙い/);assert.match(text,/残り1試合/);assert.ok(!text.includes('再生終了'));
+assert.ok(!generate(src,0,[],[],nm).map(x=>x.text).join('').includes('Beta'));
+assert.match(generate(src,3,rows,old,nm).map(x=>x.text).join(''),/全試合の再生終了/);
+assert.match(generate({...src,knockout:true},2,rows,old,nm).map(x=>x.text).join(''),/VR突破/);
+const tied=generate(src,2,[row('Beta',1,100,1,9,'A'),row('Alpha',2,100,1,9,'P')],[],nm).map(x=>x.text).join('');
+assert.match(tied,/同率2組/);assert.match(tied,/2組が勝利/);assert.match(tied,/2位と同ポイント/);
+console.log('COMMENTARY PASS: win, kills, lead change, tactics, climb, no future results, ties');

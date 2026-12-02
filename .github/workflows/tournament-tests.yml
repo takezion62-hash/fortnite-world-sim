@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '*.py'
+      - '*.js'
+      - 'index.html'
       - 'initial.json'
       - 'roster_expansion_07.json'
       - '.github/workflows/tournament-tests.yml'
@@ -36,3 +38,5 @@ jobs:
         run: python3 test_tactics.py
       - name: Verify read-only per-match replay and round availability
         run: python3 test_replay.py
+      - name: Verify match commentary
+        run: node test_commentary.js
