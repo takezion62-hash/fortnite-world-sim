@@ -18,9 +18,15 @@ assert service.week_date(5)=='2026-04-29' and service.week_date(5,6)=='2026-05-0
 assert service.event_dates(1,'division1',1)[-1]['date']=='2026-04-06'
 assert service.event_dates(1,'division1',2)==[{'date':'2026-04-04','stage':'順位決定戦'}]
 assert v['calendar']['victory_v14_start']==1
-assert v['calendar']['qualifier_caps']['victory_br']['ASIA']==600
-assert v['calendar']['qualifier_caps']['victory_reload']['EU']==480
-assert v['calendar']['qualifier_caps']['victory_duo_reload']['EU']==240
+# Independent capacity oracle for each region, using the published percentage rules.
+import math
+home_counts=Counter(p['home'] for p in v['roster'])
+for kind,lobby,percent,team_size in [('victory_br',100,0.65,1),('victory_reload',40,0.60,1),('victory_duo_reload',20,0.60,2)]:
+ for r in engine.R:
+  expected=max(engine.CAPS[kind][r], math.ceil((home_counts[r]//team_size)*percent/lobby)*lobby)
+  assert v['calendar']['qualifier_caps'][kind][r]==expected,(kind,r,expected)
+  assert v['calendar']['pools'][kind][r]==300*team_size*(expected//lobby)
+print('VICTORY CAPACITY PASS',json.dumps({k:v['calendar']['qualifier_caps'][k] for k in engine.VICTORY_LOBBIES}))
 assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==515
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}

@@ -26,6 +26,14 @@ jobs:
           PY
       - name: Collect public FNCS participants
         run: python3 collect_roster_27.py
+      - name: Preserve collected data before testing
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c roster-expansion-27
+          git add roster_expansion_07.json roster_expansion_report_27.json index.html test_tournament_expansion.py test_autonomous.py
+          git commit -m 'v2.7: collected roster candidate (validation pending)'
+          git push origin HEAD:refs/heads/roster-expansion-27
       - name: Verify progressed save migration and new player IDs
         run: |
           python3 - <<'PY'
@@ -51,11 +59,15 @@ jobs:
         run: python3 test_tournament_expansion.py
       - name: Validate autonomy
         run: python3 test_autonomous.py
-      - name: Preserve tested expansion on separate branch
+      - name: Verify remaining regressions
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c roster-expansion-27
-          git add roster_expansion_07.json roster_expansion_report_27.json index.html test_tournament_expansion.py test_autonomous.py
-          git commit -m 'v2.7: append verified competitive player roster'
+          for t in test_victory_migration.py test_daily_engine.py test_team_cash.py test_unlimited_travel.py test_lightweight.py test_editorial.py test_tactics.py test_replay.py test_race_rules.py; do
+            python3 "$t" || exit 1
+          done
+          node test_commentary.js
+          node test_next_plan.js
+          node test_race.js
+      - name: Mark validated candidate
+        run: |
+          git commit --allow-empty -m 'v2.7: full roster regression passed'
           git push origin HEAD:refs/heads/roster-expansion-27

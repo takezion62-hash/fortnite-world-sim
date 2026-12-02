@@ -1,5 +1,22 @@
 import copy, json
 import service, engine
+from pathlib import Path
+from unittest.mock import patch
+# Keep the original v1.3 baseline cohort deterministic even when the live roster grows.
+# New-cohort capacity, full-season simulation and actual old-save migration are tested separately.
+original_expand=service.expand_roster
+original_read=Path.read_text
+def baseline_read(self,*args,**kwargs):
+ raw=original_read(self,*args,**kwargs)
+ if self.name=='roster_expansion_07.json':
+  manifest=json.loads(raw)
+  manifest['players']=manifest['players'][:4155]
+  return json.dumps(manifest,ensure_ascii=False)
+ return raw
+def baseline_expand(s):
+ with patch.object(Path,'read_text',baseline_read):
+  return original_expand(s)
+service.expand_roster=baseline_expand
 def measure(s):
  return {'earners':sum(p['total']>0 for p in s['players']),'vc_earners':sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in s['players']),'vc_prize':sum(sum(p['by_event'].get(k,0) for k in engine.VICTORY_LOBBIES) for p in s['players']),'total':sum(p['total'] for p in s['players'])}
 service.initial()
