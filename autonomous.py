@@ -9,13 +9,91 @@ STYLES=('aggressive','strategist','balanced','traveler','patient')
 def clamp(x,a,b):return max(a,min(b,x))
 def prepare(s):
  s.setdefault('autonomy_start_week',s['week']+1)
+ s.setdefault('entry_policy_start_week',s['week']+1)
  for p in s['players']:
   c=p['career']
-  if 'autonomy' in c:continue
+  if 'autonomy' in c:
+   c['autonomy'].setdefault('entry_policy',new_entry_policy())
+   continue
   rng=random.Random(str(s['seed'])+':agent:'+p['id'])
   style=rng.choice(STYLES)
-  c['autonomy']={'style':style,'risk':round(rng.uniform(.2,.95),3),'energy':100.,'goal':'first_prize' if not p['total'] else 'consistent','focus':min(SKILLS,key=lambda k:p['abilities'][k]),'reason':'初期方針','regions':{},'history':[],'days':0,'actions':{},'goal_since':s['week'],'goal_baseline':p['total'],'goal_progress':0,'offers_rejected':0}
+  c['autonomy']={'style':style,'risk':round(rng.uniform(.2,.95),3),'energy':100.,'goal':'first_prize' if not p['total'] else 'consistent','focus':min(SKILLS,key=lambda k:p['abilities'][k]),'reason':'初期方針','regions':{},'history':[],'days':0,'actions':{},'goal_since':s['week'],'goal_baseline':p['total'],'goal_progress':0,'offers_rejected':0,'entry_policy':new_entry_policy()}
  return s
+
+# v2.8: bounded preference learning and coordinated tournament registration.
+FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world')
+def new_entry_policy():
+ return {'families':{},'entered_home':0,'entered_away':0,'skipped_home':0,'declined_away':0,'last':None,'reasons':{}}
+def family(kind):
+ if kind.startswith('division'):return 'division'
+ if kind.startswith('cash_'):return 'team_cash'
+ if kind in ('victory_reload','victory_duo_reload'):return 'victory_reload'
+ return kind
+def preference(p,kind):
+ a=p['career']['autonomy'];f=family(kind);m=a['entry_policy']['families'].get(f,{})
+ entries=m.get('entries',0)
+ # Shrink sparse results towards neutral; a lucky first prize alone is not decisive.
+ weight=entries/(entries+5)
+ form=(m.get('score',.5)-.5)*weight
+ paid=(m.get('paid',0)/max(1,entries))*weight
+ goal=a['goal'];style=a['style'];value=.76
+ if f=='division' and goal in ('division_climb','major_title'):value+=.18
+ if f in ('victory_br','victory_reload','performance') and goal=='first_prize':value+=.09
+ if f in ('cash','team_cash','practice') and goal=='consistent':value+=.12
+ if f=='victory_reload' and style=='aggressive':value+=.08
+ if f in ('cash','practice','division') and style in ('patient','strategist'):value+=.06
+ if f=='team_cash' and p.get('duo_id'):value+=.035
+ return clamp(value+.38*form+.18*paid,.45,.98)
+def registration_score(p,kind,dest,load,important=False,minimum=0):
+ a=p['career']['autonomy'];home=dest==p['home'];energy=a['energy'];pref=preference(p,kind)
+ if home and kind=='division':return 1.,'division_priority'
+ pressure=clamp((energy-15)/70,.12,1.)
+ # A qualifier or final already entered takes precedence over another optional cup.
+ schedule=1/(1+.13*load)
+ reserve=.78 if important else 1.
+ if home:
+  chance=clamp(pref*(.5+.5*pressure)*schedule*reserve,.08,.98)
+ else:
+  chance=clamp(travel_probability(p,dest,minimum)*(.55+.55*pref)*pressure*schedule*reserve,0,1)
+ reason='reserve' if important else 'fatigue' if energy<55 else 'schedule' if load>=2 else 'specialty' if pref>=.85 else 'opportunity'
+ return chance,reason
+def make_registration(s,w,d,ps):
+ # Per-day ledger is transient, independent RNG prevents registration from using match RNG.
+ rng=random.Random(s['seed']+28000019*w+710003*d)
+ load=Counter()
+ for ev in s.get('daily_pending',[]):
+  # Pending rounds cannot be abandoned. Count them as reservations on the next day.
+  if ev['last_offset']!=d-1:continue
+  rows=ev['rounds']
+  ts=ev['entrants']
+  if ev['kind'].startswith('cash_') or ev['kind']=='practice':
+   q=rows.get('予選',[]);limit=ev.get('qualifier_cap',50);ts=[x['players'] for x in q[:limit]]
+  elif ev['kind']=='division1' and '予選 累計' in rows:
+   ts=[x['players'] for x in rows['予選 累計'][:50]]
+  for t in ts:
+   for i in t:load[i]+=1
+ sw=(w-1)%12+1;locked={i for t in s['world_slots'] for i in t}
+ def pick(t,kind,dest,minimum=0):
+  scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
+  # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
+  chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
+  yes=rng.random()<prob
+  for i,(_,reason) in zip(t,scored):
+   p=ps[i];a=p['career']['autonomy']['entry_policy'];home=p['home']==dest
+   key=('entered_home' if home else 'entered_away') if yes else ('skipped_home' if home else 'declined_away')
+   a[key]+=1
+   if yes or home:
+    a['last']={'week':w,'day':d,'kind':kind,'region':dest,'entered':yes,'reason':reason,'chance':round(prob,3)}
+    a['reasons'][reason]=a['reasons'].get(reason,0)+1
+   if yes:load[i]+=1
+  return yes
+ return pick
+def observe_family(a,kind,score,prize):
+ f=family(kind)
+ if f not in FAMILIES:return
+ m=a['entry_policy']['families'].setdefault(f,{'entries':0,'paid':0,'prize':0,'score':.5})
+ m['entries']+=1;m['paid']+=int(prize>0);m['prize']+=prize;m['score']=round(.8*m['score']+.2*score,4)
+
 def plan(s,w,ps):
  locked={i for t in s['world_slots'] for i in t}
  for p in ps.values():
@@ -60,6 +138,7 @@ def accepts(p,pay,members):
  return yes
 def daily(s,w,d,ps,events,pending):
  workload=Counter();paid=Counter();observed=Counter()
+ policy_active=w>=s.get('entry_policy_start_week',10**12)
  for ev in events:
   r=ev['region']
   for team in ev['entrants']:
@@ -72,6 +151,7 @@ def daily(s,w,d,ps,events,pending):
    prize=row.get('prize_each',0) if row else 0
    for i in team:
     paid[i]+=prize;observed[i]+=1
+    if policy_active:observe_family(ps[i]['career']['autonomy'],ev['kind'],score,prize)
     if r not in REGIONS:continue
     a=ps[i]['career']['autonomy'];m=a['regions'].setdefault(r,{'entries':0,'paid':0,'prize':0,'score':.5})
     m['entries']+=1;m['paid']+=int(prize>0);m['prize']+=prize;m['score']=round(.8*m['score']+.2*score,4)
@@ -103,5 +183,9 @@ def validate(s):
   assert a['goal'] in GOALS and a['style'] in STYLES and a['focus'] in SKILLS
   assert 0<=a['energy']<=100 and 0<=a['risk']<=1 and len(a['history'])<=14
   assert a['days']==sum(a['actions'].values())
+  ep=a.get('entry_policy')
+  if ep is not None:
+   assert all(isinstance(ep[k],int) and ep[k]>=0 for k in ('entered_home','entered_away','skipped_home','declined_away'))
+   assert set(ep['families'])<=set(FAMILIES) and all(m['entries']>=m['paid']>=0 and 0<=m['score']<=1 and m['prize']>=0 for m in ep['families'].values())
   assert all(m['entries']>=m['paid']>=0 and 0<=m['score']<=1 and m['prize']>=0 for m in a['regions'].values())
  return True
