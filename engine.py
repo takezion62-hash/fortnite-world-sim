@@ -1,6 +1,7 @@
 """Offline fictional competitive simulator v0.4. python ... SAVE --weeks 1 --out NEXT.json"""
 import argparse, json, random, math, statistics, copy
 import ai
+import division_v12 as dv
 from collections import Counter, defaultdict
 from pathlib import Path
 R=('EU','NAC','NAW','BR','ASIA','ME','OCE'); ORDER=('OCE','ASIA','ME','EU','BR','NAC','NAW')
@@ -142,26 +143,9 @@ def run_extras(s,w,sw,ps,duos,home,record,events):
  # Separate RNG: existing event outcomes are not perturbed by extra event simulation.
  rng=random.Random(s['seed']+900019*w)
  groups={}
- if sw in DIV_WEEKS or sw in PRACTICE_WEEKS:
-  groups={r:division_groups(duos[r],ps) for r in R}
- if sw in DIV_WEEKS:
-  for r in R:
-   rows=[simulate(ts,ps,r,rng,8,50,FN,2) for ts in groups[r]]
-   # Swap equal numbers across adjacent divisions; never move the same middle team twice.
-   a=min(max(1,len(rows[1])//5),len(rows[0])//4,len(rows[1])//2)
-   b=min(max(1,len(rows[2])//5),len(rows[2]),max(0,len(rows[1])-a),len(rows[1])//2)
-   for level,rs in enumerate(rows,1):
-    for idx,x in enumerate(rs):
-     new=level
-     if level==1 and a and idx>=len(rs)-a:new=2
-     elif level==2:
-      if idx<a:new=1
-      elif b and idx>=len(rs)-b:new=3
-     elif level==3 and idx<b:new=2
-     x['division_before']=level;x['division_after']=new
-     for i in x['players']:ps[i]['division']=new
-    record('division'+str(level),r,groups[r][level-1],[],rs,[])
-    events[-1]['division_movements']={'promoted':sum(x['division_after']<level for x in rs),'relegated':sum(x['division_after']>level for x in rs)}
+ if sw in DIV_WEEKS:dv.run(s,w,ps,duos,record,events,simulate,FN,rating)
+ if sw in PRACTICE_WEEKS:
+  groups={r:[[t for t in duos[r] if all(ps[i]['regional_divisions'][r]==1 for i in t)],[],[]] for r in R}
  def assign(src):
   assigned={r:list(src[r]) for r in R}
   for r in R:
@@ -172,7 +156,9 @@ def run_extras(s,w,sw,ps,duos,home,record,events):
  if sw in PRACTICE_WEEKS:
   assigned=assign({r:groups[r][0] for r in R})
   for r in ORDER:
-   ts=assigned[r];q=simulate(ts,ps,r,rng,8,50,FN,2)
+   ts=assigned[r]
+   if not ts:continue
+   q=simulate(ts,ps,r,rng,8,50,FN,2)
    f=simulate([tuple(x['players']) for x in q[:50]],ps,r,rng,6,50,PRACTICE_PTS,4)
    record('practice',r,ts,q,f,practice[r])
  if sw in PERF_WEEKS:
@@ -244,16 +230,16 @@ def validate(s):
    assert len(ent)==len(e['entrants']) and len({i for t in ent for i in t})==len(ent)*n
    for t in ent:
     for i in t:appear[i]+=1;assert i in ps
-    if kind in ('major','reload','division1','division2','division3'):assert all(ps[i]['home']==r for i in t)
+    if kind in ('major','reload') or (kind.startswith('division') and not e.get('division_rules')):assert all(ps[i]['home']==r for i in t)
    if kind=='major':
     validate_major(e)
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
-    limit={'reload':40,'practice':50,'performance':26}.get(kind) if kind in ('reload','practice','performance') else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
-    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=event_money(kind,x,table)
+    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=event_money(kind,x,[] if kind.startswith('division') and not e.get('division_rules') else table)
     assert x['prize_each']==money and x['team_prize']==n*money;payout+=n*money
     for i in t:
      tot[i]+=money;wt[i,w['week']]+=money;vr[i]+=x['vr'];wins[i]+=int(rank==1 and not kind.startswith('victory'));bykind[i][kind]+=money;byregion[i][r]+=money
@@ -261,7 +247,8 @@ def validate(s):
      elif ps[i]['home']!=r:away[i]+=money
    assert payout==e['pool']
    if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4
-   if kind.startswith('division'):
+   if kind.startswith('division') and e.get('division_rules'):dv.validate_event(e,ps)
+   elif kind.startswith('division'):
     assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0
     level=int(kind[-1]);assert all(x['division_before']==level and 1<=x['division_after']<=3 and abs(x['division_after']-level)<=1 for x in e['results'])
  for i,p in ps.items():
