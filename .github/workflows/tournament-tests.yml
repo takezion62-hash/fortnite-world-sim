@@ -17,9 +17,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Verify independent format teams and migration
+        run: python3 test_format_teams_v37.py
       - name: Verify save generations, atomic verification and archive compatibility
         run: |
           python3 test_save_generations_v353.py

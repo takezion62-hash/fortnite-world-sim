@@ -3,6 +3,7 @@ import engine, ai
 import daily_engine
 import autonomous
 import tactics
+import format_teams
 from pathlib import Path
 state=None
 _week_summary_cache={}
@@ -377,7 +378,7 @@ def detail(id):
    elif any(id in t for t in e['entrants']):hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
    if len(hist)>=200:break
   if len(hist)>=200:break
- return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)))
+ return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
 def day_rows(rs,first,last):
  out=[]
  for x in rs:

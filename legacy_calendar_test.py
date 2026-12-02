@@ -7,6 +7,7 @@ def legacy_calendar(data):
  s=json.loads(data) if isinstance(data,str) else data
  s.setdefault('weekly_cups_start_week',10**12)
  s.setdefault('org_expansion_v33_enabled',False)
+ s.setdefault('format_teams_start_week',10**12)
  return original_load(s)
 service.load=legacy_calendar
 def legacy_summary(s):
