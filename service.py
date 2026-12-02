@@ -103,6 +103,33 @@ def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
 def player(p):
  c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],joined_week=p.get('joined_week',1),division=p.get('division',3),regional_divisions=p.get('regional_divisions',{}),total=p['total'],overseas=p['overseas'],lan=p['lan'],weekly=p['weekly'],rating=round(ai.rating(p),2),role=c['role'],org=c['org'],duo=p['duo_id'],last=p['weekly'][-1] if p['weekly'] else 0,salary=c['salary'],salary_total=c['salary_total'],wins=p['wins'],vr=p['vr'],events_played=p['events_played'],duo_changes=c['duo_changes'],org_changes=c['org_changes'])
+# Fictional game calendar. Each simulation week runs Wednesday through Tuesday.
+from datetime import date,timedelta
+CALENDAR_EPOCH=date(2026,4,1)
+def week_date(week,offset=0):
+ return (CALENDAR_EPOCH+timedelta(days=7*(week-1)+offset)).isoformat()
+def date_patterns():
+ return {
+ 'victory_br':[[0,'予選・決勝']],
+ 'victory_reload':[[1,'予選・決勝']],
+ 'victory_duo_reload':[[1,'予選・決勝']],
+ 'cash':[[2,'予選・決勝']],
+ 'division1':[[3,'予選 Day 1'],[4,'予選 Day 2'],[5,'決勝']],
+ 'division2':[[3,'Day 1'],[4,'Day 2']],
+ 'division3':[[3,'Day 1'],[4,'Day 2']],
+ 'division4':[[3,'Day 1'],[4,'Day 2']],
+ 'division5':[[3,'Day 1'],[4,'Day 2']],
+ 'division_legacy':[[3,'順位決定戦']],
+ 'practice':[[3,'予選'],[4,'決勝']],
+ 'performance':[[6,'予選・決勝']],
+ 'major':[[2,'Play-In Day 1'],[3,'Play-In Day 2'],[4,'Heats'],[5,'LCQ・Last Chance・決勝 Day 1'],[6,'決勝 Day 2']],
+ 'reload':[[2,'予選'],[3,'決勝']],
+ 'world':[[4,'決勝 Day 1'],[5,'決勝 Day 2']]
+ }
+def event_dates(week,kind,division_start=1):
+ key='division_legacy' if kind.startswith('division') and week<division_start else kind
+ return [{'date':week_date(week,offset),'stage':stage} for offset,stage in date_patterns()[key]]
+
 def calendar_rules(s):
  # The engine uses 12-week seasons. Major/Reload/LAN dates are fixed in advance().
  schedule={k:list(s['rules']['calendar'][k]) for k in ('victory_br','victory_reload','victory_duo_reload','cash')}
@@ -117,16 +144,16 @@ def calendar_rules(s):
  pools['division1']={r:sum(engine.dv.TEAM_PRIZES[r]) for r in REGIONS}
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
- return dict(schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'])
+ return dict(epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'])
 
 def summary():
  s=state;ps=s['players'];r=sorted((player(p) for p in ps),key=lambda p:(-p['total'],p['id']));names={p['id']:p['name'] for p in ps};weeks=[];old=0;region={k:0 for k in REGIONS};types=collections.Counter();events=[]
  for p in ps:region[p['home']]+=p['total'];types.update(p['by_event'])
  for w in s['weeks']:
-  pool=sum(e['pool'] for e in w['events']);old+=pool;weeks.append({'week':w['week'],'pool':pool,'total':old});
+  pool=sum(e['pool'] for e in w['events']);old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old});
   for e in w['events']:
-    events.append(dict(week=w['week'],id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
- return dict(calendar=calendar_rules(s),victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+    events.append(dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
+ return dict(calendar=calendar_rules(s),current_date=week_date(s['week']+1),last_completed_date=week_date(s['week'],6) if s['week'] else None,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 def detail(id):
  p=next(p for p in state['players'] if p['id']==id);hist=[]
  for w in state['weeks']:
@@ -140,7 +167,7 @@ def event(id):
   for e in w['events']:
    if e['id']==id:
     def rows(rs):return [{k:v for k,v in x.items() if k!='matches'} for x in rs]
-    out={k:v for k,v in e.items() if k not in ('qualifier','results','stages','entrants')};out['rounds']={'決勝':rows(e['results'])}
+    out={k:v for k,v in e.items() if k not in ('qualifier','results','stages','entrants')};out['rounds']={'決勝':rows(e['results'])};out['sessions']=event_dates(w['week'],e['kind'],state['division_v12_start'])
     if e['qualifier']:out['rounds']['予選']=rows(e['qualifier'])
     if 'stages' in e:
      for h in e['stages']['heats']:out['rounds']['Heat '+str(h['heat'])]=rows(h['results'])

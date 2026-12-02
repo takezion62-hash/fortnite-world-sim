@@ -9,6 +9,10 @@ v=service.load(old)
 assert len(v['roster'])==5223 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
 assert len(v['calendar']['schedule'])==14
+assert v['current_date']=='2026-04-01' and v['calendar']['epoch']=='2026-04-01'
+assert service.week_date(5)=='2026-04-29' and service.week_date(5,6)=='2026-05-05'
+assert service.event_dates(1,'division1',1)[-1]['date']=='2026-04-06'
+assert service.event_dates(1,'division1',2)==[{'date':'2026-04-04','stage':'順位決定戦'}]
 assert v['calendar']['victory_v14_start']==1
 assert v['calendar']['qualifier_caps']['victory_br']['ASIA']==600
 assert v['calendar']['qualifier_caps']['victory_reload']['EU']==480
@@ -17,6 +21,9 @@ assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['sch
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}
 v=service.advance(2)
+assert v['current_date']=='2026-04-15' and v['weeks'][0]['start_date']=='2026-04-01'
+assert all(e['sessions'] for e in v['events'])
+assert all(service.event(e['id'])['sessions']==e['sessions'] for e in v['events'][:3])
 assert all(p['regional_divisions'][r]<=before[p['id']][r] for p in service.state['players'] for r in engine.R)
 events=service.state['weeks'][1]['events']
 assert sum(e['kind']=='performance' for e in events)==7
@@ -37,4 +44,7 @@ assert engine.validate(service.state)['total']==v['total']
 ai.validate_careers(service.state)
 assert v['earners']>1620 and v['victory_earners']>0
 print('VICTORY EXPANDED',json.dumps({'earners':v['earners'],'vc_earners':v['victory_earners'],'vc_prize':sum(v['types'].get(k,0) for k in engine.VICTORY_LOBBIES),'total':v['total'],'events':v['eventCount'],'caps':v['calendar']['qualifier_caps']}))
+assert v['current_date']=='2026-06-24'
+assert v['last_completed_date']=='2026-06-23'
+print('DATE CALENDAR PASS',v['current_date'],v['last_completed_date'])
 print('FULL SEASON PASS',v['eventCount'],v['total'])
