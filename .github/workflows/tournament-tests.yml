@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify native backup archive and recovery progress UI
+        run: |
+          python3 test_recovery_archive_v352.py
+          node test_recovery_ui_v352.js
       - name: Verify non-destructive save recovery and snapshot syntax
         run: |
           python3 test_recovery_v351.py

@@ -31,7 +31,7 @@ async function autosave(){
  savedCount=n;savedCompleted=completed;return true
 }
 // A single read transaction prevents pairing one tab's core with another tab's weeks.
-async function readSnapshot(){
+async function readSnapshot(progress=()=>{}){
  const d=await db();
  return new Promise((resolve,reject)=>{
   const t=d.transaction('saves','readonly'),st=t.objectStore('saves');let meta=null,legacy=null,error=null;
@@ -43,8 +43,8 @@ async function readSnapshot(){
    meta=first.result||null;
    if(!meta){const q=st.get('current');q.onsuccess=()=>{legacy=q.result||null};return}
    if(meta.version!==19||!Number.isInteger(meta.count)||meta.count<0)throw Error('セーブ情報が不正です');
-   input(meta.core);py.runPython('service.restore_begin(save_blob)');
-   const next=i=>{if(i>=meta.count)return;const q=st.get('v19-week-'+i);q.onsuccess=()=>{try{if(typeof q.result!=='string')throw Error('週データ不足 W'+(i+1));input(q.result);py.runPython('service.restore_week(save_blob)');next(i+1)}catch(e){fail(e)}}};
+   progress('セーブ本体を読み込み中…');input(meta.core);py.runPython('service.restore_begin(save_blob)');
+   const next=i=>{if(i>=meta.count)return;const q=st.get('v19-week-'+i);q.onsuccess=()=>{try{if(typeof q.result!=='string')throw Error('週データ不足 W'+(i+1));input(q.result);py.runPython('service.restore_week(save_blob)');progress('大会履歴の読み込み '+(i+1)+' / '+meta.count+'週');next(i+1)}catch(e){fail(e)}}};
    next(0);
   }catch(e){fail(e)}};
  });
@@ -54,18 +54,20 @@ function markLoaded(meta){
  savedCompleted=Math.max(0,savedCount-1); // Conservatively rewrite the latest stored week on first save.
  initialized=true;
 }
-async function restore(){
- const {meta,legacy}=await readSnapshot();let result;
+async function restore(progress){
+ const {meta,legacy}=await readSnapshot(progress);let result;
+ progress('保存内容と大会記録を照合中…');
  if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_finish()),ensure_ascii=False)');
  else if(legacy){input(legacy);result=py.runPython('json.dumps(service.browser_view(service.load(save_blob)),ensure_ascii=False)')}
  else result=py.runPython('json.dumps(service.browser_view(service.initial()),ensure_ascii=False)');
  markLoaded(meta);return JSON.parse(result)
 }
-async function recover(op){
- const {meta,legacy}=await readSnapshot();
+async function recover(op,progress){
+ const {meta,legacy}=await readSnapshot(progress);
  if(!meta&&!legacy)throw Error('復旧対象のセーブがありません');
  if(op==='backup'){if(meta)return py.runPython('service.restore_raw()');return legacy}
  const commit=op==='recovery_commit';
+ progress('大会履歴から賞金・成績を検証中…');
  let result;
  if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_recovery('+ (commit?'True':'False') +')),ensure_ascii=False)');
  else{input(legacy);result=py.runPython('json.dumps(service.browser_view(service.recover_candidate(json.loads(save_blob),'+(commit?'True':'False')+')),ensure_ascii=False)')}
@@ -77,8 +79,9 @@ self.onmessage=({data:m})=>{queue=queue.then(()=>handle(m))};
 async function handle(m){try{
  if(!initPromise)initPromise=init();await initPromise;
  let result;
- if(m.op==='restore')result=await restore();
- else if(['backup','recovery_preview','recovery_commit'].includes(m.op))result=await recover(m.op);
+ const progress=v=>self.postMessage({id:m.id,progress:v});
+ if(m.op==='restore')result=await restore(progress);
+ else if(['backup','recovery_preview','recovery_commit'].includes(m.op))result=await recover(m.op,progress);
  else if(m.op==='autosave'){if(!initialized)throw Error('セーブ未読込');result=await autosave()}
  else {
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0}

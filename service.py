@@ -220,6 +220,19 @@ def restore_finish():
  try:return load(restoring)
  finally:restoring=None
 
+def decode_recovery_archive(archive):
+ # Portable decoder for the read-only backup. No writes or state changes.
+ if isinstance(archive,str):archive=json.loads(archive)
+ if archive.get('format')!='fws-indexeddb-backup-v1':raise ValueError('Unknown backup format')
+ records=dict(archive['records'])
+ meta=records.get('current_v19')
+ if meta:
+  assert meta['version']==19 and isinstance(meta['count'],int) and meta['count']>=0
+  s=unpack(meta['core']);s['weeks']=[unpack(records['v19-week-'+str(i)]) for i in range(meta['count'])]
+  return s
+ if records.get('current'):return json.loads(records['current'])
+ raise ValueError('No saved game in backup')
+
 def restore_raw():
  # Read-only export of an assembled save, even when its totals fail validation.
  try:return json.dumps(restoring,ensure_ascii=False,separators=(',',':'))
