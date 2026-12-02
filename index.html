@@ -47,17 +47,17 @@ function calendarRows(config,season,events,now){
     const event=recorded.get(`${week}|${region}|${kind}`);
     const duo=['victory_duo_reload','cash_duos','major','world','division1','division2','division3','division4','division5','practice'].includes(kind);
     const reload=['victory_reload','victory_duo_reload','reload'].includes(kind);
-    const special=config.platform_cups?.[kind]||config.more_cups?.[kind]||config.elite_cups?.[kind];const vc=!special&&kind.startsWith('victory'),newCap=week>=(config.final100_start_week??Infinity)?config.final100_caps?.[kind]:undefined,vCap=event?.qualifier_cap??newCap??(vc?(week<config.victory_v14_start?config.legacy_qualifier_caps[kind][region]:config.qualifier_caps[kind][region]):null);
+    const special=config.platform_cups?.[kind]||config.more_cups?.[kind]||config.elite_cups?.[kind];const vc=!special&&kind.startsWith('victory'),vCap=vc?(event?.qualifier_cap??(week<config.victory_v14_start?config.legacy_qualifier_caps[kind][region]:config.qualifier_caps[kind][region])):null;
     const vPool=vc?300*(kind==='victory_duo_reload'?2:1)*Math.ceil(vCap/config.victory_lobbies[kind]):null;
-    const sessions=event?.sessions??config.date_patterns[kind.startsWith('division')&&week<config.division_v12_start?'division_legacy':kind].map(([d,stage])=>({date:dateOfWeek(config,week,d),stage:kind==='unreal_cup'&&newCap?'予選・決勝':stage}));
-    result.push({week,sw,kind,region,event,sessions,vCap,format:special?special.mode+'・'+({1:'ソロ',2:'デュオ',3:'トリオ',4:'スクワッド'}[special.size]):(reload?'Reload':'BR')+'・'+(kind==='cash_squads'?'スクワッド':['performance','cash_trios'].includes(kind)?'トリオ':duo?'デュオ':'ソロ'),planned:newCap?config.final100_pools[kind][region]:vc?vPool:kind==='division1'&&week<config.division_v12_start?0:config.pools[kind][region],actual:event?.pool,status:event?(event.in_progress?'live':'done'):week<=now?'missing':'upcoming'});
+    const sessions=event?.sessions??config.date_patterns[kind.startsWith('division')&&week<config.division_v12_start?'division_legacy':kind].map(([d,stage])=>({date:dateOfWeek(config,week,d),stage}));
+    result.push({week,sw,kind,region,event,sessions,vCap,format:special?special.mode+'・'+({1:'ソロ',2:'デュオ',3:'トリオ',4:'スクワッド'}[special.size]):(reload?'Reload':'BR')+'・'+(kind==='cash_squads'?'スクワッド':['performance','cash_trios'].includes(kind)?'トリオ':duo?'デュオ':'ソロ'),planned:vc?vPool:kind==='division1'&&week<config.division_v12_start?0:config.pools[kind][region],actual:event?.pool,status:event?(event.in_progress?'live':'done'):week<=now?'missing':'upcoming'});
    }
   }
  }
  return result;
 }
 function calendarCondition(row,config){
- const k=row.kind,r=row.region,c=row.vCap??config.qualifier_caps[k]?.[r];if(k==='mobile_series')return 'モバイル専用・Blitz ZBソロ16人。簡略予選8試合→上位16人決勝6試合・地域別Qualifier賞金';if(k==='console_cash')return 'コンソール限定・ゲーム内Platinum以上のデュオ。予選10試合→上位50組・決勝6試合（旧NA賞金をNAC/NAWに適用）';if(k==='console_victory')return 'コンソール限定ZBソロ・Gold以上。予選8試合→上位最大'+c+'人・決勝3試合・1VR各$100';if(k==='unreal_cup')return row.week>=(config.final100_start_week??Infinity)?'Unrealデュオ・予選8試合 → 上位最大50組（100人）・決勝10試合・順位賞金（ゲーム独自）':'ゲーム内Unrealのデュオ・単一ラウンド10試合、順位賞金。実際の支払額は参加組数次第';if(k==='championship_cup')return 'ゲーム独自暫定ルール：デュオ予選10試合→50組・決勝6試合・モデル賞金（公式詳細未確認）';if(k==='reload_elite')return '地域デュオ・予選12試合→上位20組・決勝8試合。世界大会へ各'+config.elite_quotas[r]+'組。同時間のReload Duo VCと選択（簡略形式）';if(k==='reload_world')return '4回の地域大会から最大40組招待・12試合の累計順位賞金（LAN簡略形式）';const special=config.more_cups?.[k];if(special)return `予選${special.qual_matches}試合・上位最大${c}組 → 決勝${special.final_matches}試合・${special.vr_prize?'1VRにつき各'+fmt(special.vr_prize):'順位賞金'}。海外遠征可（開催日・一部得点はゲーム独自）`;
+ const k=row.kind,r=row.region,c=row.event?.qualifier_cap??row.vCap??(row.week>=(config.final100_start_week??Infinity)?config.final100_caps?.[k]:undefined)??config.qualifier_caps[k]?.[r];if(k==='mobile_series')return 'モバイル専用・Blitz ZBソロ16人。簡略予選8試合→上位16人決勝6試合・地域別Qualifier賞金';if(k==='console_cash')return 'コンソール限定・ゲーム内Platinum以上のデュオ。予選10試合→上位50組・決勝6試合（旧NA賞金をNAC/NAWに適用）';if(k==='console_victory')return 'コンソール限定ZBソロ・Gold以上。予選8試合→上位最大'+c+'人・決勝3試合・1VR各$100';if(k==='unreal_cup')return 'ゲーム内Unrealのデュオ・単一ラウンド10試合、順位賞金。実際の支払額は参加組数次第';if(k==='championship_cup')return 'ゲーム独自暫定ルール：デュオ予選10試合→50組・決勝6試合・モデル賞金（公式詳細未確認）';if(k==='reload_elite')return '地域デュオ・予選12試合→上位20組・決勝8試合。世界大会へ各'+config.elite_quotas[r]+'組。同時間のReload Duo VCと選択（簡略形式）';if(k==='reload_world')return '4回の地域大会から最大40組招待・12試合の累計順位賞金（LAN簡略形式）';const special=config.more_cups?.[k];if(special)return `予選${special.qual_matches}試合・上位最大${c}組 → 決勝${special.final_matches}試合・${special.vr_prize?'1VRにつき各'+fmt(special.vr_prize):'順位賞金'}。海外遠征可（開催日・一部得点はゲーム独自）`;
  if(k.startsWith('division')){if(row.week<config.division_v12_start)return '旧ルール：8試合・賞金なし・昇降格';if(k==='division1')return '予選2日・各11試合 → 上位最大50組 → 決勝6試合・順位賞金。地域別資格が必要';return '2日・各11試合。各日上位'+({division2:50,division3:100,division4:200,division5:400}[k])+'組が翌週から昇格。降格なし';}
  if(k==='practice')return 'Div1相当のデュオ・予選8試合・上位50組 → 決勝6試合・順位賞金。海外遠征可';
  if(k==='performance')return 'トリオ・予選8試合・上位'+(c??26)+'組 → 決勝4試合。1VRにつき各$400（計$1,200/組）';
@@ -69,7 +69,7 @@ function calendarCondition(row,config){
  if(k==='world')return '2回のMajorから計50組招待 → 決勝12試合・順位と1キル4pt';
  if(config.team_cash_kinds?.includes(k))return `木曜予選10試合・上位${c}組 → 金曜決勝6試合・上位${config.team_cash_paid[k]}組に順位賞金。海外遠征可（ゲーム独自配分）`;
  if(k==='cash')return `予選10試合・上位${c}人 → 決勝10試合・総合順位で賞金`;
- return `予選8試合・上位${c}${k==='victory_duo_reload'?'組':'人'} → 決勝3試合・1VRにつき1人$100${k==='victory_br'&&row.week>=(config.final100_start_week??Infinity)?'（1ロビー・最大100人）':row.week>=config.victory_v14_start?'（地域の選手数に応じた拡大枠）':''}`;
+ return `予選8試合・上位${c}${k==='victory_duo_reload'?'組':'人'} → 決勝3試合・1VRにつき1人$100${row.week>=config.victory_v14_start?'（地域の選手数に応じた拡大枠）':''}`;
 }
 function renderCalendar(){
  const c=data.calendar;if(!c?.epoch)return '<div class="card">カレンダー情報を取得できません。再読み込みしてください。</div>';

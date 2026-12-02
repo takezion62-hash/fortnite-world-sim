@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Verify near-100-player finals, exceptions and save migration
+      - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
       - name: Verify independent format teams and migration
         run: python3 test_format_teams_v37.py

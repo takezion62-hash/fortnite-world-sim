@@ -16,7 +16,7 @@ def prepare(s):
  autonomous.prepare(s)
  format_teams.prepare(s)
  s.setdefault('final100_start_week',s['week']+1)
- s['rules']['final100_v38']={'first_week':s['final100_start_week'],'caps':e.FINAL_100,'notes':'Fictional single final lobby. Reload and Mobile unchanged. Unreal adds 8-game same-day qualifier. Preserve historical events and per-player prize rules.'}
+ s['rules']['final100_v38']={'first_week':s['final100_start_week'],'caps':e.FINAL_100,'notes':'Solo Cash 100; Performance 33 trios. Victory, Unreal, Reload, Mobile unchanged. Historical events and prize rules preserved.'}
  s.setdefault('tactics_start_week',s['week']+1)
  s['rules']['match_tactics']='Per-match strategy based on simulated style, abilities, energy, score gap and format; no changes to points/prizes; historical results unchanged'
  s.setdefault('team_cash_start_week',s['week']+1)
@@ -351,10 +351,10 @@ def advance(s,days,previous=None):
     for r in e.ORDER:
      ts=assigned[r]
      if not ts:continue
-     limit=final_cap(kind,e.MORE_CAPS[kind][r]);zb=mode.startswith('ZB')
+     limit=e.MORE_CAPS[kind][r];zb=mode.startswith('ZB')
      q=sim(ts,ps,r,rr,qgames,lobby,table,1 if kind=='victory_duo_br' else 2,fatigue=fatigue,target=limit,zero_build=zb,slot=slot(kind))
      f=sim(rows_teams(q[:limit]),ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',fatigue=fatigue,zero_build=zb,slot=slot(kind))
-     record(kind,r,ts,q,f,e.MORE_PRIZES.get(kind,{}).get(r,[]),**final_meta(kind,dict(more_cup_rules=1,qualifier_cap=limit,game_mode=mode,final_lobby_size=lobby)))
+     record(kind,r,ts,q,f,e.MORE_PRIZES.get(kind,{}).get(r,[]),more_cup_rules=1,qualifier_cap=limit,game_mode=mode,final_lobby_size=lobby)
      for team in ts:
       for i in team:fatigue[i]+=1
   if w>=s['elite_start_week']:
@@ -387,12 +387,11 @@ def advance(s,days,previous=None):
      ts=[t for t in src[r] if all(autonomous.platform_eligible(ps[i],kind) for i in t) and (picker is None or picker(t,kind,r))]
      if not ts:continue
      table=e.RE if mode=='Blitz ZB' else e.FN
-     cap=final_cap(kind,e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts)))
-     qual_games=8 if kind=='unreal_cup' and e.final100_active(s,w,kind) else qgames
-     q=sim(ts,ps,r,rr,qual_games,lobby,table,2,target=cap,zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'),slot=slot(kind)) if qual_games else []
-     finalists=rows_teams(q[:cap]) if qual_games else ts
+     cap=e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts))
+     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'),slot=slot(kind)) if qgames else []
+     finalists=rows_teams(q[:cap]) if qgames else ts
      f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'),slot=slot(kind))
-     record(kind,r,ts,q,f,e.PLATFORM_PRIZES.get(kind,{}).get(r,[]),**final_meta(kind,dict(qualifier_cap=cap,game_mode=mode,final_lobby_size=lobby,platform_rules=1)))
+     record(kind,r,ts,q,f,e.PLATFORM_PRIZES.get(kind,{}).get(r,[]),qualifier_cap=cap,game_mode=mode,final_lobby_size=lobby,platform_rules=1)
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)
