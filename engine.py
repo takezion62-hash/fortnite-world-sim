@@ -242,11 +242,15 @@ def advance(s,weeks):
   s.update(week=w,season=season,week_in_season=sw);s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=events))
  validate(s);ai.validate_careers(s);return s
 
+# v1.7: fictional team cash cups, separate from the historical solo table.
+TEAM_CASH={'cash_duos':(2,50,25,(1,4,7,10)),'cash_trios':(3,33,20,(2,5,8,11)),'cash_squads':(4,25,15,(3,6,9,12))}
+TEAM_CASH_PRIZES={kind:{r:[max(50,cash[r][min(i,len(cash[r])-1)]//2) for i in range(paid)] for r in R} for kind,(_,_,paid,_) in TEAM_CASH.items()}
+
 def validate(s):
  ps={p['id']:p for p in s['players']};assert len(ps)==len(s['players'])==s['roster_size'] and s['week']==len(s['weeks']);tot=Counter();away=Counter();lan=Counter();wt=Counter();vr=Counter();wins=Counter();appear=Counter();bykind=defaultdict(Counter);byregion=defaultdict(Counter);eventids=set()
  for w in s['weeks']:
   for e in w['events']:
-   assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n={'solo':1,'duo':2,'trio':3}[e['format']];ent={tuple(t) for t in e['entrants']};seen=set();payout=0
+   assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n={'solo':1,'duo':2,'trio':3,'squad':4}[e['format']];ent={tuple(t) for t in e['entrants']};seen=set();payout=0
    assert len(ent)==len(e['entrants']) and len({i for t in ent for i in t})==len(ent)*n
    for t in ent:
     for i in t:appear[i]+=1;assert i in ps
@@ -255,7 +259,7 @@ def validate(s):
     validate_major(e)
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
-    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else e.get('qualifier_cap',CAPS[kind][r]);assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else (e['qualifier_cap'] if 'qualifier_cap' in e else CAPS[kind][r]);assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
@@ -271,6 +275,11 @@ def validate(s):
     assert len(e['results'])==min(limit,len(ent)) and all(len(x['matches'])==3 for x in e['results'])
     lobby_count=(len(e['results'])+cap-1)//cap;wins_by_lobby=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
     assert len(wins_by_lobby)==3*lobby_count and all(v==1 for v in wins_by_lobby.values()) and payout==300*n*lobby_count
+   if kind in TEAM_CASH:
+    size,limit,paid,schedule=TEAM_CASH[kind];assert n==size and e['qualifier_cap']==limit and e['completed_offset']==2 and e['team_cash_rules']==1
+    assert w['week_in_season'] in schedule and len(e['results'])==min(limit,len(ent))
+    assert len(e['qualifier'])==len(ent) and all(len(x['matches'])==10 for x in e['qualifier']) and all(len(x['matches'])==6 for x in e['results'])
+    assert payout==size*sum(TEAM_CASH_PRIZES[kind][r][:len(e['results'])])
    if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4
    if kind.startswith('division') and e.get('division_rules'):dv.validate_event(e,ps)
    elif kind.startswith('division'):

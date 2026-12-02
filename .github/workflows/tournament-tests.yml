@@ -22,3 +22,5 @@ jobs:
         run: python3 test_victory_migration.py
       - name: Test daily stages and payout timing
         run: python3 test_daily_engine.py
+      - name: Verify team cash qualifiers, payouts and migration
+        run: python3 test_team_cash.py

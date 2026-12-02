@@ -8,6 +8,9 @@ import division_v12 as dv
 def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
+ s.setdefault('team_cash_start_week',s['week']+1)
+ for kind,table in e.TEAM_CASH_PRIZES.items():s['prize_each_tables'][kind]=table
+ s['rules']['team_cash_v17']={'schedule':'Thu qualifier / Fri final; fictional rotation','prize':'half the existing solo per-player prize table, minimum $50, additional paid places use final tier','team_formation':'persistent duos; temporary trios and squads; one extra overseas region per cup','first_week':s['team_cash_start_week']}
  return s
 
 def combine(a,b):
@@ -30,6 +33,30 @@ def assign(src,ps,rng,minimum=0):
     assigned[rng.choice([x for x in e.R if x!=r])].append(t)
  return assigned
 
+def cash_teams(kind,home,duos,ps,rng):
+ size=e.TEAM_CASH[kind][0]
+ if size==2:return {r:list(duos[r]) for r in e.R}
+ result={}
+ for r in e.R:
+  # Keep regular duo partners together when possible; temporary lineups never change contracts or duo IDs.
+  pairs=list(duos[r]);rng.shuffle(pairs)
+  used={i for t in pairs for i in t}
+  singles=[t[0] for t in home[r] if t[0] not in used];rng.shuffle(singles)
+  teams=[]
+  if size==4:
+   while len(pairs)>=2:teams.append(pairs.pop()+pairs.pop())
+   if pairs:singles.extend(pairs.pop())
+  else:
+   # Convert only enough pairs into single players to fill the third slots.
+   while len(singles)<len(pairs) and pairs:singles.extend(pairs.pop())
+   while pairs and singles:teams.append(pairs.pop()+(singles.pop(),))
+   for t in pairs:singles.extend(t)
+  rng.shuffle(singles)
+  teams.extend(tuple(singles[i:i+size]) for i in range(0,len(singles)-size+1,size))
+  assert len({i for t in teams for i in t})==size*len(teams)
+  result[r]=teams
+ return result
+
 def validate(s):
  d=s.get('day_offset',0);p=s.get('daily_pending',[])
  assert isinstance(d,int) and 0<=d<=6 and isinstance(p,list)
@@ -39,7 +66,7 @@ def validate(s):
  for x in p:
   assert x['id'] not in ids and x['id'] not in completed and x['id']==f"W{s['week']:04}-{x['region']}-{x['kind']}"
   ids.add(x['id'])
-  assert 0<=x['last_offset']<d and x['kind'] in ('major','reload','world','practice','division1','division2','division3','division4','division5')
+  assert 0<=x['last_offset']<d and x['kind'] in ('major','reload','world','practice','division1','division2','division3','division4','division5')+tuple(e.TEAM_CASH)
   assert x['entrants'] and all(i in valid_ids for t in x['entrants'] for i in t)
   assert x.get('rounds') and isinstance(x['rounds'],dict)
  return True
@@ -71,9 +98,9 @@ def advance(s,days):
      elif p['home']!=r:p['overseas']+=money
    for t in entrants:
     for i in t:ps[i]['events_played']+=1
-   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[n],entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid,completed_offset=d,**meta))
+   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio',4:'squad'}[n],entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid,completed_offset=d,**meta))
   def start(kind,r,ts,rounds,**meta):
-   x=dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[len(ts[0])],entrants=[list(t) for t in ts],rounds=rounds,last_offset=d,**meta)
+   x=dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio',4:'squad'}[len(ts[0])],entrants=[list(t) for t in ts],rounds=rounds,last_offset=d,**meta)
    pending.append(x);return x
   def active(kind):return [x for x in pending if x['kind']==kind]
   def ts_of(x):return [tuple(t) for t in x['entrants']]
@@ -92,6 +119,28 @@ def advance(s,days):
      for i in t:fatigue[i]+=1
   for kind,offset in (('victory_br',0),('victory_reload',1),('victory_duo_reload',1),('cash',2)):
    if d==offset and sw in s['rules']['calendar'][kind]:open_cup(kind)
+  if w>=s['team_cash_start_week']:
+   for kind,(size,limit,paid,schedule) in e.TEAM_CASH.items():
+    if sw not in schedule:continue
+    # Independent random stream keeps the existing tournaments' random draws unchanged.
+    crng=random.Random(s['seed']+1900019*w+8000039*d+size*997)
+    if d==1:
+     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng);fatigue=Counter()
+     for r in e.ORDER:
+      ts=assigned[r]
+      if not ts:continue
+      q=e.simulate(ts,ps,r,crng,10,limit,e.FN,2,fatigue=fatigue)
+      start(kind,r,ts,{'予選':q},qualifier_cap=limit,team_cash_rules=1)
+      for team in ts:
+       for i in team:fatigue[i]+=1
+    elif d==2:
+     fatigue=Counter()
+     for x in active(kind):
+      r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:limit]),ps,r,crng,6,limit,e.FN,4,fatigue=fatigue)
+      record(kind,r,ts_of(x),q,f,e.TEAM_CASH_PRIZES[kind][r],qualifier_cap=limit,team_cash_rules=1)
+      pending.remove(x)
+      for team in ts_of(x):
+       for i in team:fatigue[i]+=1
   if sw in (4,8):
    if d==2:
     for r in e.R:

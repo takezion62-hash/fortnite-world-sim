@@ -8,7 +8,8 @@ old_players=copy.deepcopy(old['players'])
 v=service.load(old)
 assert len(v['roster'])==5223 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
-assert len(v['calendar']['schedule'])==14
+assert len(v['calendar']['schedule'])==17
+assert v['calendar']['team_cash_start_week']==1
 assert v['current_date']=='2026-04-01' and v['calendar']['epoch']=='2026-04-01'
 assert service.week_date(5)=='2026-04-29' and service.week_date(5,6)=='2026-05-05'
 assert service.event_dates(1,'division1',1)[-1]['date']=='2026-04-06'
@@ -17,7 +18,7 @@ assert v['calendar']['victory_v14_start']==1
 assert v['calendar']['qualifier_caps']['victory_br']['ASIA']==600
 assert v['calendar']['qualifier_caps']['victory_reload']['EU']==480
 assert v['calendar']['qualifier_caps']['victory_duo_reload']['EU']==240
-assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==431
+assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==515
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}
 v=service.advance(2)
@@ -35,7 +36,11 @@ assert sum(e['kind']=='practice' for e in service.state['weeks'][2]['events'])==
 assert all(len(e['results'])==min(50,len(e['entrants'])) for e in service.state['weeks'][2]['events'] if e['kind']=='practice')
 saved=service.dump();v=service.load(saved);assert service.dump()==saved
 v=service.advance(9)
-assert v['eventCount']>=280
+assert v['eventCount']>=364
+team_events=[x for w in service.state['weeks'] for x in w['events'] if x['kind'] in engine.TEAM_CASH]
+assert len(team_events)==84 and all(sum(x['kind']==kind for x in team_events)==28 for kind in engine.TEAM_CASH)
+assert v['team_cash_earners']>0
+print('TEAM CASH PASS',json.dumps({'events':len(team_events),'prize':sum(x['pool'] for x in team_events),'earners':v['team_cash_earners'],'all_earners':v['earners'],'by_kind':{k:sum(x['pool'] for x in team_events if x['kind']==k) for k in engine.TEAM_CASH}}))
 assert sum(map(sum,engine.dv.TEAM_PRIZES.values()))==108700
 assert all(e['pool']==sum(engine.dv.TEAM_PRIZES[e['region']][:len(e['results'])]) for w in service.state['weeks'] for e in w['events'] if e['kind']=='division1')
 assert any(p['regional_divisions'][r]<engine.dv.bottom(r) for p in service.state['players'] for r in engine.R if r!=p['home'])
