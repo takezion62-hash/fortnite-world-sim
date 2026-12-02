@@ -1,4 +1,4 @@
-let py, initPromise, savedCount=0, savedCompleted=0, initialized=false;
+let py, initPromise, savedCount=0, savedCompleted=0, initialized=false, loadedMeta=null;
 async function init(){
  importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
  py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
@@ -13,32 +13,72 @@ async function autosave(){
  const n=py.runPython("len(service.state['weeks'])");
  const completed=py.runPython("service.state['week']-int(bool(service.state.get('day_offset',0)))");
  const core=py.runPython('service.save_core()');const chunks=[];
- // Previous last week may have gained events, while older weeks are immutable.
- for(let i=Math.max(0,Math.min(savedCount,savedCompleted));i<n;i++)chunks.push([i,py.runPython('service.save_week('+i+')')]);
- const d=await db();
- await new Promise((resolve,reject)=>{const t=d.transaction('saves','readwrite'),st=t.objectStore('saves');
- for(const [i,blob] of chunks)st.put(blob,'v19-week-'+i);
- for(let i=n;i<savedCount;i++)st.delete('v19-week-'+i);
- st.put({version:19,count:n,core},'current_v19');
- t.oncomplete=()=>{d.close();resolve()};t.onerror=t.onabort=()=>{d.close();reject(t.error||Error('保存失敗'))}});
+ // Rewrite the most recent stored week as an additional safety margin.
+ for(let i=Math.max(0,Math.min(savedCount-1,savedCompleted));i<n;i++)chunks.push([i,py.runPython('service.save_week('+i+')')]);
+ const d=await db(),revision=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+ const nextMeta={version:19,count:n,core,revision};
+ await new Promise((resolve,reject)=>{const t=d.transaction('saves','readwrite'),st=t.objectStore('saves');let conflict=false;
+ const q=st.get('current_v19');
+ q.onsuccess=()=>{const actual=q.result||null;
+  const same=loadedMeta===null?actual===null:actual!==null&&(loadedMeta.revision?actual.revision===loadedMeta.revision:actual.count===loadedMeta.count&&actual.core===loadedMeta.core);
+  if(!same){conflict=true;t.abort();return}
+  for(const [i,blob] of chunks)st.put(blob,'v19-week-'+i);
+  for(let i=n;i<(actual?.count||0);i++)st.delete('v19-week-'+i);
+  st.put(nextMeta,'current_v19');
+ };
+ t.oncomplete=()=>{d.close();resolve()};t.onerror=t.onabort=()=>{d.close();reject(conflict?Error('別タブでセーブが更新されました。JSONを書き出して再読込してください'):t.error||Error('保存失敗'))}});
+ loadedMeta=nextMeta;
  savedCount=n;savedCompleted=completed;return true
 }
-async function restore(){
- const meta=await read('current_v19');
- if(meta){
-  if(meta.version!==19||!Number.isInteger(meta.count)||meta.count<0)throw Error('セーブ情報が不正です');
-  input(meta.core);py.runPython('service.restore_begin(save_blob)');
-  const connection=await db();
-  try{for(let i=0;i<meta.count;i++){const blob=await read('v19-week-'+i,connection);if(typeof blob!=='string')throw Error('週データ不足 W'+(i+1));input(blob);py.runPython('service.restore_week(save_blob)')}}finally{connection.close()}
-  const result=py.runPython('json.dumps(service.browser_view(service.restore_finish()),ensure_ascii=False)');savedCount=meta.count;savedCompleted=py.runPython("service.state['week']-int(bool(service.state.get('day_offset',0)))");initialized=true;return JSON.parse(result)
- }
- const legacy=await read('current');if(legacy){input(legacy);const result=py.runPython('json.dumps(service.browser_view(service.load(save_blob)),ensure_ascii=False)');savedCount=0;initialized=true;return JSON.parse(result)}
- const result=py.runPython('json.dumps(service.browser_view(service.initial()),ensure_ascii=False)');initialized=true;return JSON.parse(result)
+// A single read transaction prevents pairing one tab's core with another tab's weeks.
+async function readSnapshot(){
+ const d=await db();
+ return new Promise((resolve,reject)=>{
+  const t=d.transaction('saves','readonly'),st=t.objectStore('saves');let meta=null,legacy=null,error=null;
+  const fail=e=>{error=e;try{t.abort()}catch(_){}};
+  t.oncomplete=()=>{d.close();resolve({meta,legacy})};
+  t.onerror=t.onabort=()=>{d.close();reject(error||t.error||Error('保存データ読み込み失敗'))};
+  const first=st.get('current_v19');
+  first.onsuccess=()=>{try{
+   meta=first.result||null;
+   if(!meta){const q=st.get('current');q.onsuccess=()=>{legacy=q.result||null};return}
+   if(meta.version!==19||!Number.isInteger(meta.count)||meta.count<0)throw Error('セーブ情報が不正です');
+   input(meta.core);py.runPython('service.restore_begin(save_blob)');
+   const next=i=>{if(i>=meta.count)return;const q=st.get('v19-week-'+i);q.onsuccess=()=>{try{if(typeof q.result!=='string')throw Error('週データ不足 W'+(i+1));input(q.result);py.runPython('service.restore_week(save_blob)');next(i+1)}catch(e){fail(e)}}};
+   next(0);
+  }catch(e){fail(e)}};
+ });
 }
-self.onmessage=async({data:m})=>{try{
+function markLoaded(meta){
+ loadedMeta=meta;savedCount=meta?.count||0;
+ savedCompleted=Math.max(0,savedCount-1); // Conservatively rewrite the latest stored week on first save.
+ initialized=true;
+}
+async function restore(){
+ const {meta,legacy}=await readSnapshot();let result;
+ if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_finish()),ensure_ascii=False)');
+ else if(legacy){input(legacy);result=py.runPython('json.dumps(service.browser_view(service.load(save_blob)),ensure_ascii=False)')}
+ else result=py.runPython('json.dumps(service.browser_view(service.initial()),ensure_ascii=False)');
+ markLoaded(meta);return JSON.parse(result)
+}
+async function recover(op){
+ const {meta,legacy}=await readSnapshot();
+ if(!meta&&!legacy)throw Error('復旧対象のセーブがありません');
+ if(op==='backup'){if(meta)return py.runPython('service.restore_raw()');return legacy}
+ const commit=op==='recovery_commit';
+ let result;
+ if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_recovery('+ (commit?'True':'False') +')),ensure_ascii=False)');
+ else{input(legacy);result=py.runPython('json.dumps(service.browser_view(service.recover_candidate(json.loads(save_blob),'+(commit?'True':'False')+')),ensure_ascii=False)')}
+ if(commit)markLoaded(meta);
+ return JSON.parse(result)
+}
+let queue=Promise.resolve();
+self.onmessage=({data:m})=>{queue=queue.then(()=>handle(m))};
+async function handle(m){try{
  if(!initPromise)initPromise=init();await initPromise;
  let result;
  if(m.op==='restore')result=await restore();
+ else if(['backup','recovery_preview','recovery_commit'].includes(m.op))result=await recover(m.op);
  else if(m.op==='autosave'){if(!initialized)throw Error('セーブ未読込');result=await autosave()}
  else {
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0}
@@ -48,4 +88,4 @@ self.onmessage=async({data:m})=>{try{
  if(m.op==='reset'||m.op==='import')initialized=true;
  }
  self.postMessage({id:m.id,result});
- }catch(e){self.postMessage({id:m.id,error:String(e)});}};
+ }catch(e){self.postMessage({id:m.id,error:String(e)});}}
