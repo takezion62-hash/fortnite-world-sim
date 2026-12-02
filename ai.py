@@ -70,11 +70,14 @@ def tick(s,w,autonomous_mode=False):
   c=p['career']
   if c['org'] and c['contract_until']<w:
    old=c['org'];c['org']=None;c['salary']=0;c['org_history'].append({'week':w,'action':'expire','org':old});log('contract_end',[p['id']],org=old)
+ members_by_org=defaultdict(list)
+ for p in ps.values():
+  if p['career']['org']:members_by_org[p['career']['org']].append(p)
  for r in REGIONS:
   agents=[p for p in ps.values() if p['home']==r and not p['career']['org']];rng.shuffle(agents);agents.sort(key=lambda p:rating(p)+12*p['career']['recent_performance']+rng.gauss(0,4),reverse=True)
-  orgs=[(k,o) for k,o in s['organizations'].items() if o['region']==r];rng.shuffle(orgs)
+  orgs=[(k,o) for k,o in s['organizations'].items() if o['region']==r and w>=o.get('joined_week',1)];rng.shuffle(orgs)
   for k,o in orgs:
-   members=[p for p in ps.values() if p['career']['org']==k];budget=o['weekly_budget']-sum(p['career']['salary'] for p in members);slots=o['capacity']-len(members)
+   members=members_by_org[k];budget=o['weekly_budget']-sum(p['career']['salary'] for p in members);slots=o['capacity']-len(members)
    for _ in range(min(slots,2 if w>1 else 6)):
     if not agents:break
     p=agents[0];c=p['career'];pay=int(clamp(250+(rating(p)-55)*35+c['recent_performance']*350,250,2200)//25*25)
@@ -87,8 +90,11 @@ def tick(s,w,autonomous_mode=False):
 
 def validate_careers(s):
  ps={p['id']:p for p in s['players']};assert all(len(p['career']['rating_history'])==s['week']+1 for p in ps.values())
+ members=defaultdict(list)
+ for p in ps.values():
+  if p['career']['org']:members[p['career']['org']].append(p)
  for k,o in s['organizations'].items():
-  m=[p for p in ps.values() if p['career']['org']==k];assert len(m)<=o['capacity'] and sum(p['career']['salary'] for p in m)<=o['weekly_budget'];assert all(p['home']==o['region'] for p in m)
+  m=members[k];assert len(m)<=o['capacity'] and sum(p['career']['salary'] for p in m)<=o['weekly_budget'];assert all(p['home']==o['region'] for p in m)
  assert len({i for t in s['world_slots'] for i in t})==2*len(s['world_slots'])
  for p in ps.values():
   c=p['career'];assert 0<=c['fatigue']<=100 and 0<=c['morale']<=100 and c['salary_total']>=0;assert c['org'] in s['organizations'] or c['org'] is None

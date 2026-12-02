@@ -87,6 +87,106 @@ ORG_REGION_SOURCES = {
   "OCE": "https://fortnitetracker.com/esports?region=OCE"
 }
 ORG_EXTRA_SOURCES = {"BR-Aurora":"https://liquipedia.net/fortnite/Portal:Teams/Brazil","BR-Vertex":"https://liquipedia.net/fortnite/Hero_Base","ME-Aurora":"https://fortnite-esports.fandom.com/wiki/Falcons_Esport","ASIA-Apex":"https://fortnitetracker.com/esports","NAC-Apex":"https://fortnitetracker.com/esports","BR-Apex":"https://fortnitetracker.com/esports"}
+# Historical and contemporary Fortnite organizations; recruitment regions are simulated.
+ORG_EXPANSION_V33={
+ 'EU':[
+  ("EU-X33-01","Aurora Gaming","https://fortnitetracker.com/esports"),
+  ("EU-X33-02","Team Atlantic","https://fortnitetracker.com/esports"),
+  ("EU-X33-03","Knights of Shadows","https://fortnitetracker.com/esports"),
+  ("EU-X33-04","GameWard","https://fortnitetracker.com/esports"),
+  ("EU-X33-05","ZENN eSports","https://fortnitetracker.com/esports"),
+  ("EU-X33-06","FLC","https://fortnitetracker.com/esports"),
+  ("EU-X33-07","1P Esport","https://liquipedia.net/fortnite/Portal%3ATeams/Europe"),
+  ("EU-X33-08","AIGHT","https://liquipedia.net/fortnite/Portal%3ATeams/Europe"),
+  ("EU-X33-09","All Gamers Global","https://liquipedia.net/fortnite/Portal%3ATeams/Europe"),
+  ("EU-X33-10","Lucky Llamas","https://liquipedia.net/fortnite/Lucky_Llamas"),
+ ],
+ 'NAC':[
+  ("NAC-X33-01","7VEN CLUB","https://fortnitetracker.com/esports?region=NAC"),
+  ("NAC-X33-02","TYT Esports","https://fortnitetracker.com/esports"),
+  ("NAC-X33-03","SORIN","https://fortnitetracker.com/esports"),
+  ("NAC-X33-04","100 Thieves","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-05","FaZe Clan","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-06","Complexity Gaming","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-07","Built By Gamers","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-08","Ghost Gaming","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-09","Alliance Esport","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAC-X33-10","Beneath Reality","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+ ],
+ 'NAW':[
+  ("NAW-X33-01","Strive for Greatness","https://fortnitetracker.com/events/powerrankings?country=US&platform=pc&region=NAW&time=current"),
+  ("NAW-X33-02","Show No Mercy","https://fortnitetracker.com/events/powerrankings?country=US&platform=pc&region=NAW&time=current"),
+  ("NAW-X33-03","Quantum Esports","https://fortnitetracker.com/esports"),
+  ("NAW-X33-04","Very Talented","https://fortnitetracker.com/esports"),
+  ("NAW-X33-05","Force Esports","https://fortnitetracker.com/esports"),
+  ("NAW-X33-06","26 Rising","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAW-X33-07","Agent Gaming","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAW-X33-08","Armada Esports","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAW-X33-09","Azteca Esport","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+  ("NAW-X33-10","ENDLESS","https://liquipedia.net/fortnite/Portal%3ATeams/NA"),
+ ],
+ 'BR':[
+  ("BR-X33-01","FURIA","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-02","FUT Esports","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-03","Gremio Esports","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-04","Isurus Gaming","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-05","ShindeN","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-06","T6 eSports","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-07","Team Liquid","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-08","Team South","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-09","Team TRIBE","https://liquipedia.net/fortnite/Portal%3ATeams/Brazil"),
+  ("BR-X33-10","Blasters Esports","https://fortnitetracker.com/esports"),
+ ],
+ 'ASIA':[
+  ("ASIA-X33-01","LYNX e-sports","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-02","QT DIG","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-03","xRB","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-04","HST","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-05","OBI E-sports","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-06","VOLARE","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-07","S2","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-08","IGNUM","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-09","Team ONYX","https://fortnitetracker.com/esports"),
+  ("ASIA-X33-10","Baron Clan","https://liquipedia.net/fortnite/Portal%3ATeams/Asia"),
+ ],
+ 'ME':[
+  ("ME-X33-01","Geekay Esports","https://fortnitetracker.com/esports"),
+  ("ME-X33-02","Vision Esports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-03","Warriors ESport","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-04","01 Esports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-05","25 E-Sports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-06","DRAGONS eSports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-07","Ooredoo Thunders","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-08","POWER eSports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-09","The Ultimates","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+  ("ME-X33-10","Triple Esports","https://liquipedia.net/fortnite/Portal%3ATeams/MEA"),
+ ],
+ 'OCE':[
+  ("OCE-X33-01","Chrome","https://fortnitetracker.com/esports"),
+  ("OCE-X33-02","Overlooked","https://fortnitetracker.com/esports"),
+  ("OCE-X33-03","Corlux Esports","https://fortnitetracker.com/events/epicgames_S43_SquadsVictoryCup_OCE?window=S43_SquadsVictoryCup_Event1_Round1_OCE"),
+  ("OCE-X33-04","Vengeance Esports","https://fortnitetracker.com/events/epicgames_S43_SquadsVictoryCup_OCE?window=S43_SquadsVictoryCup_Event1_Round1_OCE"),
+  ("OCE-X33-05","Coast","https://fortnitetracker.com/events/epicgames_S43_SquadsVictoryCup_OCE?window=S43_SquadsVictoryCup_Event1_Round1_OCE"),
+  ("OCE-X33-06","Revenge Esports","https://fortnitetracker.com/events/epicgames_S43_SquadsVictoryCup_OCE?window=S43_SquadsVictoryCup_Event1_Round1_OCE"),
+  ("OCE-X33-07","Mindfreak","https://fortnite-esports.fandom.com/wiki/Mindfreak"),
+  ("OCE-X33-08","ORDER","https://liquipedia.net/fortnite/ORDER"),
+  ("OCE-X33-09","Kanga Esports","https://liquipedia.net/fortnite/Core/Pro_League/Season_1/OCE"),
+  ("OCE-X33-10","2AM Esports Oceania","https://fortnite-esports.fandom.com/wiki/Category%3AOceanic_Teams"),
+ ],
+}
+def expand_orgs(s):
+ # The switch is persisted to preserve old deterministic replay fixtures; production defaults to enabled.
+ if not s.setdefault('org_expansion_v33_enabled',True):return s
+ orgs=s['organizations']
+ for region,entries in ORG_EXPANSION_V33.items():
+  for key,name,source in entries:
+   if key not in orgs:
+    orgs[key]={'name':name,'region':region,'capacity':8,'weekly_budget':16000,'real_name':True,'source_url':source,'simulated_affiliation':True,'joined_week':s['week']+1,'expansion':'3.3'}
+   elif orgs[key]['name']!=name or orgs[key]['region']!=region:
+    raise ValueError('Organization ID conflict: '+key)
+ s['rules']['org_expansion_v33']='70 historical or contemporary names, fictional recruitment regions and identical baseline capacity/budget; existing contracts and histories preserved; new slots scout on next weekly tick.'
+ return s
+
 def apply_real_org_names(s):
  for key,o in s['organizations'].items():
   if key not in ORG_LABELS:continue
@@ -100,7 +200,7 @@ def apply_real_org_names(s):
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))

@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+const start=html.indexOf('function teamRows('),end=html.indexOf('function renderTeams()',start);
+const teamRows=new Function(html.slice(start,end)+';return teamRows')();
+const orgs={a:{name:'AAA',region:'ASIA'},b:{name:'BBB',region:'EU'},c:{name:'CCC',region:'ASIA'}};
+const roster=[{org:'a',total:100,salary:25},{org:'b',total:200,salary:50},{org:'a',total:120,salary:25},{org:null,total:500,salary:0}];
+assert.deepStrictEqual(teamRows(orgs,roster).map(x=>x.id),['a','b','c']);
+assert.deepStrictEqual(teamRows(orgs,roster,'ASIA').map(x=>x.id),['a','c']);
+assert.deepStrictEqual(teamRows(orgs,roster,'ALL',' bb ').map(x=>x.id),['b']);
+assert.strictEqual(teamRows(orgs,roster)[0].prize,220);
+console.log('TEAM DIRECTORY PASS');
