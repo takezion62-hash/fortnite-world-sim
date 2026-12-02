@@ -42,6 +42,8 @@ jobs:
         run: python3 test_tactics.py
       - name: Verify read-only per-match replay and round availability
         run: python3 test_replay.py
+      - name: Verify tournament and replay profile links
+        run: node test_profile_links.js
       - name: Verify match commentary
         run: node test_commentary.js
       - name: Verify next-match tactics without spoilers
