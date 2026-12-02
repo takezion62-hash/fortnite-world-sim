@@ -209,6 +209,8 @@ def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
 def pack(obj):
  return base64.b64encode(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8'),compresslevel=1,mtime=0)).decode('ascii')
 def unpack(blob):return json.loads(gzip.decompress(base64.b64decode(blob)))
+def save_info():
+ return dict(week=state['week'],day_offset=state.get('day_offset',0),total=sum(p['total'] for p in state['players']),event_count=sum(len(w['events']) for w in state['weeks']))
 def save_core():return pack({k:v for k,v in state.items() if k!='weeks'})
 def save_week(i):return pack(state['weeks'][i])
 def restore_begin(blob):
@@ -225,6 +227,11 @@ def decode_recovery_archive(archive):
  if isinstance(archive,str):archive=json.loads(archive)
  if archive.get('format')!='fws-indexeddb-backup-v1':raise ValueError('Unknown backup format')
  records=dict(archive['records'])
+ if records.get('current_v20'):
+  revision=records['current_v20']['revision'];meta=records['v20-manifest-'+revision]
+  assert meta['version']==20 and meta['revision']==revision and len(meta['weekKeys'])==meta['count']
+  s=unpack(meta['core']);s['weeks']=[unpack(records[k]) for k in meta['weekKeys']]
+  return s
  meta=records.get('current_v19')
  if meta:
   assert meta['version']==19 and isinstance(meta['count'],int) and meta['count']>=0

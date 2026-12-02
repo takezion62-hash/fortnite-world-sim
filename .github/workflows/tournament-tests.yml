@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify save generations, atomic verification and archive compatibility
+        run: |
+          python3 test_save_generations_v353.py
+          node test_save_generations_v353.js
       - name: Verify native backup archive and recovery progress UI
         run: |
           python3 test_recovery_archive_v352.py
