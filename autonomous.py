@@ -85,7 +85,10 @@ def platform_utility(p,kind,pool,field):
  m=a['entry_policy']['families'].get(family(kind),{})
  skills=p['abilities'];strength=(skills['fighting']+skills['adaptability']+skills['consistency'])/3
  aptitude=profile['aptitude'] if kind in ('mobile_series','console_cash','console_victory') else 1.
- expected=(m.get('prize',0)+5*pool/max(1,field)*aptitude)/(m.get('entries',0)+5)
+ if kind in ('mobile_series','console_victory'):strength=.5*skills['fighting']+.3*skills['adaptability']+.2*skills['rotation']
+ elif kind in ('console_cash','unreal_cup','championship_cup'):strength=.4*skills['consistency']+.35*skills['endgame']+.25*skills['rotation']
+ odds=clamp(.5+(strength-55)/45,.15,1.5)
+ expected=(m.get('prize',0)+5*pool/max(1,field)*aptitude*odds)/(m.get('entries',0)+5)
  paid=(m.get('paid',0)+1)/(m.get('entries',0)+4)
  return .24*math.log1p(expected)+1.4*preference(p,kind)+.35*paid+.5*(aptitude-1)+.006*strength
 def platform_choices(s,w,d,ps):

@@ -358,9 +358,9 @@ def advance(s,days,previous=None):
      if not ts:continue
      table=e.RE if mode=='Blitz ZB' else e.FN
      cap=e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts))
-     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode) if qgames else []
+     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory')) if qgames else []
      finalists=rows_teams(q[:cap]) if qgames else ts
-     f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode)
+     f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'))
      record(kind,r,ts,q,f,e.PLATFORM_PRIZES.get(kind,{}).get(r,[]),qualifier_cap=cap,game_mode=mode,final_lobby_size=lobby,platform_rules=1)
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)

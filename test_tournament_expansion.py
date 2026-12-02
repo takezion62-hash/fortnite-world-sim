@@ -69,6 +69,12 @@ for week in service.state['weeks']:
   res=next((x for x in week['events'] if x['kind']=='reload_elite' and x['region']==reg),None)
   vc=next((x for x in week['events'] if x['kind']=='victory_duo_reload' and x['region']==reg),None)
   if res and vc:assert not ({i for t in res['entrants'] for i in t}&{i for t in vc['entrants'] for i in t})
+platform=[x for w in service.state['weeks'] for x in w['events'] if x['kind'] in engine.PLATFORM_CUPS]
+assert {x['kind'] for x in platform}==set(engine.PLATFORM_CUPS)
+for ev in platform:
+ assert ev['pool']==sum(x['team_prize'] for x in ev['results'])
+ if ev['kind']=='unreal_cup':assert not ev['qualifier'] and all(len(x['matches'])==10 for x in ev['results'])
+ if ev['kind']=='console_victory':assert all(x['prize_each']==100*x['vr'] for x in ev['results'])
 assert v['completed_week']==12 and v['day_offset']==0 and not service.state['daily_pending']
 import autonomous
 assert autonomous.validate(service.state)

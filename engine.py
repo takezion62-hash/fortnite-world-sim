@@ -35,12 +35,13 @@ def migrate(s):
 def chunks(a,n,rng):
  a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
 
-def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False):
+def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False,platform_specialty=False):
  rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
  # Strength and fatigue are constant throughout one call.
  def mode_rating(p):
-  if not zero_build:return rating(p)
-  a=p['abilities'];return .36*a['fighting']+.30*a['rotation']+.14*a['endgame']+.10*a['consistency']+.10*a['adaptability']
+  bonus=12*(p['career'].get('sim_platform',{}).get('aptitude',1.)-1.) if platform_specialty else 0.
+  if not zero_build:return rating(p)+bonus
+  a=p['abilities'];return .36*a['fighting']+.30*a['rotation']+.14*a['endgame']+.10*a['consistency']+.10*a['adaptability']+bonus
  def strength(t):
   return statistics.mean(mode_rating(ps[i])+ps[i]['form']-(0 if r=='LAN' or ps[i]['home']==r else 9*(1-ps[i]['abilities']['adaptability']/160))-(fatigue or {}).get(i,0)*1.7 for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
  strengths={t:strength(t) for t in teams}
