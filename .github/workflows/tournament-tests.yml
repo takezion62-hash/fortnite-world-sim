@@ -9,6 +9,8 @@ on:
       - 'initial.json'
       - 'roster_expansion_07.json'
       - '.github/workflows/tournament-tests.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +20,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify decision policy and migration
+        run: python3 test_entry_policy.py
       - name: Run tournament and save regression
         run: python3 test_tournament_expansion.py
       - name: Compare old Victory Cup rules and verify progressed save migration
