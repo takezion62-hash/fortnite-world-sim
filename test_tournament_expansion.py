@@ -9,6 +9,10 @@ v=service.load(old)
 assert len(v['roster'])==5223 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
 assert len(v['calendar']['schedule'])==14
+assert v['calendar']['victory_v14_start']==1
+assert v['calendar']['qualifier_caps']['victory_br']['ASIA']==600
+assert v['calendar']['qualifier_caps']['victory_reload']['EU']==480
+assert v['calendar']['qualifier_caps']['victory_duo_reload']['EU']==240
 assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==431
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}
@@ -31,4 +35,6 @@ assert any(p['regional_divisions'][r]<engine.dv.bottom(r) for p in service.state
 print('DIVISION PASS',sum(e['pool'] for w in service.state['weeks'] for e in w['events'] if e['kind']=='division1'),sum(p['overseas'] for p in service.state['players']),sum(p['total']>0 for p in service.state['players']))
 assert engine.validate(service.state)['total']==v['total']
 ai.validate_careers(service.state)
+assert v['earners']>1620 and v['victory_earners']>0
+print('VICTORY EXPANDED',json.dumps({'earners':v['earners'],'vc_earners':v['victory_earners'],'vc_prize':sum(v['types'].get(k,0) for k in engine.VICTORY_LOBBIES),'total':v['total'],'events':v['eventCount'],'caps':v['calendar']['qualifier_caps']}))
 print('FULL SEASON PASS',v['eventCount'],v['total'])

@@ -18,3 +18,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run tournament and save regression
         run: python3 test_tournament_expansion.py
+      - name: Compare old Victory Cup rules and verify progressed save migration
+        run: python3 test_victory_migration.py

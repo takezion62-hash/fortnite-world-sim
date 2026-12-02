@@ -97,7 +97,7 @@ def apply_real_org_names(s):
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);engine.validate(s);ai.validate_careers(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);engine.validate(s);ai.validate_careers(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
@@ -109,13 +109,15 @@ def calendar_rules(s):
  schedule.update(major=[4,8],reload=[10],world=[12]);schedule.update(engine.extra_schedule());schedule.update(division4=list(engine.DIV_WEEKS),division5=list(engine.DIV_WEEKS))
  tables={'cash':engine.cash,'major':engine.major,'reload':engine.reload,'world':{'LAN':engine.world}}
  pools={k:{r:sum(v)*(2 if k in ('major','world') else 1) for r,v in table.items()} for k,table in tables.items()}
+ new_caps=engine.victory_caps(s);legacy_victory_pools={}
  for k,cap,n in [('victory_br',100,1),('victory_reload',40,1),('victory_duo_reload',20,2)]:
-  pools[k]={r:300*n*((engine.CAPS[k][r]+cap-1)//cap) for r in REGIONS}
+  pools[k]={r:300*n*((new_caps[k][r]+cap-1)//cap) for r in REGIONS}
+  legacy_victory_pools[k]={r:300*n*((engine.CAPS[k][r]+cap-1)//cap) for r in REGIONS}
  pools.update({k:{r:0 for r in REGIONS} for k in ('division1','division2','division3')})
  pools['division1']={r:sum(engine.dv.TEAM_PRIZES[r]) for r in REGIONS}
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
- return dict(schedule=schedule,pools=pools,qualifier_caps=engine.CAPS,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'])
+ return dict(schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'])
 
 def summary():
  s=state;ps=s['players'];r=sorted((player(p) for p in ps),key=lambda p:(-p['total'],p['id']));names={p['id']:p['name'] for p in ps};weeks=[];old=0;region={k:0 for k in REGIONS};types=collections.Counter();events=[]
@@ -123,8 +125,8 @@ def summary():
  for w in s['weeks']:
   pool=sum(e['pool'] for e in w['events']);old+=pool;weeks.append({'week':w['week'],'pool':pool,'total':old});
   for e in w['events']:
-    events.append(dict(week=w['week'],id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
- return dict(calendar=calendar_rules(s),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+    events.append(dict(week=w['week'],id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
+ return dict(calendar=calendar_rules(s),victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 def detail(id):
  p=next(p for p in state['players'] if p['id']==id);hist=[]
  for w in state['weeks']:

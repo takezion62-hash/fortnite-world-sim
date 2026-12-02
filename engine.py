@@ -173,6 +173,23 @@ def run_extras(s,w,sw,ps,duos,home,record,events):
    f=simulate([tuple(x['players']) for x in q[:26]],ps,r,rng,4,33,FN,0,mode='vr100')
    record('performance',r,ts,q,f,[])
 
+# v1.4: proportional qualification capacity, with historical event-specific limits.
+VICTORY_LOBBIES={'victory_br':100,'victory_reload':40,'victory_duo_reload':20}
+VICTORY_PERCENT={'victory_br':65,'victory_reload':60,'victory_duo_reload':60}
+def victory_caps(s):
+ counts=Counter(p['home'] for p in s['players'])
+ out={k:dict(v) for k,v in CAPS.items()}
+ for kind,cap in VICTORY_LOBBIES.items():
+  for r in R:
+   home=counts[r]//2 if kind=='victory_duo_reload' else counts[r]
+   target=(home*VICTORY_PERCENT[kind]+100*cap-1)//(100*cap)*cap
+   out[kind][r]=max(CAPS[kind][r],target)
+ return out
+def prepare_victory(s):
+ s.setdefault('victory_v14_start',s['week']+1)
+ s['rules']['victory_v14']={'basis':'home roster team count; round upward to full lobby','percent':dict(VICTORY_PERCENT),'final_games':3,'prize_per_player_per_vr':100,'historical_limits':'stored per event; legacy events retain old limits','qualification':'top ranked qualifiers, overseas participation retained; no guaranteed individual prizes'}
+ return s
+
 def advance(s,weeks):
  assert s['version']=='0.5';ps={p['id']:p for p in s['players']}
  for _ in range(weeks):
@@ -194,6 +211,7 @@ def advance(s,weeks):
    for t in entrants:
     for pid in t:ps[pid]['events_played']+=1
    events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[n],entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid))
+  expanded_caps=victory_caps(s) if w>=s.get('victory_v14_start',10**12) else CAPS
   def open_cup(kind):
    duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned={r:list(src[r]) for r in R};fatigue=Counter()
    for r in R:
@@ -203,8 +221,10 @@ def advance(s,weeks):
    for r in ORDER:
     ents=assigned[r];cap=20 if duo else 40 if rel else 100;table=RE if rel else BR
     q=simulate(ents,ps,r,rng,8 if kind!='cash' else 10,cap,table,2,fatigue=fatigue)
-    finals=[tuple(x['players']) for x in q[:CAPS[kind][r]]];f=simulate(finals,ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
+    limit=expanded_caps[kind][r];finals=[tuple(x['players']) for x in q[:limit]];f=simulate(finals,ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
     record(kind,r,ents,q,f,cash[r] if kind=='cash' else None)
+    if kind in VICTORY_LOBBIES and w>=s.get('victory_v14_start',10**12):
+     events[-1].update(victory_rules=2,qualifier_cap=limit,final_lobby_size=cap)
     for t in ents:
      for i in t:fatigue[i]+=1
   for kind in ('victory_br','victory_reload','victory_duo_reload','cash'):
@@ -235,7 +255,7 @@ def validate(s):
     validate_major(e)
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
-    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else CAPS[kind][r];assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else e.get('qualifier_cap',CAPS[kind][r]);assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
@@ -246,6 +266,11 @@ def validate(s):
      if r=='LAN':lan[i]+=money
      elif ps[i]['home']!=r:away[i]+=money
    assert payout==e['pool']
+   if kind in VICTORY_LOBBIES and e.get('victory_rules'):
+    cap=VICTORY_LOBBIES[kind];limit=e['qualifier_cap'];assert e['victory_rules']==2 and isinstance(limit,int) and limit>=CAPS[kind][r] and limit%cap==0 and e['final_lobby_size']==cap
+    assert len(e['results'])==min(limit,len(ent)) and all(len(x['matches'])==3 for x in e['results'])
+    lobby_count=(len(e['results'])+cap-1)//cap;wins_by_lobby=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
+    assert len(wins_by_lobby)==3*lobby_count and all(v==1 for v in wins_by_lobby.values()) and payout==300*n*lobby_count
    if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4
    if kind.startswith('division') and e.get('division_rules'):dv.validate_event(e,ps)
    elif kind.startswith('division'):
