@@ -165,6 +165,17 @@ MORE_CAPS={
  'zb_reload_duo_cash':{r:20 for r in R}}
 ZB_TEAM_PRIZES={r:([1200,900,600,400,300,200,200,200] if r in ('EU','NAC') else [600,500,400,300,200]) for r in R}
 MORE_PRIZES={k:{r:[v//2 for v in ZB_TEAM_PRIZES[r]] for r in R} for k in ('zb_duo_cash','zb_reload_duo_cash')}
+# RES 2026 regional final / LAN prize schedules (per player).
+ELITE_WEEKS=(2,4,6,8)
+ELITE_QUOTAS={r:3 if r=='EU' else 2 if r=='NAC' else 1 for r in R}
+ELITE_FINAL_TABLE=[60,50,45,40,35,30,27,24,21,18,15,12,9,6,3]
+_ELITE_SMALL=[3000,2000,1500,1200,1000,800,700,600,500,400]+[300]*10
+_ELITE_MED=[6000,4000,3000,2000,1800,1600,1400,1200,1000,800]+[600]*5+[500]*5
+_ELITE_EU=[30000,20000,14000,10000,8000,7000,6000,5000,4000,3000]+[2000]*5+[1000]*5
+_ELITE_NAC=[20000,14000,10000,8000,6000,4000,3000,2500,2000,1500]+[1000]*5+[500]*5
+ELITE_PRIZES={r:[x//2 for x in (_ELITE_EU if r=='EU' else _ELITE_NAC if r=='NAC' else _ELITE_MED if r in ('BR','NAW') else _ELITE_SMALL)] for r in R}
+ELITE_WORLD_PRIZES=[x//2 for x in [260000,150000,90000,60000,45000,35000,30000,28000,26000,24000,22000,20000,18000,16000,15000,14000,13000,12000,11000,10000,9500,9000,8500,8000,7500,7000,6500,6000,5500,5000,4500,4000,3500,3000,2500,2500,2250,2250,2000,2000]]
+ELITE_SOURCES={'reload_elite':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/reload-elite-series-official-rules?region=NAC','reload_world':'https://ewc-web.prod.esf-systems.com/en/competitions/2026/fortnite'}
 def more_pool(kind,r):
  size,lobby,q,f,vr,*_=MORE_CUPS[kind]
  return size*vr*f*math.ceil(MORE_CAPS[kind][r]/lobby) if vr else size*sum(MORE_PRIZES[kind][r])

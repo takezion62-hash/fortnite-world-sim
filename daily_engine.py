@@ -21,6 +21,12 @@ def prepare(s):
  s['rules']['unlimited_travel_v18']={'first_week':s['unlimited_travel_start_week'],'probability':'per region, team mean travel tendency; Division minimum 0.15','pending':'already registered teams keep their existing entries'}
  s['rules']['division_v12']['overseas']='No foreign-region count cap in daily engine; independent regional qualification'
  s['rules']['entry_policy_v28']='Optional open tournaments use learned event preferences, energy, reservations and coordinated team choice; home Division and championship obligations retained; historical results unchanged; no foreign region cap'
+ # Existing saves enter at the next complete season, avoiding retrospective qualification.
+ s.setdefault('elite_start_week',1 if not s['week'] else ((s['week']-1)//12+1)*12+1)
+ s.setdefault('elite_slots',[])
+ s['prize_each_tables']['reload_elite']=e.ELITE_PRIZES
+ s['prize_each_tables']['reload_world']={'LAN':e.ELITE_WORLD_PRIZES}
+ s['rules']['elite_v30']={'first_week':s['elite_start_week'],'sources':e.ELITE_SOURCES,'format':'compressed Open and final; no separate heats prizes; LAN combined leaderboard proxy; home-region qualifiers; fictional dates'}
  s.setdefault('more_cups_start_week',s['week']+1)
  s['rules']['more_cups_v29']={'sources':e.CUP_SOURCES,'calendar':'fictional 12-week rotation, both rounds same day','eligibility':'open game roster; no ranked account gates modeled','scoring':'Duos BR VC historical points; other in-game-only scoring approximated; Zero Build uses adjusted existing abilities','first_week':s['more_cups_start_week']}
  for kind,table in e.MORE_PRIZES.items():s['prize_each_tables'][kind]=table
@@ -108,7 +114,7 @@ def advance(s,days,previous=None):
   d=s['day_offset']
   if d==0:
    w=s['week']+1;sw=(w-1)%12+1;season=(w-1)//12+1
-   if sw==1:s['world_slots']=[]
+   if sw==1:s['world_slots']=[];s['elite_slots']=[]
    autonomous_mode=w>=s['autonomy_start_week']
    if autonomous_mode:autonomous.plan(s,w,ps)
    ai.tick(s,w,autonomous_mode=autonomous_mode)
@@ -318,6 +324,27 @@ def advance(s,days,previous=None):
      record(kind,r,ts,q,f,e.MORE_PRIZES.get(kind,{}).get(r,[]),more_cup_rules=1,qualifier_cap=limit,game_mode=mode,final_lobby_size=lobby)
      for team in ts:
       for i in team:fatigue[i]+=1
+  if w>=s['elite_start_week']:
+   if sw in e.ELITE_WEEKS and d==1:
+    rr=random.Random(s['seed']+3000019*w)
+    locked={i for t in s['elite_slots'] for i in t}
+    for r in e.ORDER:
+     ts=[t for t in duos[r] if not any(i in locked for i in t) and (picker is None or picker(t,'reload_elite',r))]
+     if not ts:continue
+     q=sim(ts,ps,r,rr,12,20,e.RE,2,target=20)
+     f=sim(rows_teams(q[:20]),ps,r,rr,8,20,e.ELITE_FINAL_TABLE,3)
+     slots=[]
+     for row in f:
+      if len(slots)>=e.ELITE_QUOTAS[r]:break
+      if any(i in locked for i in row['players']):continue
+      slots.append(list(row['players']));locked.update(row['players'])
+     s['elite_slots'].extend(slots)
+     record('reload_elite',r,ts,q,f,e.ELITE_PRIZES[r],qualifier_cap=20,lan_qualified=slots,game_mode='Reload',final_lobby_size=20)
+   if sw==12 and d==6 and s['elite_slots']:
+    rr=random.Random(s['seed']+3000077*w)
+    ts=[tuple(t) for t in s['elite_slots']]
+    f=sim(ts,ps,'LAN',rr,12,20,e.ELITE_FINAL_TABLE,3)
+    record('reload_world','LAN',ts,[],f,e.ELITE_WORLD_PRIZES,game_mode='Reload',final_lobby_size=20)
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)

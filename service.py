@@ -146,7 +146,8 @@ def date_patterns():
  'major':[[2,'Play-In Day 1'],[3,'Play-In Day 2'],[4,'Heats'],[5,'LCQ・Last Chance・決勝 Day 1'],[6,'決勝 Day 2']],
  'reload':[[2,'予選'],[3,'決勝']],
  'world':[[4,'決勝 Day 1'],[5,'決勝 Day 2']],
- **{k:[[v[6],'予選・決勝']] for k,v in engine.MORE_CUPS.items()}
+ **{k:[[v[6],'予選・決勝']] for k,v in engine.MORE_CUPS.items()},
+ 'reload_elite':[[1,'予選・決勝']], 'reload_world':[[6,'世界決勝']]
  }
 def event_dates(week,kind,division_start=1):
  key='division_legacy' if kind.startswith('division') and week<division_start else kind
@@ -158,11 +159,14 @@ def calendar_rules(s):
  schedule.update(major=[4,8],reload=[10],world=[12]);schedule.update(engine.extra_schedule());schedule.update(division4=list(engine.DIV_WEEKS),division5=list(engine.DIV_WEEKS))
  schedule.update({k:list(v[3]) for k,v in engine.TEAM_CASH.items()})
  schedule.update({k:list(v[5]) for k,v in engine.MORE_CUPS.items()})
+ schedule.update(reload_elite=list(engine.ELITE_WEEKS),reload_world=[12])
  tables={'cash':engine.cash,'major':engine.major,'reload':engine.reload,'world':{'LAN':engine.world}}
  pools={k:{r:sum(v)*(2 if k in ('major','world') else 1) for r,v in table.items()} for k,table in tables.items()}
  new_caps=engine.victory_caps(s);legacy_victory_pools={}
  for k in engine.MORE_CUPS:
   new_caps[k]=dict(engine.MORE_CAPS[k]);pools[k]={r:engine.more_pool(k,r) for r in REGIONS}
+ new_caps['reload_elite']={r:20 for r in REGIONS};new_caps['reload_world']={'LAN':40}
+ pools['reload_elite']={r:2*sum(engine.ELITE_PRIZES[r]) for r in REGIONS};pools['reload_world']={'LAN':2*sum(engine.ELITE_WORLD_PRIZES)}
  for k,(size,limit,paid,_) in engine.TEAM_CASH.items():
   new_caps[k]={r:limit for r in REGIONS}
   pools[k]={r:size*sum(engine.TEAM_CASH_PRIZES[k][r]) for r in REGIONS}
@@ -173,7 +177,7 @@ def calendar_rules(s):
  pools['division1']={r:sum(engine.dv.TEAM_PRIZES[r]) for r in REGIONS}
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
- return dict(more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
+ return dict(elite_start_week=s['elite_start_week'],elite_quotas=engine.ELITE_QUOTAS,elite_slots=len(s['elite_slots']),elite_cups={'reload_elite':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_elite']},'reload_world':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_world']}},more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
 
 def travel_summary(s):
  # Count unique foreign regions in each completed/open tournament series for the latest simulated week.

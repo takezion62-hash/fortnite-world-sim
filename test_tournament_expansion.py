@@ -8,7 +8,7 @@ old_players=copy.deepcopy(old['players'])
 v=service.load(old)
 assert len(v['roster'])==8644 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
-assert len(v['calendar']['schedule'])==21
+assert len(v['calendar']['schedule'])==23
 assert v['calendar']['team_cash_start_week']==1
 assert v['calendar']['unlimited_travel_start_week']==1
 assert v['calendar']['autonomy_start_week']==1
@@ -27,7 +27,7 @@ for kind,lobby,percent,team_size in [('victory_br',100,0.65,1),('victory_reload'
   assert v['calendar']['qualifier_caps'][kind][r]==expected,(kind,r,expected)
   assert v['calendar']['pools'][kind][r]==300*team_size*(expected//lobby)
 print('VICTORY CAPACITY PASS',json.dumps({k:v['calendar']['qualifier_caps'][k] for k in engine.VICTORY_LOBBIES}))
-assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==599
+assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==628
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}
 v=service.advance(2)
@@ -58,6 +58,17 @@ print('DIVISION PASS',sum(e['pool'] for w in service.state['weeks'] for e in w['
 assert engine.validate(service.state)['total']==v['total']
 ai.validate_careers(service.state)
 assert v['earners']>1620 and v['victory_earners']>0
+elite=[x for w in service.state['weeks'] for x in w['events'] if x['kind']=='reload_elite']
+assert len(elite)==28
+lan=next(x for x in service.state['weeks'][-1]['events'] if x['kind']=='reload_world')
+assert len(lan['entrants'])==40 and len({i for t in lan['entrants'] for i in t})==80
+assert {tuple(t) for ev in elite for t in ev['lan_qualified']}=={tuple(t) for t in lan['entrants']}
+assert lan['pool']==2*sum(engine.ELITE_WORLD_PRIZES)
+for week in service.state['weeks']:
+ for reg in engine.R:
+  res=next((x for x in week['events'] if x['kind']=='reload_elite' and x['region']==reg),None)
+  vc=next((x for x in week['events'] if x['kind']=='victory_duo_reload' and x['region']==reg),None)
+  if res and vc:assert not ({i for t in res['entrants'] for i in t}&{i for t in vc['entrants'] for i in t})
 assert v['completed_week']==12 and v['day_offset']==0 and not service.state['daily_pending']
 import autonomous
 assert autonomous.validate(service.state)
