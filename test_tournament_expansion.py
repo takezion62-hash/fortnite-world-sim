@@ -8,7 +8,7 @@ old_players=copy.deepcopy(old['players'])
 v=service.load(old)
 assert len(v['roster'])==8644 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
-assert len(v['calendar']['schedule'])==17
+assert len(v['calendar']['schedule'])==21
 assert v['calendar']['team_cash_start_week']==1
 assert v['calendar']['unlimited_travel_start_week']==1
 assert v['calendar']['autonomy_start_week']==1
@@ -27,7 +27,7 @@ for kind,lobby,percent,team_size in [('victory_br',100,0.65,1),('victory_reload'
   assert v['calendar']['qualifier_caps'][kind][r]==expected,(kind,r,expected)
   assert v['calendar']['pools'][kind][r]==300*team_size*(expected//lobby)
 print('VICTORY CAPACITY PASS',json.dumps({k:v['calendar']['qualifier_caps'][k] for k in engine.VICTORY_LOBBIES}))
-assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==515
+assert sum(len(ws)*len(v['calendar']['pools'][k]) for k,ws in v['calendar']['schedule'].items())==599
 assert all(service.state['players'][i]['id']==p['id'] for i,p in enumerate(old_players))
 before={p['id']:dict(p['regional_divisions']) for p in service.state['players']}
 v=service.advance(2)
@@ -45,7 +45,8 @@ assert sum(e['kind']=='practice' for e in service.state['weeks'][2]['events'])==
 assert all(len(e['results'])==min(50,len(e['entrants'])) for e in service.state['weeks'][2]['events'] if e['kind']=='practice')
 saved=service.dump();v=service.load(saved);assert service.dump()==saved
 v=service.advance(9)
-assert v['eventCount']>=364
+assert v['eventCount']>=448
+assert sum(x['kind'] in engine.MORE_CUPS for w in service.state['weeks'] for x in w['events'])==84
 team_events=[x for w in service.state['weeks'] for x in w['events'] if x['kind'] in engine.TEAM_CASH]
 assert len(team_events)==84 and all(sum(x['kind']==kind for x in team_events)==28 for kind in engine.TEAM_CASH)
 assert v['team_cash_earners']>0

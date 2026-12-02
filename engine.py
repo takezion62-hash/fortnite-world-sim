@@ -35,11 +35,14 @@ def migrate(s):
 def chunks(a,n,rng):
  a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
 
-def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False):
+def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False):
  rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
  # Strength and fatigue are constant throughout one call.
+ def mode_rating(p):
+  if not zero_build:return rating(p)
+  a=p['abilities'];return .36*a['fighting']+.30*a['rotation']+.14*a['endgame']+.10*a['consistency']+.10*a['adaptability']
  def strength(t):
-  return statistics.mean(rating(ps[i])+ps[i]['form']-(0 if r=='LAN' or ps[i]['home']==r else 9*(1-ps[i]['abilities']['adaptability']/160))-(fatigue or {}).get(i,0)*1.7 for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
+  return statistics.mean(mode_rating(ps[i])+ps[i]['form']-(0 if r=='LAN' or ps[i]['home']==r else 9*(1-ps[i]['abilities']['adaptability']/160))-(fatigue or {}).get(i,0)*1.7 for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
  strengths={t:strength(t) for t in teams}
  bases={t:math.exp((v-75)/21) for t,v in strengths.items()}
  if tactical:
@@ -142,7 +145,32 @@ def prepare_extra(s):
  return s
 def extra_schedule():
  return dict(division1=list(DIV_WEEKS),division2=list(DIV_WEEKS),division3=list(DIV_WEEKS),practice=list(PRACTICE_WEEKS),performance=list(PERF_WEEKS))
+
+# v2.9: additional historically grounded cups. Calendar dates and in-game-only scoring are modeled.
+CUP_SOURCES={
+ 'victory_duo_br':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-victory-cups-chapter-7-season-1-official-rules?region=NAC',
+ 'victory_squad_br':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-squads-victory-cup-chapter-7-mini-season-official-rules?region=NAC',
+ 'zb_duo_cash':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-zero-build-cups-chapter-7-season-3-official-rules?region=NAC',
+ 'zb_reload_duo_cash':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-zero-build-reload-cash-cups-chapter-7-mini-season-official-rules?region=NAC'}
+# size, lobby, qualifier matches, final matches, per-player VR prize, weeks, day, mode
+MORE_CUPS={
+ 'victory_duo_br':(2,50,7,3,100,(3,7,11),0,'BR'),
+ 'victory_squad_br':(4,25,8,3,50,(2,6,10),0,'BR'),
+ 'zb_duo_cash':(2,50,10,6,0,(3,7,11),5,'ZB'),
+ 'zb_reload_duo_cash':(2,20,12,6,0,(2,6,10),5,'ZB Reload')}
+MORE_CAPS={
+ 'victory_duo_br':{r:1000 if r in ('EU','NAC') else 500 for r in R},
+ 'victory_squad_br':{r:300 if r=='EU' else 200 if r=='NAC' else 120 for r in R},
+ 'zb_duo_cash':{r:50 for r in R},
+ 'zb_reload_duo_cash':{r:20 for r in R}}
+ZB_TEAM_PRIZES={r:([1200,900,600,400,300,200,200,200] if r in ('EU','NAC') else [600,500,400,300,200]) for r in R}
+MORE_PRIZES={k:{r:[v//2 for v in ZB_TEAM_PRIZES[r]] for r in R} for k in ('zb_duo_cash','zb_reload_duo_cash')}
+def more_pool(kind,r):
+ size,lobby,q,f,vr,*_=MORE_CUPS[kind]
+ return size*vr*f*math.ceil(MORE_CAPS[kind][r]/lobby) if vr else size*sum(MORE_PRIZES[kind][r])
+
 def event_money(kind,x,prizes):
+ if kind in MORE_CUPS and MORE_CUPS[kind][4]:return MORE_CUPS[kind][4]*x['vr']
  if kind=='performance':return 400*x['vr']
  if kind.startswith('victory'):return 100*x['vr']
  return prizes[x['rank']-1] if x['rank']<=len(prizes) else 0
@@ -312,6 +340,15 @@ def validate(s,previous=None):
     assert len(e['results'])==min(limit,len(ent)) and all(len(x['matches'])==3 for x in e['results'])
     lobby_count=(len(e['results'])+cap-1)//cap;wins_by_lobby=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
     assert len(wins_by_lobby)==3*lobby_count and all(v==1 for v in wins_by_lobby.values()) and payout==300*n*lobby_count
+   if kind in MORE_CUPS:
+    size,lobby,qgames,fgames,vrprize,weeks,day,mode=MORE_CUPS[kind]
+    assert n==size and e['more_cup_rules']==1 and e['qualifier_cap']==MORE_CAPS[kind][r] and e['completed_offset']==day and w['week_in_season'] in weeks
+    assert len(e['qualifier'])==len(ent) and len(e['results'])==min(MORE_CAPS[kind][r],len(ent))
+    assert all(len(x['matches'])==qgames for x in e['qualifier']) and all(len(x['matches'])==fgames for x in e['results'])
+    if vrprize:
+     lobby_count=math.ceil(len(e['results'])/lobby);winners=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
+     assert len(winners)==fgames*lobby_count and all(v==1 for v in winners.values()) and payout==size*vrprize*fgames*lobby_count
+    else:assert payout==size*sum(MORE_PRIZES[kind][r][:len(e['results'])])
    if kind in TEAM_CASH:
     size,limit,paid,schedule=TEAM_CASH[kind];assert n==size and e['qualifier_cap']==limit and e['completed_offset']==2 and e['team_cash_rules']==1
     assert w['week_in_season'] in schedule and len(e['results'])==min(limit,len(ent))
