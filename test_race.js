@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),{analyze,requiredPoints}=require('./race.js');
+const rows=[{players:['A'],rank:1,points:100,vr:1},{players:['B'],rank:2,points:96,vr:0},{players:['C'],rank:3,points:90,vr:0}];
+let a=analyze({mode:'points',prizes:[1000,500],cutoff:2},rows,5,6);
+assert.equal(a.gap,4);assert.equal(a.border.points,96);assert.equal(a.items[2].needed,7);assert.equal(a.items[2].leadNeeded,11);assert.equal(requiredPoints(90,100,20),31);assert.equal(a.items[1].prize,500);
+a=analyze({mode:'vr',vr_prize:400},rows,1,4);assert.equal(a.items[0].prize,400);assert.equal(a.items[1].prize,0);assert.equal(a.border,null);
+a=analyze({mode:'heat',cutoff:1},rows,1,5);assert.equal(a.items[0].status,'VR突破');assert.equal(a.border.players[0],'B');assert.equal(a.items[2].needed,7);
+a=analyze({mode:'knockout'},rows,1,4);assert.equal(a.items[1].status,'1VR必要');
+a=analyze({mode:'points',prizes:[1000,500],cutoff:2},rows,6,6);assert.equal(a.items[2].needed,null);assert.equal(a.items[0].status,'圏内終了');
+a=analyze({mode:'points',prizes:[1000],cutoff:1},rows,0,6);assert.equal(a.leader,null);assert.equal(a.items[0].prize,0);
+console.log('RACE PASS: strict point gap, payout, VR, Heat exclusion, final and start');

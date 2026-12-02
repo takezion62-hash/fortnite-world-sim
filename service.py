@@ -246,6 +246,45 @@ def event(id):
   if e['id']==id:
    return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds=dated_rounds(e['kind'],dict(e['rounds'])))
  raise ValueError('大会が見つかりません')
+def replay_race_rules(raw,round_name,segments,pending,team_count):
+ # Rule metadata only: never derive a cutoff from the unrevealed final ranks or payouts.
+ k=raw['kind'];r=raw['region'];n={'solo':1,'duo':2,'trio':3,'squad':4}[raw['format']]
+ meta=dict(mode='points',prizes=[],team_size=n,cutoff=None,cutoff_label='',vr_prize=0,day_only=False)
+ if round_name.startswith('Heat '):
+  meta.update(mode='heat',cutoff=min(team_count,10 if r in ('EU','NAC') else 18),cutoff_label='ポイント突破枠（VR突破者を除く）');return meta
+ if round_name=='Last Chance':
+  meta.update(mode='knockout',cutoff_label='1VRで突破');return meta
+ if k in ('division2','division3','division4','division5'):
+  if raw.get('division_rules') and round_name in ('Day 1','Day 2'):
+   meta.update(cutoff=min(team_count,engine.dv.PROMOTION[int(k[-1])]),cutoff_label='当日昇格圏',day_only=True)
+  else:meta.update(day_only=True,cutoff_label='日別の昇格判定（Day 1・Day 2を参照）')
+  return meta
+ if round_name in segments or round_name in ('Play-In Day 1','決勝 Day 1','Day 1','Day 2','Play-In Day 2','決勝 Day 2'):
+  meta.update(day_only=True,cutoff_label='日別順位表。大会全体の賞金・突破判定は累計ラウンドを参照');return meta
+ if round_name=='LCQ予選':cap=50
+ elif round_name in ('予選','予選 累計','Play-In 累計'):
+  if k=='major':
+   groups=3 if r in ('EU','NAC') else 2;slots=10 if groups==3 else 18
+   cap=min(groups*50,max(groups*(5+slots+1),int(team_count*.85)//groups*groups))
+   meta['cutoff_label']='Heats進出圏'
+  elif k in ('division1','practice'):cap=50
+  elif k=='reload':cap=40
+  elif k=='performance':cap=26
+  elif k in engine.TEAM_CASH:cap=engine.TEAM_CASH[k][1]
+  else:cap=raw.get('qualifier_cap',engine.CAPS.get(k,{}).get(r,team_count))
+ else:cap=None
+ if cap is not None:
+  meta.update(cutoff=min(team_count,cap),cutoff_label=meta['cutoff_label'] or ('Last Chance進出圏' if round_name=='LCQ予選' else '決勝進出圏'));return meta
+ if round_name!='決勝':return meta
+ if k.startswith('victory') or k=='performance':
+  meta.update(mode='vr',vr_prize=400 if k=='performance' else 100);return meta
+ table=state['prize_each_tables'].get(k,{}).get(r,[])
+ if k=='division1' and not raw.get('division_rules'):table=[]
+ meta['prizes']=table[:team_count]
+ paid=sum(1 for x in meta['prizes'] if x>0)
+ if paid:meta.update(cutoff=paid,cutoff_label='賞金圏')
+ return meta
+
 def replay(arg):
  # Read-only view of recorded matches. Never simulate or modify the save.
  event_id=arg['id'];round_name=arg['round'];raw=None;pending=False
@@ -291,7 +330,7 @@ def replay(arg):
   codes=x.get('tactics','')
   ms=[[m[0]-first+1,m[1],m[2],m[3],m[4],codes[i] if i<len(codes) else ''] for i,m in enumerate(x['matches']) if first<=m[0]<=last]
   if ms:compact.append({'players':x['players'],'matches':ms,'final_rank':x['rank'] if round_name not in segments else None})
- return dict(id=event_id,kind=k,region=raw['region'],round=round_name,matches=max((m[0] for x in compact for m in x['matches']),default=0),first_match=first,knockout=round_name.startswith('Heat ') or round_name=='Last Chance',rows=compact)
+ return dict(id=event_id,kind=k,region=raw['region'],round=round_name,matches=max((m[0] for x in compact for m in x['matches']),default=0),first_match=first,knockout=round_name.startswith('Heat ') or round_name=='Last Chance',race_rules=replay_race_rules(raw,round_name,segments,pending,len(compact)),rows=compact)
 
 def advance_days(n):
  global state

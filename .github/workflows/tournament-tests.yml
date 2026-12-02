@@ -42,3 +42,7 @@ jobs:
         run: node test_commentary.js
       - name: Verify next-match tactics without spoilers
         run: node test_next_plan.js
+      - name: Verify race analysis and tournament-specific rules
+        run: |
+          node test_race.js
+          python3 test_race_rules.py
