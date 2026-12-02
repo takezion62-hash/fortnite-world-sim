@@ -6,7 +6,7 @@ from pathlib import Path
 old=json.loads(Path('initial.json').read_text(encoding='utf-8'))
 old_players=copy.deepcopy(old['players'])
 v=service.load(old)
-assert len(v['roster'])==8644 and v['total']==0 and v['calendar']['extra_start_week']==1
+assert len(v['roster'])==14000 and v['total']==0 and v['calendar']['extra_start_week']==1
 assert all(p['total']==0 for p in v['roster'])
 assert len(v['calendar']['schedule'])==28
 assert v['calendar']['team_cash_start_week']==1
@@ -80,7 +80,7 @@ import autonomous
 assert autonomous.validate(service.state)
 assert all(p['career']['autonomy']['days']==84 for p in service.state['players'])
 assert len(v['autonomy_goals'])>=3
-assert sum(v['autonomy_actions'].values())==8644
+assert sum(v['autonomy_actions'].values())==14000
 assert set(v['match_tactics'])==set('APBV')
 print('TACTICS SEASON',json.dumps(v['match_tactics']))
 print('AUTONOMY SEASON',json.dumps({'goals':v['autonomy_goals'],'actions':v['autonomy_actions'],'learned':sum(bool(p['career']['autonomy']['regions']) for p in service.state['players'])}))

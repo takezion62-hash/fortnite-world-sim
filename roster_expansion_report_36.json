@@ -1,0 +1,46 @@
+{
+  "before": 8644,
+  "after": 14000,
+  "added": 5356,
+  "excluded": 4223,
+  "regions": {
+    "EU": 568,
+    "NAC": 787,
+    "NAW": 991,
+    "ME": 751,
+    "OCE": 978,
+    "ASIA": 566,
+    "BR": 715
+  },
+  "totals": {
+    "EU": 2000,
+    "NAC": 2000,
+    "NAW": 2000,
+    "BR": 2000,
+    "ASIA": 2000,
+    "ME": 2000,
+    "OCE": 2000
+  },
+  "targets": {
+    "EU": 2000,
+    "NAC": 2000,
+    "NAW": 2000,
+    "BR": 2000,
+    "ME": 2000,
+    "OCE": 2000,
+    "ASIA": 2000
+  },
+  "valid_pages": 106,
+  "failed_pages": 0,
+  "empty_pages": 4,
+  "sources": [
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=ASIA&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_ASIA",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=BR&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day2_BR",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=EU&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_EU",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=ME&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_ME",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=NAC&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_NAC",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=NAW&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_NAW",
+    "https://www.fortnite.com/competitive/events/S43_FNCSSoloReloadQualifiers/?region=OCE&round=S43_FNCSSoloReloadQualifiers_Qual1Round1Day1_OCE"
+  ],
+  "target_met": true
+}
