@@ -220,6 +220,28 @@ def restore_finish():
  try:return load(restoring)
  finally:restoring=None
 
+def restore_raw():
+ # Read-only export of an assembled save, even when its totals fail validation.
+ try:return json.dumps(restoring,ensure_ascii=False,separators=(',',':'))
+ finally:clear_restoring()
+def clear_restoring():
+ global restoring
+ restoring=None
+def recover_candidate(s,commit=False):
+ # Only rebuild derived player aggregates after the full event ledger passes validation.
+ # Never invent missing matches, repair a broken event, or overwrite a save automatically.
+ assert s['version']=='0.5'
+ report=engine.validate(s,repair_aggregates=True)
+ ai.validate_careers(s)
+ daily_engine.validate(s)
+ autonomous.validate(s)
+ engine.validate(s)
+ if commit:return load(s)
+ return dict(report=report['repair'],week=s['week'],event_count=report['events'],day_offset=s.get('day_offset',0))
+def restore_recovery(commit=False):
+ try:return recover_candidate(restoring,commit)
+ finally:clear_restoring()
+
 def player(p):
  c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],joined_week=p.get('joined_week',1),division=p.get('division',3),regional_divisions=p.get('regional_divisions',{}),total=p['total'],overseas=p['overseas'],lan=p['lan'],weekly=p['weekly'],rating=round(ai.rating(p),2),role=c['role'],org=c['org'],duo=p['duo_id'],last=p['weekly'][-1] if p['weekly'] else 0,salary=c['salary'],salary_total=c['salary_total'],wins=p['wins'],vr=p['vr'],events_played=p['events_played'],duo_changes=c['duo_changes'],org_changes=c['org_changes'])
 # Fictional game calendar. Each simulation week runs Wednesday through Tuesday.

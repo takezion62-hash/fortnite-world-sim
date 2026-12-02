@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify non-destructive save recovery and snapshot syntax
+        run: |
+          python3 test_recovery_v351.py
+          node --check worker.js
       - name: Verify exact match equivalence and simulation benchmark
         run: python3 test_simulation_v35.py
       - name: Verify lightweight browser payload, history cache and incremental audit
