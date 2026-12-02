@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify expanded organizations, contracts and team directory
+        run: |
+          python3 test_org_expansion.py
+          node test_team_directory.js
       - name: Verify weekly recurring cup schedule, saves and results
         run: python3 test_weekly_cups.py
       - name: Verify decision policy and migration
