@@ -1,0 +1,88 @@
+name: Collect and validate expanded roster v3.6
+on:
+  push:
+    branches: [roster-expansion-v36]
+    paths:
+      - 'collect_roster_36.py'
+      - '.github/workflows/roster-expansion-36.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve baseline manifest and progressed save
+        run: |
+          cp roster_expansion_07.json /tmp/old-roster.json
+          python3 - <<'PY'
+          import service
+          from pathlib import Path
+          service.initial()
+          service.advance_days(10)
+          Path('/tmp/old-save.json').write_text(service.dump())
+          print('OLD SAVE',len(service.state['players']),service.state['week'],service.state['day_offset'])
+          PY
+      - name: Collect unique public FNCS participants
+        run: python3 collect_roster_36.py
+      - name: Validate IDs, completed events and in-progress save migration
+        run: |
+          python3 - <<'PY'
+          import service,engine,json,copy
+          from pathlib import Path
+          old=json.loads(Path('/tmp/old-save.json').read_text())
+          report=json.loads(Path('roster_expansion_report_36.json').read_text())
+          before=json.loads(Path('/tmp/old-roster.json').read_text())['players']
+          after=json.loads(Path('roster_expansion_07.json').read_text())['players']
+          assert after[:len(before)]==before
+          prior={p['id']:copy.deepcopy(p) for p in old['players']}
+          weeks=copy.deepcopy(old['weeks']);pending=copy.deepcopy(old['daily_pending'])
+          service.load(old);s=service.state
+          assert len(s['players'])==report['after']
+          assert s['weeks']==weeks and s['daily_pending']==pending
+          for p in s['players']:
+           if p['id'] in prior:
+            assert p==prior[p['id']],p['id']
+           else:
+            assert p['total']==0 and p['events_played']==0 and not any(p['weekly']) and p['joined_week']==s['week']+1
+          new={p['id'] for p in s['players'] if p['id'] not in prior}
+          assert len(new)==report['added']
+          service.advance_days(4)
+          assert service.state['day_offset']==0
+          assert all(p['events_played']==0 for p in service.state['players'] if p['id'] in new)
+          engine.validate(service.state)
+          service.advance_days(1)
+          assert any(p['events_played']>0 for p in service.state['players'] if p['id'] in new)
+          engine.validate(service.state)
+          raw=service.dump()
+          core=service.save_core();chunks=[service.save_week(i) for i in range(service.state['week'])]
+          service.restore_begin(core)
+          for chunk in chunks:service.restore_week(chunk)
+          service.restore_finish();assert service.dump()==raw
+          print('ROSTER MIGRATION AND SAVE PASS',report['after'])
+          PY
+      - name: Run tournament and save protection regressions
+        run: |
+          python3 legacy_calendar_test.py test_tournament_expansion.py
+          python3 legacy_calendar_test.py test_autonomous.py
+          python3 test_weekly_cups.py
+          python3 test_save_generations_v353.py
+          node test_save_generations_v353.js
+          python3 test_perf_v34.py
+      - name: Publish validated candidate branch (never main)
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add roster_expansion_07.json roster_expansion_report_36.json index.html test_tournament_expansion.py test_autonomous.py test_perf_v34.py
+          git commit -m 'v3.6: collected and validated sourced roster'
+          git push origin HEAD:refs/heads/roster-expansion-v36
+          git rev-parse HEAD
+      - name: Upload roster report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roster-expansion-36-report
+          path: roster_expansion_report_36.json
+          if-no-files-found: ignore

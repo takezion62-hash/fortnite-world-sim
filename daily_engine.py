@@ -115,9 +115,12 @@ def validate(s):
 def advance(s,days,previous=None):
  prepare(s)
  ps={p['id']:p for p in s['players']}
- home={r:[] for r in e.R}
- for p in ps.values():home[p['home']].append((p['id'],))
- duos=None;expanded_caps=e.victory_caps(s)
+ def eligible_home(w):
+  out={r:[] for r in e.R}
+  for p in ps.values():
+   if p.get('joined_week',1)<=w:out[p['home']].append((p['id'],))
+  return out
+ home=eligible_home(s['week']);duos=None;expanded_caps=e.victory_caps(s,week=s['week'])
  for _ in range(days):
   d=s['day_offset']
   if d==0:
@@ -129,6 +132,7 @@ def advance(s,days,previous=None):
    for p in ps.values():p['weekly'].append(0)
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
+   home=eligible_home(w);expanded_caps=e.victory_caps(s,week=w)
   w=s['week'];sw=s['week_in_season'];events=s['weeks'][-1]['events'];pending=s['daily_pending']
   news_before=editorial.snapshot(ps);news_start=len(events)
   rng=random.Random(s['seed']+104729*w+8000039*d)
@@ -141,7 +145,7 @@ def advance(s,days,previous=None):
   if duos is None:
    duos={r:[] for r in e.R}
    for p in ps.values():
-    if p['duo_id'] and p['id']<p['duo_id']:duos[p['home']].append((p['id'],p['duo_id']))
+    if p['duo_id'] and p['id']<p['duo_id'] and p.get('joined_week',1)<=w and ps[p['duo_id']].get('joined_week',1)<=w:duos[p['home']].append((p['id'],p['duo_id']))
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
    n=len(entrants[0]);paid=0
    for x in fin:
