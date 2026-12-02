@@ -1,5 +1,5 @@
 """Local, bounded, deterministic decision policies for fictional game careers."""
-import random, statistics
+import random, statistics, math
 from collections import Counter
 from datetime import date,timedelta
 REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
@@ -21,7 +21,7 @@ def prepare(s):
  return s
 
 # v2.8: bounded preference learning and coordinated tournament registration.
-FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash')
+FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash','reload_elite','reload_world')
 def new_entry_policy():
  return {'families':{},'entered_home':0,'entered_away':0,'skipped_home':0,'declined_away':0,'last':None,'reasons':{}}
 def family(kind):
@@ -57,6 +57,16 @@ def registration_score(p,kind,dest,load,important=False,minimum=0):
   chance=clamp(travel_probability(p,dest,minimum)*(.55+.55*pref)*pressure*schedule*reserve,0,1)
  reason='reserve' if important else 'fatigue' if energy<55 else 'schedule' if load>=2 else 'specialty' if pref>=.85 else 'opportunity'
  return chance,reason
+def elite_choice(p,pool,count,locked=False):
+ if locked:return 0.
+ a=p['career']['autonomy'];skills=p['abilities']
+ strength=clamp(.35+((skills['fighting']+skills['adaptability'])/2-40)/70,.15,1.25)
+ m=a['entry_policy']['families'].get('reload_elite',{})
+ vc=a['entry_policy']['families'].get('victory_reload',{})
+ def expected(mem,prior):return (mem.get('prize',0)+5*prior)/(mem.get('entries',0)+5)
+ delta=math.log1p(expected(m,pool/max(20,count)*strength))-math.log1p(expected(vc,35*strength))
+ goal=.13 if a['goal'] in ('world_title','major_title') else -.05 if a['goal']=='first_prize' else 0
+ return clamp(.5+.12*delta+.45*(preference(p,'reload_elite')-preference(p,'victory_duo_reload'))+goal,.12,.9)
 def make_registration(s,w,d,ps):
  # Per-day ledger is transient, independent RNG prevents registration from using match RNG.
  rng=random.Random(s['seed']+28000019*w+710003*d)
@@ -73,11 +83,27 @@ def make_registration(s,w,d,ps):
   for t in ts:
    for i in t:load[i]+=1
  sw=(w-1)%12+1;locked={i for t in s['world_slots'] for i in t}
+ elite_day=w>=s.get('elite_start_week',10**12) and sw in (2,4,6,8) and d==1
+ elite_locked={i for t in s.get('elite_slots',[]) for i in t}
+ elite_selection={}
+ if elite_day:
+  import engine
+  counts=Counter(p['home'] for p in ps.values())
+  choice_rng=random.Random(s['seed']+3000031*w)
+  for p in ps.values():
+   i=p['id'];j=p.get('duo_id')
+   if not j or i>=j:continue
+   r=p['home'];pool=sum(engine.ELITE_PRIZES[r])
+   probs=[elite_choice(ps[k],pool,counts[r]//2,k in elite_locked) for k in (i,j)]
+   elite_selection[(i,j)]=not any(k in elite_locked for k in (i,j)) and choice_rng.random()<.65*statistics.mean(probs)+.35*min(probs)
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
+  if elite_day and kind in ('reload_elite','victory_duo_reload') and dest==ps[t[0]]['home']:
+   if elite_selection.get(tuple(sorted(t)),False)!=(kind=='reload_elite'):
+    yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
   for i,(_,reason) in zip(t,scored):
    p=ps[i];a=p['career']['autonomy']['entry_policy'];home=p['home']==dest
    key=('entered_home' if home else 'entered_away') if yes else ('skipped_home' if home else 'declined_away')
