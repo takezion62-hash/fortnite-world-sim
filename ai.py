@@ -31,7 +31,7 @@ def tick(s,w,autonomous_mode=False):
     t=tuple(t0);x=f.get(t);y=q.get(t)
     score=(.55+.45*(1-(x['rank']-1)/max(1,len(f)-1))) if x else (.55*(1-(y['rank']-1)/max(1,len(q)-1))) if y else .1
     for i in t:perf[i].append(score)
-    if len(t)==2 and e['kind']!='world':pair_perf[frozenset(t)].append(score)
+    if len(t)==2 and e['kind']!='world' and (w-1<s.get('format_teams_start_week',10**12) or e['kind'] in ('major','practice','division1','division2','division3','division4','division5')):pair_perf[frozenset(t)].append(score)
  for p in ps.values():
   c=p['career'];prev=statistics.mean(perf[p['id']]) if perf[p['id']] else .5;c['recent_performance']=round(.65*c['recent_performance']+.35*prev,3);c['poor_weeks']=c['poor_weeks']+1 if c['recent_performance']<.46 else 0
   c['morale']=round(clamp(c['morale']*.8+(45+45*prev)*.2+rng.gauss(0,2),0,100),2)

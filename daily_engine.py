@@ -7,12 +7,14 @@ import division_v12 as dv
 import editorial
 import autonomous
 import tactics
+import format_teams
 
 def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
  editorial.prepare(s)
  autonomous.prepare(s)
+ format_teams.prepare(s)
  s.setdefault('tactics_start_week',s['week']+1)
  s['rules']['match_tactics']='Per-match strategy based on simulated style, abilities, energy, score gap and format; no changes to points/prizes; historical results unchanged'
  s.setdefault('team_cash_start_week',s['week']+1)
@@ -110,6 +112,7 @@ def validate(s):
   assert 0<=x['last_offset']<d and x['kind'] in ('major','reload','world','practice','division1','division2','division3','division4','division5')+tuple(e.TEAM_CASH)
   assert x['entrants'] and all(i in valid_ids for t in x['entrants'] for i in t)
   assert x.get('rounds') and isinstance(x['rounds'],dict)
+ format_teams.validate(s)
  return True
 
 def advance(s,days,previous=None):
@@ -121,6 +124,7 @@ def advance(s,days,previous=None):
    if p.get('joined_week',1)<=w:out[p['home']].append((p['id'],))
   return out
  home=eligible_home(s['week']);duos=None;expanded_caps=e.victory_caps(s,week=s['week'])
+ rosters,chemistry=format_teams.context(s,ps,s['week'])
  for _ in range(days):
   d=s['day_offset']
   if d==0:
@@ -129,6 +133,7 @@ def advance(s,days,previous=None):
    autonomous_mode=w>=s['autonomy_start_week']
    if autonomous_mode:autonomous.plan(s,w,ps)
    ai.tick(s,w,autonomous_mode=autonomous_mode);duos=None
+   format_teams.update(s,w,ps);rosters,chemistry=format_teams.context(s,ps,w)
    for p in ps.values():p['weekly'].append(0)
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
@@ -139,7 +144,11 @@ def advance(s,days,previous=None):
   unlimited=w>=s['unlimited_travel_start_week'];autonomous_mode=w>=s['autonomy_start_week']
   tactical=w>=s['tactics_start_week']
   picker=autonomous.make_registration(s,w,d,ps) if autonomous_mode and unlimited and w>=s['entry_policy_start_week'] else None
-  def sim(*args,**kwargs):return e.simulate(*args,tactical=tactical,**kwargs)
+  def sim(*args,slot=None,**kwargs):
+   if slot in chemistry:kwargs['team_chemistry']=chemistry[slot]
+   return e.simulate(*args,tactical=tactical,**kwargs)
+  def source(kind,fallback):return rosters.get(format_teams.EVENT_SLOT.get(kind),fallback)
+  def slot(kind):return format_teams.EVENT_SLOT.get(kind)
   def knock(*args,**kwargs):return e.knockout(*args,tactical=tactical,**kwargs)
   def prior(rows):return {tuple(x['players']):x for x in rows} if tactical else None
   if duos is None:
@@ -164,14 +173,14 @@ def advance(s,days,previous=None):
   def active(kind):return [x for x in pending if x['kind']==kind]
   def ts_of(x):return [tuple(t) for t in x['entrants']]
   def open_cup(kind):
-   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind);fatigue=Counter()
+   duo=kind=='victory_duo_reload';rel='reload' in kind;src=source(kind,duos) if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind);fatigue=Counter()
    caps=expanded_caps if w>=s.get('victory_v14_start',10**12) else e.CAPS
    for r in e.ORDER:
     ts=assigned[r]
     if not ts:continue
     cap=20 if duo else 40 if rel else 100;table=e.RE if rel else e.BR
-    q=sim(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue,target=caps[kind][r])
-    limit=caps[kind][r];f=sim(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
+    q=sim(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue,target=caps[kind][r],slot=slot(kind))
+    limit=caps[kind][r];f=sim(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue,slot=slot(kind))
     meta=dict(victory_rules=2,qualifier_cap=limit,final_lobby_size=cap) if kind in e.VICTORY_LOBBIES and w>=s.get('victory_v14_start',10**12) else {}
     record(kind,r,ts,q,f,e.cash[r] if kind=='cash' else None,**meta)
     for t in ts:
@@ -184,18 +193,18 @@ def advance(s,days,previous=None):
     # Independent random stream keeps the existing tournaments' random draws unchanged.
     crng=random.Random(s['seed']+1900019*w+8000039*d+size*997)
     if d==1:
-     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind);fatigue=Counter()
+     src=rosters.get(slot(kind));assigned=assign(src if src is not None else cash_teams(kind,home,duos,ps,crng),ps,crng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind);fatigue=Counter()
      for r in e.ORDER:
       ts=assigned[r]
       if not ts:continue
-      q=sim(ts,ps,r,crng,10,limit,e.FN,2,fatigue=fatigue,target=limit)
+      q=sim(ts,ps,r,crng,10,limit,e.FN,2,fatigue=fatigue,target=limit,slot=slot(kind))
       start(kind,r,ts,{'予選':q},qualifier_cap=limit,team_cash_rules=1)
       for team in ts:
        for i in team:fatigue[i]+=1
     elif d==2:
      fatigue=Counter()
      for x in active(kind):
-      r=x['region'];q=x['rounds']['予選'];f=sim(rows_teams(q[:limit]),ps,r,crng,6,limit,e.FN,4,fatigue=fatigue)
+      r=x['region'];q=x['rounds']['予選'];f=sim(rows_teams(q[:limit]),ps,r,crng,6,limit,e.FN,4,fatigue=fatigue,slot=slot(kind))
       record(kind,r,ts_of(x),q,f,e.TEAM_CASH_PRIZES[kind][r],qualifier_cap=limit,team_cash_rules=1)
       pending.remove(x)
       for team in ts_of(x):
@@ -309,14 +318,17 @@ def advance(s,days,previous=None):
        for team in finalists:
         for i in team:fatigue[i]+=1
    if e.scheduled(s,w,'performance',e.PERF_WEEKS) and d==6:
-    trios={}
-    for r in e.R:
-     ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
-     trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
+    trios=rosters.get('br_trio')
+    if trios is None:
+     trios={}
+     for r in e.R:
+      ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
+      trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
     assigned=assign(trios,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind='performance');fatigue=Counter()
     for r in (e.ORDER if unlimited else e.R):
      ts=assigned[r]
-     q=sim(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue,target=26);f=sim(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue)
+     if not ts:continue
+     q=sim(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue,target=26,slot='br_trio');f=sim(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue,slot='br_trio')
      record('performance',r,ts,q,f,[])
      if unlimited:
       for team in ts:
@@ -326,15 +338,16 @@ def advance(s,days,previous=None):
     if not e.scheduled(s,w,kind,weeks) or d!=day:continue
     # Independent RNG and existing team formation / AI entry policy.
     rr=random.Random(s['seed']+2900019*w+9973*idx)
-    src=duos if size==2 else cash_teams('cash_squads',home,duos,ps,rr)
+    src=rosters.get(slot(kind))
+    if src is None:src=duos if size==2 else cash_teams('cash_squads',home,duos,ps,rr)
     assigned=assign(src,ps,rr,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind)
     fatigue=Counter();table=e.RE if mode=='ZB Reload' else e.FN
     for r in e.ORDER:
      ts=assigned[r]
      if not ts:continue
      limit=e.MORE_CAPS[kind][r];zb=mode.startswith('ZB')
-     q=sim(ts,ps,r,rr,qgames,lobby,table,1 if kind=='victory_duo_br' else 2,fatigue=fatigue,target=limit,zero_build=zb)
-     f=sim(rows_teams(q[:limit]),ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',fatigue=fatigue,zero_build=zb)
+     q=sim(ts,ps,r,rr,qgames,lobby,table,1 if kind=='victory_duo_br' else 2,fatigue=fatigue,target=limit,zero_build=zb,slot=slot(kind))
+     f=sim(rows_teams(q[:limit]),ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',fatigue=fatigue,zero_build=zb,slot=slot(kind))
      record(kind,r,ts,q,f,e.MORE_PRIZES.get(kind,{}).get(r,[]),more_cup_rules=1,qualifier_cap=limit,game_mode=mode,final_lobby_size=lobby)
      for team in ts:
       for i in team:fatigue[i]+=1
@@ -343,10 +356,10 @@ def advance(s,days,previous=None):
     rr=random.Random(s['seed']+3000019*w)
     locked={i for t in s['elite_slots'] for i in t}
     for r in e.ORDER:
-     ts=[t for t in duos[r] if not any(i in locked for i in t) and (picker is None or picker(t,'reload_elite',r))]
+     ts=[t for t in source('reload_elite',duos)[r] if not any(i in locked for i in t) and (picker is None or picker(t,'reload_elite',r))]
      if not ts:continue
-     q=sim(ts,ps,r,rr,12,20,e.RE,2,target=20)
-     f=sim(rows_teams(q[:20]),ps,r,rr,8,20,e.ELITE_FINAL_TABLE,3)
+     q=sim(ts,ps,r,rr,12,20,e.RE,2,target=20,slot='reload_elite')
+     f=sim(rows_teams(q[:20]),ps,r,rr,8,20,e.ELITE_FINAL_TABLE,3,slot='reload_elite')
      slots=[]
      for row in f:
       if len(slots)>=e.ELITE_QUOTAS[r]:break
@@ -357,21 +370,21 @@ def advance(s,days,previous=None):
    if sw==12 and d==6 and s['elite_slots']:
     rr=random.Random(s['seed']+3000077*w)
     ts=[tuple(t) for t in s['elite_slots']]
-    f=sim(ts,ps,'LAN',rr,12,20,e.ELITE_FINAL_TABLE,3)
+    f=sim(ts,ps,'LAN',rr,12,20,e.ELITE_FINAL_TABLE,3,slot='reload_elite')
     record('reload_world','LAN',ts,[],f,e.ELITE_WORLD_PRIZES,game_mode='Reload',final_lobby_size=20)
   if w>=s['platform_start_week']:
    for idx,(kind,(size,lobby,qgames,fgames,vrprize,weeks,day,mode)) in enumerate(e.PLATFORM_CUPS.items()):
     if not e.scheduled(s,w,kind,weeks) or d!=day:continue
     rr=random.Random(s['seed']+3100019*w+9973*idx)
-    src=home if size==1 else duos
+    src=home if size==1 else source(kind,duos)
     for r in e.ORDER:
      ts=[t for t in src[r] if all(autonomous.platform_eligible(ps[i],kind) for i in t) and (picker is None or picker(t,kind,r))]
      if not ts:continue
      table=e.RE if mode=='Blitz ZB' else e.FN
      cap=e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts))
-     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory')) if qgames else []
+     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'),slot=slot(kind)) if qgames else []
      finalists=rows_teams(q[:cap]) if qgames else ts
-     f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'))
+     f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode,platform_specialty=kind in ('mobile_series','console_cash','console_victory'),slot=slot(kind))
      record(kind,r,ts,q,f,e.PLATFORM_PRIZES.get(kind,{}).get(r,[]),qualifier_cap=cap,game_mode=mode,final_lobby_size=lobby,platform_rules=1)
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)

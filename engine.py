@@ -35,7 +35,7 @@ def migrate(s):
 def chunks(a,n,rng):
  a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
 
-def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False,platform_specialty=False):
+def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False,platform_specialty=False,team_chemistry=None):
  rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
  # Preserve the legacy arithmetic and random draw order. Singleton means are exact.
  fatigue=fatigue or {}
@@ -47,6 +47,7 @@ def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tact
   p=ps[i];return mode_rating(p)+p['form']-(0 if r=='LAN' or p['home']==r else 9*(1-p['abilities']['adaptability']/160))-fatigue.get(i,0)*1.7
  def strength(t):
   if len(t)==1:return individual(t[0])+0.
+  if team_chemistry is not None:return statistics.mean(individual(i) for i in t)+(team_chemistry.get(tuple(sorted(t)),70)-70)*.09
   return statistics.mean(individual(i) for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
  strengths={t:strength(t) for t in teams}
  bases={t:math.exp((v-75)/21) for t,v in strengths.items()}

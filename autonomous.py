@@ -111,6 +111,22 @@ def platform_choices(s,w,d,ps):
   values[i]=vals
   choices[i]=max((k for k in vals if k=='victory_br' or active[k][0]==1),key=vals.get)
  # Compare feasible duo choices jointly with the two individual alternatives.
+ if w>=s.get('format_teams_start_week',10**12):
+  import format_teams
+  offers=[]
+  for kind in active:
+   if active[kind][0]!=2:continue
+   for members,*_ in s.get('format_teams',{}).get(format_teams.EVENT_SLOT.get(kind),[]):
+    i,j=members
+    if kind not in values[i] or kind not in values[j]:continue
+    utility=.65*(values[i][kind]+values[j][kind])/2+.35*min(values[i][kind],values[j][kind])
+    gain=utility-(values[i][choices[i]]+values[j][choices[j]])/2
+    if gain>=0:offers.append((gain,kind,i,j))
+  used=set()
+  for _,kind,i,j in sorted(offers,reverse=True):
+   if i in used or j in used:continue
+   choices[i]=choices[j]=kind;used.update((i,j))
+  return choices
  for i,p in ps.items():
   j=p.get('duo_id')
   if not j or i>=j:continue
@@ -138,17 +154,17 @@ def make_registration(s,w,d,ps):
  sw=(w-1)%12+1;locked={i for t in s['world_slots'] for i in t}
  elite_day=w>=s.get('elite_start_week',10**12) and sw in (2,4,6,8) and d==1
  elite_locked={i for t in s.get('elite_slots',[]) for i in t}
- elite_selection={}
+ elite_selection={};elite_members=set();separate=w>=s.get('format_teams_start_week',10**12)
  if elite_day:
   import engine
   counts=Counter(p['home'] for p in ps.values())
   choice_rng=random.Random(s['seed']+3000031*w)
-  for p in ps.values():
-   i=p['id'];j=p.get('duo_id')
-   if not j or i>=j:continue
-   r=p['home'];pool=sum(engine.ELITE_PRIZES[r])
+  teams=[tuple(rec[0]) for rec in s.get('format_teams',{}).get('reload_elite',[])] if separate else [(p['id'],p['duo_id']) for p in ps.values() if p.get('duo_id') and p['id']<p['duo_id']]
+  for i,j in teams:
+   r=ps[i]['home'];pool=sum(engine.ELITE_PRIZES[r])
    probs=[elite_choice(ps[k],pool,counts[r]//2,k in elite_locked) for k in (i,j)]
    elite_selection[(i,j)]=not any(k in elite_locked for k in (i,j)) and choice_rng.random()<.65*statistics.mean(probs)+.35*min(probs)
+   if elite_selection[(i,j)]:elite_members.update((i,j))
  platform_selection=platform_choices(s,w,d,ps)
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
@@ -156,7 +172,8 @@ def make_registration(s,w,d,ps):
   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
   if elite_day and kind in ('reload_elite','victory_duo_reload') and dest==ps[t[0]]['home']:
-   if elite_selection.get(tuple(sorted(t)),False)!=(kind=='reload_elite'):
+   allowed=elite_selection.get(tuple(sorted(t)),False) if kind=='reload_elite' else not (any(i in elite_members for i in t) if separate else elite_selection.get(tuple(sorted(t)),False))
+   if not allowed:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
   if platform_selection and dest==ps[t[0]]['home']:
    from engine import PLATFORM_CUPS

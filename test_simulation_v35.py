@@ -62,6 +62,7 @@ for region in ('EU','LAN'):
 # Same two full days, including weekly cups and selection AI, after swapping only match implementation.
 import daily_engine,copy
 base=service.state
+base['format_teams_start_week']=10**12 # v3.4 reference has no format-specific chemistry
 old=copy.deepcopy(base);new=copy.deepcopy(base)
 fast_fn=engine.simulate
 try:
