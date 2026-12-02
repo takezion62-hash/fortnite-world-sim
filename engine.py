@@ -176,11 +176,44 @@ _ELITE_NAC=[20000,14000,10000,8000,6000,4000,3000,2500,2000,1500]+[1000]*5+[500]
 ELITE_PRIZES={r:[x//2 for x in (_ELITE_EU if r=='EU' else _ELITE_NAC if r=='NAC' else _ELITE_MED if r in ('BR','NAW') else _ELITE_SMALL)] for r in R}
 ELITE_WORLD_PRIZES=[x//2 for x in [260000,150000,90000,60000,45000,35000,30000,28000,26000,24000,22000,20000,18000,16000,15000,14000,13000,12000,11000,10000,9500,9000,8500,8000,7500,7000,6500,6000,5500,5000,4500,4000,3500,3000,2500,2500,2250,2250,2000,2000]]
 ELITE_SOURCES={'reload_elite':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/reload-elite-series-official-rules?region=NAC','reload_world':'https://ewc-web.prod.esf-systems.com/en/competitions/2026/fortnite'}
+# v3.1: historical platform cups, a single-round Unreal Cup and a modeled Championship Cup.
+# size, lobby, qualifying matches, final matches, VR prize, weeks, day, game mode
+PLATFORM_CUPS={
+ 'mobile_series':(1,16,8,6,0,(3,7,11),0,'Blitz ZB'),
+ 'console_cash':(2,50,10,6,0,(3,7,11),0,'BR'),
+ 'console_victory':(1,100,8,3,100,(3,7,11),0,'ZB'),
+ 'unreal_cup':(2,50,0,10,0,(11,),0,'BR'),
+ 'championship_cup':(2,50,10,6,0,(11,),0,'BR')}
+PLATFORM_CAPS={'mobile_series':{r:16 for r in R},'console_cash':{r:50 for r in R},'console_victory':{r:2000 if r in ('EU','NAC') else 1000 for r in R},'championship_cup':{r:50 for r in R}}
+_MS=[1200,1000,800,700]+[600]*2+[500]*2+[400]*2+[300]*2+[250]*2+[200]*2
+_ML=[1500,1200,1000,900,800,750,700,650]+[600]*2+[500]*2+[400]*2+[300]*2
+_CS=[650,450,300,250,200]
+_CM=[500,400]+[300]*3+[250]*2+[200]
+_CL=[1950,1400,1300,1200,1100,1000,800,500,400,350]+[250]*5
+_US=[5000,3000,2000,1500,1000]+[600]*5+[400]*40+[200]*50+[100]*150
+_UM=[8000,4000,2000,1500,1000]+[600]*5+[400]*40+[300]*50+[200]*100+[100]*300
+_UE=[20000,10000,5000,4000,3000]+[2000]*5+[1000]*40+[500]*50+[200]*900+[100]*1000
+_UN=[16000,8000,4000,3000,2000]+[1600]*5+[800]*40+[400]*50+[200]*500+[100]*600
+PLATFORM_PRIZES={
+ 'mobile_series':{r:_ML if r in ('EU','NAC') else _MS for r in R},
+ 'console_cash':{r:[x//2 for x in (_CL if r in ('EU','NAC','NAW') else _CM if r in ('ASIA','BR') else _CS)] for r in R},
+ 'unreal_cup':{r:[x//2 for x in (_UE if r=='EU' else _UN if r=='NAC' else _UM if r in ('NAW','BR') else _US)] for r in R},
+ 'championship_cup':{r:[x//2 for x in cash[r]] for r in R}}
+PLATFORM_SOURCES={
+ 'mobile_series':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-mobile-series-chapter-7-official-rules?region=NAC',
+ 'console_cash':'https://www.fortnite.com/news/console-cash-cups-chapter-5-season-2-official-rules',
+ 'console_victory':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-victory-cups-chapter-7-season-4-official-rules?region=NAC',
+ 'unreal_cup':'https://www.fortnite.com/competitive/rules-guidelines/rules-library/1-million-dollar-unreal-cup-chapter-7-season-1-official-rules?region=NAC',
+ 'championship_cup':None}
+def platform_pool(kind,r):
+ size,lobby,q,f,vr,*_=PLATFORM_CUPS[kind]
+ return size*vr*f*math.ceil(PLATFORM_CAPS[kind][r]/lobby) if vr else size*sum(PLATFORM_PRIZES[kind][r])
 def more_pool(kind,r):
  size,lobby,q,f,vr,*_=MORE_CUPS[kind]
  return size*vr*f*math.ceil(MORE_CAPS[kind][r]/lobby) if vr else size*sum(MORE_PRIZES[kind][r])
 
 def event_money(kind,x,prizes):
+ if kind in PLATFORM_CUPS and PLATFORM_CUPS[kind][4]:return PLATFORM_CUPS[kind][4]*x['vr']
  if kind in MORE_CUPS and MORE_CUPS[kind][4]:return MORE_CUPS[kind][4]*x['vr']
  if kind=='performance':return 400*x['vr']
  if kind.startswith('victory'):return 100*x['vr']
@@ -360,6 +393,16 @@ def validate(s,previous=None):
      lobby_count=math.ceil(len(e['results'])/lobby);winners=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
      assert len(winners)==fgames*lobby_count and all(v==1 for v in winners.values()) and payout==size*vrprize*fgames*lobby_count
     else:assert payout==size*sum(MORE_PRIZES[kind][r][:len(e['results'])])
+   if kind in PLATFORM_CUPS:
+    size,lobby,q,f,vrprize,weeks,day,mode=PLATFORM_CUPS[kind]
+    assert n==size and r in R and w['week_in_season'] in weeks and e['completed_offset']==day
+    assert all(ps[i]['home']==r for t in ent for i in t)
+    if q:
+     assert e['qualifier_cap']==PLATFORM_CAPS[kind][r]
+     assert len(e['qualifier'])==len(ent) and len(e['results'])==min(len(ent),e['qualifier_cap'])
+     assert all(len(x['matches'])==q for x in e['qualifier'])
+    else:assert not e['qualifier'] and seen==ent
+    assert all(len(x['matches'])==f for x in e['results'])
    if kind in TEAM_CASH:
     size,limit,paid,schedule=TEAM_CASH[kind];assert n==size and e['qualifier_cap']==limit and e['completed_offset']==2 and e['team_cash_rules']==1
     assert w['week_in_season'] in schedule and len(e['results'])==min(limit,len(ent))

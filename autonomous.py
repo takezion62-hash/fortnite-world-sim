@@ -12,6 +12,12 @@ def prepare(s):
  s.setdefault('entry_policy_start_week',s['week']+1)
  for p in s['players']:
   c=p['career']
+  if 'sim_platform' not in c:
+   rr=random.Random(str(s['seed'])+':platform:'+p['id'])
+   platform=rr.choices(('PC','Console','Mobile'),weights=(60,30,10),k=1)[0]
+   # Fictional profile, not a claim about a real player's equipment or rank.
+   rank=rr.choices(('Gold','Platinum','Diamond','Elite','Champion','Unreal'),weights=(3,5,8,14,20,50),k=1)[0]
+   c['sim_platform']={'primary':platform,'rank':rank,'aptitude':round(rr.uniform(.65,1.25),3)}
   if 'autonomy' in c:
    c['autonomy'].setdefault('entry_policy',new_entry_policy())
    continue
@@ -21,7 +27,7 @@ def prepare(s):
  return s
 
 # v2.8: bounded preference learning and coordinated tournament registration.
-FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash','reload_elite','reload_world')
+FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash','reload_elite','reload_world','mobile_series','console_cash','console_victory','unreal_cup','championship_cup')
 def new_entry_policy():
  return {'families':{},'entered_home':0,'entered_away':0,'skipped_home':0,'declined_away':0,'last':None,'reasons':{}}
 def family(kind):
@@ -67,6 +73,50 @@ def elite_choice(p,pool,count,locked=False):
  delta=math.log1p(expected(m,pool/max(20,count)*strength))-math.log1p(expected(vc,35*strength))
  goal=.13 if a['goal'] in ('world_title','major_title') else -.05 if a['goal']=='first_prize' else 0
  return clamp(.5+.12*delta+.45*(preference(p,'reload_elite')-preference(p,'victory_duo_reload'))+goal,.12,.9)
+def platform_eligible(p,kind):
+ profile=p['career']['sim_platform'];primary=profile['primary'];rank=profile['rank']
+ if kind=='mobile_series':return primary=='Mobile'
+ if kind=='console_cash':return primary=='Console' and rank!='Gold'
+ if kind=='console_victory':return primary=='Console'
+ if kind=='unreal_cup':return rank=='Unreal'
+ return True
+def platform_utility(p,kind,pool,field):
+ a=p['career']['autonomy'];profile=p['career']['sim_platform']
+ m=a['entry_policy']['families'].get(family(kind),{})
+ skills=p['abilities'];strength=(skills['fighting']+skills['adaptability']+skills['consistency'])/3
+ aptitude=profile['aptitude'] if kind in ('mobile_series','console_cash','console_victory') else 1.
+ expected=(m.get('prize',0)+5*pool/max(1,field)*aptitude)/(m.get('entries',0)+5)
+ paid=(m.get('paid',0)+1)/(m.get('entries',0)+4)
+ return .24*math.log1p(expected)+1.4*preference(p,kind)+.35*paid+.5*(aptitude-1)+.006*strength
+def platform_choices(s,w,d,ps):
+ import engine
+ if w<s.get('platform_start_week',10**12):return {}
+ sw=(w-1)%12+1
+ active={k:v for k,v in engine.PLATFORM_CUPS.items() if sw in v[5] and d==v[6]}
+ if not active:return {}
+ rr=random.Random(s['seed']+3100033*w+997*d)
+ counts=Counter((p['home'],k) for p in ps.values() for k in active if platform_eligible(p,k))
+ home=Counter(p['home'] for p in ps.values());choices={};values={}
+ for i,p in ps.items():
+  r=p['home']
+  vals={'victory_br':platform_utility(p,'victory_br',300*math.ceil(home[r]/100),home[r])+rr.uniform(-.8,.8)}
+  for k,v in active.items():
+   if platform_eligible(p,k):
+    pool=engine.platform_pool(k,r)
+    if v[4]:pool=min(pool,v[4]*v[3]*math.ceil(counts[r,k]/v[1]))
+    vals[k]=platform_utility(p,k,pool,counts[r,k])+rr.uniform(-.8,.8)
+  values[i]=vals
+  choices[i]=max((k for k in vals if k=='victory_br' or active[k][0]==1),key=vals.get)
+ # Compare feasible duo choices jointly with the two individual alternatives.
+ for i,p in ps.items():
+  j=p.get('duo_id')
+  if not j or i>=j:continue
+  shared=[k for k in active if active[k][0]==2 and k in values[i] and k in values[j]]
+  if not shared:continue
+  def value(k):return .65*(values[i][k]+values[j][k])/2+.35*min(values[i][k],values[j][k])
+  best=max(shared,key=value)
+  if value(best)>=(values[i][choices[i]]+values[j][choices[j]])/2:choices[i]=choices[j]=best
+ return choices
 def make_registration(s,w,d,ps):
  # Per-day ledger is transient, independent RNG prevents registration from using match RNG.
  rng=random.Random(s['seed']+28000019*w+710003*d)
@@ -96,6 +146,7 @@ def make_registration(s,w,d,ps):
    r=p['home'];pool=sum(engine.ELITE_PRIZES[r])
    probs=[elite_choice(ps[k],pool,counts[r]//2,k in elite_locked) for k in (i,j)]
    elite_selection[(i,j)]=not any(k in elite_locked for k in (i,j)) and choice_rng.random()<.65*statistics.mean(probs)+.35*min(probs)
+ platform_selection=platform_choices(s,w,d,ps)
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
@@ -103,6 +154,16 @@ def make_registration(s,w,d,ps):
   yes=rng.random()<prob
   if elite_day and kind in ('reload_elite','victory_duo_reload') and dest==ps[t[0]]['home']:
    if elite_selection.get(tuple(sorted(t)),False)!=(kind=='reload_elite'):
+    yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
+  if platform_selection and dest==ps[t[0]]['home']:
+   from engine import PLATFORM_CUPS
+   # Same local session: new cups and the existing BR cups cannot double-book.
+   if kind in PLATFORM_CUPS:
+    compatible=all(platform_selection.get(i)==kind and platform_eligible(ps[i],kind) for i in t)
+   elif kind in ('victory_br','victory_duo_br','victory_squad_br'):
+    compatible=all(platform_selection.get(i)=='victory_br' for i in t)
+   else:compatible=True
+   if not compatible:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
   for i,(_,reason) in zip(t,scored):
    p=ps[i];a=p['career']['autonomy']['entry_policy'];home=p['home']==dest

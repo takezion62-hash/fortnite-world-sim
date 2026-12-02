@@ -27,6 +27,9 @@ def prepare(s):
  s['prize_each_tables']['reload_elite']=e.ELITE_PRIZES
  s['prize_each_tables']['reload_world']={'LAN':e.ELITE_WORLD_PRIZES}
  s['rules']['elite_v30']={'first_week':s['elite_start_week'],'sources':e.ELITE_SOURCES,'format':'compressed Open and final; no separate heats prizes; LAN combined leaderboard proxy; home-region qualifiers; fictional dates'}
+ s.setdefault('platform_start_week',s['week']+1)
+ s['rules']['platform_v31']={'sources':e.PLATFORM_SOURCES,'first_week':s['platform_start_week'],'notes':'fictional platform/rank and schedule; home-region entries; Mobile compressed open/final only; NA Console historic table reused in NAC/NAW; Championship Cup simulated format/prizes, not verified'}
+ for kind,table in e.PLATFORM_PRIZES.items():s['prize_each_tables'][kind]=table
  s.setdefault('more_cups_start_week',s['week']+1)
  s['rules']['more_cups_v29']={'sources':e.CUP_SOURCES,'calendar':'fictional 12-week rotation, both rounds same day','eligibility':'open game roster; no ranked account gates modeled','scoring':'Duos BR VC historical points; other in-game-only scoring approximated; Zero Build uses adjusted existing abilities','first_week':s['more_cups_start_week']}
  for kind,table in e.MORE_PRIZES.items():s['prize_each_tables'][kind]=table
@@ -345,6 +348,20 @@ def advance(s,days,previous=None):
     ts=[tuple(t) for t in s['elite_slots']]
     f=sim(ts,ps,'LAN',rr,12,20,e.ELITE_FINAL_TABLE,3)
     record('reload_world','LAN',ts,[],f,e.ELITE_WORLD_PRIZES,game_mode='Reload',final_lobby_size=20)
+  if w>=s['platform_start_week']:
+   for idx,(kind,(size,lobby,qgames,fgames,vrprize,weeks,day,mode)) in enumerate(e.PLATFORM_CUPS.items()):
+    if sw not in weeks or d!=day:continue
+    rr=random.Random(s['seed']+3100019*w+9973*idx)
+    src=home if size==1 else duos
+    for r in e.ORDER:
+     ts=[t for t in src[r] if all(autonomous.platform_eligible(ps[i],kind) for i in t) and (picker is None or picker(t,kind,r))]
+     if not ts:continue
+     table=e.RE if mode=='Blitz ZB' else e.FN
+     cap=e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts))
+     q=sim(ts,ps,r,rr,qgames,lobby,table,2,target=cap,zero_build='ZB' in mode) if qgames else []
+     finalists=rows_teams(q[:cap]) if qgames else ts
+     f=sim(finalists,ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',zero_build='ZB' in mode)
+     record(kind,r,ts,q,f,e.PLATFORM_PRIZES.get(kind,{}).get(r,[]),qualifier_cap=cap,game_mode=mode,final_lobby_size=lobby,platform_rules=1)
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)
