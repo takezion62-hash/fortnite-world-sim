@@ -34,3 +34,5 @@ jobs:
         run: python3 test_autonomous.py
       - name: Verify adaptive in-match tactics and historical migration
         run: python3 test_tactics.py
+      - name: Verify read-only per-match replay and round availability
+        run: python3 test_replay.py

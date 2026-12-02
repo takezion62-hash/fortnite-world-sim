@@ -246,6 +246,53 @@ def event(id):
   if e['id']==id:
    return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds=dated_rounds(e['kind'],dict(e['rounds'])))
  raise ValueError('大会が見つかりません')
+def replay(arg):
+ # Read-only view of recorded matches. Never simulate or modify the save.
+ event_id=arg['id'];round_name=arg['round'];raw=None;pending=False
+ for w in state['weeks']:
+  for e in w['events']:
+   if e['id']==event_id:raw=e;break
+  if raw is not None:break
+ if raw is None:
+  raw=next((e for e in state.get('daily_pending',[]) if e['id']==event_id),None);pending=True
+ if raw is None:raise ValueError('大会が見つかりません')
+ k=raw['kind'];rd={};segments={}
+ if pending:
+  rd.update(raw['rounds'])
+  if k=='major' and 'Play-In 累計' in rd:
+   for i in (1,2):segments['Play-In Day '+str(i)]=('Play-In 累計',1+(i-1)*11,i*11)
+  if k.startswith('division') and '予選 累計' in rd:
+   for i in (1,2):segments['Day '+str(i)]=('予選 累計',1+(i-1)*11,i*11)
+ else:
+  rd['決勝']=raw['results']
+  if raw['qualifier']:rd['予選']=raw['qualifier']
+  if 'stages' in raw:
+   st=raw['stages']
+   for heat in st['heats']:rd['Heat '+str(heat['heat'])]=heat['results']
+   rd['LCQ予選']=st['lcq'];rd['Last Chance']=st['lcl']
+  if raw.get('completed_offset') is not None:
+   if k=='major':
+    for i in (1,2):
+     segments['Play-In Day '+str(i)]=('予選',1+(i-1)*11,i*11)
+     segments['決勝 Day '+str(i)]=('決勝',1+(i-1)*6,i*6)
+   elif k.startswith('division'):
+    base='予選' if k=='division1' else '決勝'
+    if rd.get(base) and len(rd[base][0]['matches'])==22:
+     for i in (1,2):segments['Day '+str(i)]=(base,1+(i-1)*11,i*11)
+   elif k=='world':
+    for i in (1,2):segments['決勝 Day '+str(i)]=('決勝',1+(i-1)*6,i*6)
+ if round_name in segments:
+  key,first,last=segments[round_name];rows=rd[key]
+ else:
+  if round_name not in rd:raise ValueError('このラウンドはまだ開催されていません')
+  rows=rd[round_name];first=1;last=max((m[0] for x in rows for m in x['matches']),default=0)
+ compact=[]
+ for x in rows:
+  codes=x.get('tactics','')
+  ms=[[m[0]-first+1,m[1],m[2],m[3],m[4],codes[i] if i<len(codes) else ''] for i,m in enumerate(x['matches']) if first<=m[0]<=last]
+  if ms:compact.append({'players':x['players'],'matches':ms,'final_rank':x['rank'] if round_name not in segments else None})
+ return dict(id=event_id,kind=k,region=raw['region'],round=round_name,matches=max((m[0] for x in compact for m in x['matches']),default=0),first_match=first,knockout=round_name.startswith('Heat ') or round_name=='Last Chance',rows=compact)
+
 def advance_days(n):
  global state
  assert isinstance(n,int) and 1<=n<=84
@@ -266,6 +313,7 @@ def dispatch(op,arg=None):
  if op=='advance_days':return advance_days(arg)
  if op=='player':return detail(arg)
  if op=='event':return event(arg)
+ if op=='replay':return replay(arg)
  if op=='export':return dump()
  if op=='import':return load(arg)
  if op=='reset':return initial()
