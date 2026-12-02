@@ -79,7 +79,7 @@ def validate(s):
   assert x.get('rounds') and isinstance(x['rounds'],dict)
  return True
 
-def advance(s,days):
+def advance(s,days,previous=None):
  prepare(s)
  ps={p['id']:p for p in s['players']}
  for _ in range(days):
@@ -273,5 +273,5 @@ def advance(s,days):
        for i in team:fatigue[i]+=1
   s['day_offset']=(d+1)%7
   if not s['day_offset']:assert not pending
- e.validate(s);ai.validate_careers(s);validate(s)
+ e.validate(s,previous=previous);ai.validate_careers(s);validate(s)
  return s

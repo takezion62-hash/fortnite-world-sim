@@ -1,4 +1,4 @@
-import json, copy, collections
+import json, copy, collections, gzip, base64
 import engine, ai
 import daily_engine
 from pathlib import Path
@@ -102,6 +102,21 @@ def load(data):
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
+# Chunked lossless autosaves. Encode just one week at a time to bound peak memory.
+def pack(obj):
+ return base64.b64encode(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8'),compresslevel=1,mtime=0)).decode('ascii')
+def unpack(blob):return json.loads(gzip.decompress(base64.b64decode(blob)))
+def save_core():return pack({k:v for k,v in state.items() if k!='weeks'})
+def save_week(i):return pack(state['weeks'][i])
+def restore_begin(blob):
+ global restoring
+ restoring=unpack(blob);restoring['weeks']=[]
+def restore_week(blob):restoring['weeks'].append(unpack(blob))
+def restore_finish():
+ global restoring
+ try:return load(restoring)
+ finally:restoring=None
+
 def player(p):
  c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],joined_week=p.get('joined_week',1),division=p.get('division',3),regional_divisions=p.get('regional_divisions',{}),total=p['total'],overseas=p['overseas'],lan=p['lan'],weekly=p['weekly'],rating=round(ai.rating(p),2),role=c['role'],org=c['org'],duo=p['duo_id'],last=p['weekly'][-1] if p['weekly'] else 0,salary=c['salary'],salary_total=c['salary_total'],wins=p['wins'],vr=p['vr'],events_played=p['events_played'],duo_changes=c['duo_changes'],org_changes=c['org_changes'])
 # Fictional game calendar. Each simulation week runs Wednesday through Tuesday.
@@ -228,7 +243,13 @@ def event(id):
 def advance_days(n):
  global state
  assert isinstance(n,int) and 1<=n<=84
- candidate=copy.deepcopy(state);daily_engine.advance(candidate,n);state=candidate;return summary()
+ # Copy mutable state only. Completed event records are never changed by daily_engine.
+ candidate=copy.deepcopy({k:v for k,v in state.items() if k!='weeks'})
+ candidate['weeks']=list(state['weeks'])
+ if candidate['weeks']:
+  last=state['weeks'][-1]
+  candidate['weeks'][-1]=dict(last,events=list(last['events']))
+ daily_engine.advance(candidate,n,previous=state);state=candidate;return summary()
 def advance(n):
  global state
  assert isinstance(n,int) and 1<=n<=12
