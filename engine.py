@@ -291,8 +291,8 @@ def run_extras(s,w,sw,ps,duos,home,record,events):
 # v1.4: proportional qualification capacity, with historical event-specific limits.
 VICTORY_LOBBIES={'victory_br':100,'victory_reload':40,'victory_duo_reload':20}
 VICTORY_PERCENT={'victory_br':65,'victory_reload':60,'victory_duo_reload':60}
-def victory_caps(s):
- counts=Counter(p['home'] for p in s['players'])
+def victory_caps(s,week=None):
+ counts=Counter(p['home'] for p in s['players'] if week is None or p.get('joined_week',1)<=week)
  out={k:dict(v) for k,v in CAPS.items()}
  for kind,cap in VICTORY_LOBBIES.items():
   for r in R:
