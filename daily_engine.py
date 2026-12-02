@@ -21,6 +21,9 @@ def prepare(s):
  s['rules']['unlimited_travel_v18']={'first_week':s['unlimited_travel_start_week'],'probability':'per region, team mean travel tendency; Division minimum 0.15','pending':'already registered teams keep their existing entries'}
  s['rules']['division_v12']['overseas']='No foreign-region count cap in daily engine; independent regional qualification'
  s['rules']['entry_policy_v28']='Optional open tournaments use learned event preferences, energy, reservations and coordinated team choice; home Division and championship obligations retained; historical results unchanged; no foreign region cap'
+ s.setdefault('more_cups_start_week',s['week']+1)
+ s['rules']['more_cups_v29']={'sources':e.CUP_SOURCES,'calendar':'fictional 12-week rotation, both rounds same day','eligibility':'open game roster; no ranked account gates modeled','scoring':'Duos BR VC historical points; other in-game-only scoring approximated; Zero Build uses adjusted existing abilities','first_week':s['more_cups_start_week']}
+ for kind,table in e.MORE_PRIZES.items():s['prize_each_tables'][kind]=table
  for kind,table in e.TEAM_CASH_PRIZES.items():s['prize_each_tables'][kind]=table
  s['rules']['team_cash_v17']={'schedule':'Thu qualifier / Fri final; fictional rotation','prize':'half the existing solo per-player prize table, minimum $50, additional paid places use final tier','team_formation':'persistent duos; temporary trios and squads; no foreign-region count cap per cup','first_week':s['team_cash_start_week']}
  return s
@@ -298,6 +301,23 @@ def advance(s,days,previous=None):
      if unlimited:
       for team in ts:
        for i in team:fatigue[i]+=1
+  if w>=s['more_cups_start_week']:
+   for idx,(kind,(size,lobby,qgames,fgames,vrprize,weeks,day,mode)) in enumerate(e.MORE_CUPS.items()):
+    if sw not in weeks or d!=day:continue
+    # Independent RNG and existing team formation / AI entry policy.
+    rr=random.Random(s['seed']+2900019*w+9973*idx)
+    src=duos if size==2 else cash_teams('cash_squads',home,duos,ps,rr)
+    assigned=assign(src,ps,rr,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind)
+    fatigue=Counter();table=e.RE if mode=='ZB Reload' else e.FN
+    for r in e.ORDER:
+     ts=assigned[r]
+     if not ts:continue
+     limit=e.MORE_CAPS[kind][r];zb=mode.startswith('ZB')
+     q=sim(ts,ps,r,rr,qgames,lobby,table,1 if kind=='victory_duo_br' else 2,fatigue=fatigue,target=limit,zero_build=zb)
+     f=sim(rows_teams(q[:limit]),ps,r,rr,fgames,lobby,table,4,mode='vr' if vrprize else 'points',fatigue=fatigue,zero_build=zb)
+     record(kind,r,ts,q,f,e.MORE_PRIZES.get(kind,{}).get(r,[]),more_cup_rules=1,qualifier_cap=limit,game_mode=mode,final_lobby_size=lobby)
+     for team in ts:
+      for i in team:fatigue[i]+=1
   if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)

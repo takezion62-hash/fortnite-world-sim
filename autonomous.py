@@ -21,7 +21,7 @@ def prepare(s):
  return s
 
 # v2.8: bounded preference learning and coordinated tournament registration.
-FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world')
+FAMILIES=('victory_br','victory_reload','cash','team_cash','division','practice','performance','major','reload','world','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash')
 def new_entry_policy():
  return {'families':{},'entered_home':0,'entered_away':0,'skipped_home':0,'declined_away':0,'last':None,'reasons':{}}
 def family(kind):
@@ -38,9 +38,9 @@ def preference(p,kind):
  paid=(m.get('paid',0)/max(1,entries))*weight
  goal=a['goal'];style=a['style'];value=.76
  if f=='division' and goal in ('division_climb','major_title'):value+=.18
- if f in ('victory_br','victory_reload','performance') and goal=='first_prize':value+=.09
- if f in ('cash','team_cash','practice') and goal=='consistent':value+=.12
- if f=='victory_reload' and style=='aggressive':value+=.08
+ if f in ('victory_br','victory_reload','victory_duo_br','victory_squad_br','performance') and goal=='first_prize':value+=.09
+ if f in ('cash','team_cash','practice','zb_duo_cash','zb_reload_duo_cash') and goal=='consistent':value+=.12
+ if f in ('victory_reload','zb_reload_duo_cash') and style=='aggressive':value+=.08
  if f in ('cash','practice','division') and style in ('patient','strategist'):value+=.06
  if f=='team_cash' and p.get('duo_id'):value+=.035
  return clamp(value+.38*form+.18*paid,.45,.98)
