@@ -43,6 +43,7 @@ print('DIVISION PASS',sum(e['pool'] for w in service.state['weeks'] for e in w['
 assert engine.validate(service.state)['total']==v['total']
 ai.validate_careers(service.state)
 assert v['earners']>1620 and v['victory_earners']>0
+assert v['completed_week']==12 and v['day_offset']==0 and not service.state['daily_pending']
 print('VICTORY EXPANDED',json.dumps({'earners':v['earners'],'vc_earners':v['victory_earners'],'vc_prize':sum(v['types'].get(k,0) for k in engine.VICTORY_LOBBIES),'total':v['total'],'events':v['eventCount'],'caps':v['calendar']['qualifier_caps']}))
 assert v['current_date']=='2026-06-24'
 assert v['last_completed_date']=='2026-06-23'

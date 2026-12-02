@@ -1,5 +1,6 @@
 import json, copy, collections
 import engine, ai
+import daily_engine
 from pathlib import Path
 state=None
 REGIONS=engine.R
@@ -97,7 +98,7 @@ def apply_real_org_names(s):
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);engine.validate(s);ai.validate_careers(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
@@ -153,7 +154,10 @@ def summary():
   pool=sum(e['pool'] for e in w['events']);old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old});
   for e in w['events']:
     events.append(dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
- return dict(calendar=calendar_rules(s),current_date=week_date(s['week']+1),last_completed_date=week_date(s['week'],6) if s['week'] else None,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+ for e in s.get('daily_pending',[]):
+  events.append(dict(week=s['week'],sessions=event_dates(s['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=0,entrants=len(e['entrants']),finalists=0,paid_players=0,winner=[],prize=0,in_progress=True,last_offset=e['last_offset']))
+ d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
+ return dict(calendar=calendar_rules(s),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 def detail(id):
  p=next(p for p in state['players'] if p['id']==id);hist=[]
  for w in state['weeks']:
@@ -173,14 +177,22 @@ def event(id):
      for h in e['stages']['heats']:out['rounds']['Heat '+str(h['heat'])]=rows(h['results'])
      out['rounds']['LCQ予選']=rows(e['stages']['lcq']);out['rounds']['Last Chance']=rows(e['stages']['lcl'])
     return out
+ for e in state.get('daily_pending',[]):
+  if e['id']==id:
+   return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds={k:[{a:b for a,b in row.items() if a!='matches'} for row in rs] for k,rs in e['rounds'].items()})
  raise ValueError('大会が見つかりません')
+def advance_days(n):
+ global state
+ assert isinstance(n,int) and 1<=n<=84
+ candidate=copy.deepcopy(state);daily_engine.advance(candidate,n);state=candidate;return summary()
 def advance(n):
  global state
  assert isinstance(n,int) and 1<=n<=12
- candidate=copy.deepcopy(state);engine.advance(candidate,n);state=candidate;return summary()
+ return advance_days(n*7)
 def dispatch(op,arg=None):
  if op=='state':return summary()
  if op=='advance':return advance(arg)
+ if op=='advance_days':return advance_days(arg)
  if op=='player':return detail(arg)
  if op=='event':return event(arg)
  if op=='export':return dump()

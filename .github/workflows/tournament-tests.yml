@@ -20,3 +20,5 @@ jobs:
         run: python3 test_tournament_expansion.py
       - name: Compare old Victory Cup rules and verify progressed save migration
         run: python3 test_victory_migration.py
+      - name: Test daily stages and payout timing
+        run: python3 test_daily_engine.py

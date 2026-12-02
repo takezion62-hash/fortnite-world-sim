@@ -1,0 +1,200 @@
+"""Daily tournament engine. No future stage is simulated before its calendar day."""
+import random, statistics
+from collections import Counter
+import engine as e
+import ai
+import division_v12 as dv
+
+def prepare(s):
+ s.setdefault('day_offset',0)
+ s.setdefault('daily_pending',[])
+ return s
+
+def combine(a,b):
+ """Merge two distinct match days and rerank by cumulative points."""
+ lookup={tuple(x['players']):x for x in b}
+ for x in a:
+  y=lookup[tuple(x['players'])];offset=len(x['matches'])
+  x['matches'] += [[m[0]+offset,*m[1:]] for m in y['matches']]
+  for k in ('points','kills','vr','placement_sum'):x[k]+=y[k]
+ a.sort(key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
+ for i,x in enumerate(a,1):x['rank']=i
+ return a
+
+def rows_teams(rows):return [tuple(x['players']) for x in rows]
+def assign(src,ps,rng,minimum=0):
+ assigned={r:list(src[r]) for r in e.R}
+ for r in e.R:
+  for t in src[r]:
+   if rng.random()<max(minimum,statistics.mean(ps[i]['travel_tendency'] for i in t)):
+    assigned[rng.choice([x for x in e.R if x!=r])].append(t)
+ return assigned
+
+def validate(s):
+ d=s.get('day_offset',0);p=s.get('daily_pending',[])
+ assert isinstance(d,int) and 0<=d<=6 and isinstance(p,list)
+ assert d or not p
+ ids=set();valid_ids={x['id'] for x in s['players']}
+ completed={x['id'] for x in s['weeks'][-1]['events']} if s['weeks'] else set()
+ for x in p:
+  assert x['id'] not in ids and x['id'] not in completed and x['id']==f"W{s['week']:04}-{x['region']}-{x['kind']}"
+  ids.add(x['id'])
+  assert 0<=x['last_offset']<d and x['kind'] in ('major','reload','world','practice','division1','division2','division3','division4','division5')
+  assert x['entrants'] and all(i in valid_ids for t in x['entrants'] for i in t)
+  assert x.get('rounds') and isinstance(x['rounds'],dict)
+ return True
+
+def advance(s,days):
+ prepare(s)
+ ps={p['id']:p for p in s['players']}
+ for _ in range(days):
+  d=s['day_offset']
+  if d==0:
+   w=s['week']+1;sw=(w-1)%12+1;season=(w-1)//12+1
+   if sw==1:s['world_slots']=[]
+   ai.tick(s,w)
+   for p in ps.values():p['weekly'].append(0)
+   s.update(week=w,season=season,week_in_season=sw)
+   s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
+  w=s['week'];sw=s['week_in_season'];events=s['weeks'][-1]['events'];pending=s['daily_pending']
+  rng=random.Random(s['seed']+104729*w+8000039*d)
+  home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
+  duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in e.R}
+  def record(kind,r,entrants,qual,fin,prizes=None,**meta):
+   n=len(entrants[0]);paid=0
+   for x in fin:
+    money=e.event_money(kind,x,prizes or []);x['prize_each']=money;x['team_prize']=money*n;paid+=money*n
+    for i in x['players']:
+     p=ps[i];p['total']+=money;p['weekly'][-1]+=money;p['vr']+=x['vr'];p['wins']+=int(x['rank']==1 and not kind.startswith('victory'))
+     p['by_event'][kind]=p['by_event'].get(kind,0)+money;p['by_region'][r]=p['by_region'].get(r,0)+money
+     if r=='LAN':p['lan']+=money
+     elif p['home']!=r:p['overseas']+=money
+   for t in entrants:
+    for i in t:ps[i]['events_played']+=1
+   events.append(dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[n],entrants=[list(t) for t in entrants],qualifier=qual,results=fin,pool=paid,completed_offset=d,**meta))
+  def start(kind,r,ts,rounds,**meta):
+   x=dict(id=f'W{w:04}-{r}-{kind}',kind=kind,region=r,format={1:'solo',2:'duo',3:'trio'}[len(ts[0])],entrants=[list(t) for t in ts],rounds=rounds,last_offset=d,**meta)
+   pending.append(x);return x
+  def active(kind):return [x for x in pending if x['kind']==kind]
+  def ts_of(x):return [tuple(t) for t in x['entrants']]
+  def open_cup(kind):
+   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng);fatigue=Counter()
+   caps=e.victory_caps(s) if w>=s.get('victory_v14_start',10**12) else e.CAPS
+   for r in e.ORDER:
+    ts=assigned[r]
+    if not ts:continue
+    cap=20 if duo else 40 if rel else 100;table=e.RE if rel else e.BR
+    q=e.simulate(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue)
+    limit=caps[kind][r];f=e.simulate(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
+    meta=dict(victory_rules=2,qualifier_cap=limit,final_lobby_size=cap) if kind in e.VICTORY_LOBBIES and w>=s.get('victory_v14_start',10**12) else {}
+    record(kind,r,ts,q,f,e.cash[r] if kind=='cash' else None,**meta)
+    for t in ts:
+     for i in t:fatigue[i]+=1
+  for kind,offset in (('victory_br',0),('victory_reload',1),('victory_duo_reload',1),('cash',2)):
+   if d==offset and sw in s['rules']['calendar'][kind]:open_cup(kind)
+  if sw in (4,8):
+   if d==2:
+    for r in e.R:
+     ts=duos[r];q=e.simulate(ts,ps,r,rng,11,50,e.FN,2)
+     start('major',r,ts,{'Play-In Day 1':q})
+   elif d==3:
+    for x in active('major'):
+     q=combine(x['rounds'].pop('Play-In Day 1'),e.simulate(ts_of(x),ps,x['region'],rng,11,50,e.FN,2))
+     x['rounds']['Play-In 累計']=q;x['last_offset']=d
+   elif d==4:
+    for x in active('major'):
+     r=x['region'];q=x['rounds']['Play-In 累計'];big=r in ('EU','NAC');groups=3 if big else 2;slots=10 if big else 18
+     heat_count=min(groups*50,max(groups*(5+slots+1),int(len(q)*.85)//groups*groups));seed=[[] for _ in range(groups)]
+     for idx,row in enumerate(q[:heat_count]):
+      k=idx%groups;g=k if (idx//groups)%2==0 else groups-1-k;seed[g].append(tuple(row['players']))
+     heats=[];qualified=[]
+     for idx,ts in enumerate(seed,1):
+      res,vr=e.knockout(ts,ps,r,rng,5,3);points=[tuple(y['players']) for y in res if not y['vr']][:slots];qualified+=vr+points
+      heats.append({'heat':idx,'results':res,'vr_qualified':[list(t) for t in vr],'points_qualified':[list(t) for t in points]})
+      x['rounds']['Heat '+str(idx)]=res
+     x.update(heats=heats,qualified=[list(t) for t in qualified],play_in_cutoff=heat_count,last_offset=d)
+   elif d==5:
+    for x in active('major'):
+     r=x['region'];qualified=[tuple(t) for t in x['qualified']];qs=set(qualified);remaining=[t for t in ts_of(x) if t not in qs]
+     lcq=e.simulate(remaining,ps,r,rng,11,50,e.FN,1);lcl,vr=e.knockout(rows_teams(lcq[:50]),ps,r,rng,5 if r in ('EU','NAC') else 4,0);qualified+=vr
+     assert len(set(qualified))==50
+     x['rounds'].update({'LCQ予選':lcq,'Last Chance':lcl,'決勝 Day 1':e.simulate(qualified,ps,r,rng,6,50,e.FN,4)})
+     x.update(lcl_qualified=[list(t) for t in vr],last_offset=d)
+   elif d==6:
+    for x in active('major'):
+     r=x['region'];rd=x['rounds'];f=combine(rd['決勝 Day 1'],e.simulate(rows_teams(rd['決勝 Day 1']),ps,r,rng,6,50,e.FN,4))
+     stages=dict(heats=x['heats'],lcq=rd['LCQ予選'],lcl=rd['Last Chance'],lcl_qualified=x['lcl_qualified'],play_in_cutoff=x['play_in_cutoff'])
+     record('major',r,ts_of(x),rd['Play-In 累計'],f,e.major[r],stages=stages)
+     already={tuple(t) for t in s['world_slots']};s['world_slots'] += [row['players'] for row in f if tuple(row['players']) not in already][:e.QUOTAS[r]]
+     pending.remove(x)
+  if sw==10:
+   if d==2:
+    for r in e.R:start('reload',r,home[r],{'予選':e.simulate(home[r],ps,r,rng,12,40,e.RE,2)})
+   if d==3:
+    for x in active('reload'):
+     r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:40]),ps,r,rng,10,40,e.RE,5)
+     record('reload',r,ts_of(x),q,f,e.reload[r]);pending.remove(x)
+  if sw==12:
+   if d==4:
+    assert len(s['world_slots'])==50;ts=[tuple(t) for t in s['world_slots']]
+    start('world','LAN',ts,{'決勝 Day 1':e.simulate(ts,ps,'LAN',rng,6,50,e.FN,4)})
+   if d==5:
+    for x in active('world'):
+     f=combine(x['rounds']['決勝 Day 1'],e.simulate(ts_of(x),ps,'LAN',rng,6,50,e.FN,4))
+     record('world','LAN',ts_of(x),[],f,e.world);pending.remove(x)
+  if w>=s.get('extra_start_week',10**12):
+   if sw in e.DIV_WEEKS:
+    if d==3:
+     assigned=assign(duos,ps,rng,.15);fatigue=Counter()
+     for r in e.ORDER:
+      groups={level:[] for level in range(1,dv.bottom(r)+1)}
+      for t in assigned[r]:groups[max(ps[i]['regional_divisions'][r] for i in t)].append(t)
+      for level,ts in groups.items():
+       if not ts:continue
+       kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
+       start('division'+str(level),r,ts,{'Day 1':e.simulate(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue)},level=level,division_rules=2)
+       for t in ts:
+        for i in t:fatigue[i]+=1
+    if d==4:
+     fatigue=Counter()
+     for x in [y for y in pending if y['kind'].startswith('division')]:
+      r=x['region'];level=x['level'];ts=ts_of(x);kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
+      first=x['rounds']['Day 1'];second=e.simulate(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue)
+      promote={tuple(y['players']) for rows in (first,second) for y in rows[:dv.PROMOTION.get(level,0)]}
+      q=combine(first,second)
+      if level==1:
+       x['rounds']={'予選 累計':q};x['last_offset']=d
+      else:
+       for y in q:
+        new=level-1 if tuple(y['players']) in promote else level
+        y.update(division_before=level,division_after=new)
+        for i in y['players']:ps[i]['regional_divisions'][r]=min(ps[i]['regional_divisions'][r],new)
+       record(x['kind'],r,ts,[],q,[],division_rules=2,division_movements={'promoted':len(promote),'relegated':0});pending.remove(x)
+      for t in ts:
+       for i in t:fatigue[i]+=1
+     for p in ps.values():p['division']=p['regional_divisions'][p['home']]
+    if d==5:
+     for x in active('division1'):
+      r=x['region'];q=x['rounds']['予選 累計'];f=e.simulate(rows_teams(q[:50]),ps,r,rng,6,50,e.FN,4)
+      record('division1',r,ts_of(x),q,f,dv.PRIZES[r],division_rules=2);pending.remove(x)
+   if sw in e.PRACTICE_WEEKS:
+    if d==3:
+     eligible={r:[t for t in duos[r] if all(ps[i]['regional_divisions'][r]==1 for i in t)] for r in e.R}
+     for r,ts in assign(eligible,ps,rng).items():
+      if ts:start('practice',r,ts,{'予選':e.simulate(ts,ps,r,rng,8,50,e.FN,2)})
+    if d==4:
+     for x in active('practice'):
+      r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:50]),ps,r,rng,6,50,e.PRACTICE_PTS,4)
+      record('practice',r,ts_of(x),q,f,e.practice[r]);pending.remove(x)
+   if sw in e.PERF_WEEKS and d==6:
+    trios={}
+    for r in e.R:
+     ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
+     trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
+    for r,ts in assign(trios,ps,rng).items():
+     q=e.simulate(ts,ps,r,rng,8,33,e.FN,2);f=e.simulate(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100')
+     record('performance',r,ts,q,f,[])
+  s['day_offset']=(d+1)%7
+  if not s['day_offset']:assert not pending
+ e.validate(s);ai.validate_careers(s);validate(s)
+ return s
