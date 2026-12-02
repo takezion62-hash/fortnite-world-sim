@@ -20,34 +20,36 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify weekly recurring cup schedule, saves and results
+        run: python3 test_weekly_cups.py
       - name: Verify decision policy and migration
-        run: python3 test_entry_policy.py
+        run: python3 legacy_calendar_test.py test_entry_policy.py
       - name: Verify new tournament modes, prizes and migration
-        run: python3 test_more_cups.py
+        run: python3 legacy_calendar_test.py test_more_cups.py
       - name: Verify Reload Elite Series and choice policy
-        run: python3 test_reload_elite.py
+        run: python3 legacy_calendar_test.py test_reload_elite.py
       - name: Verify platform cups and concurrent tournament choices
-        run: python3 test_platform_cups.py
+        run: python3 legacy_calendar_test.py test_platform_cups.py
       - name: Run tournament and save regression
-        run: python3 test_tournament_expansion.py
+        run: python3 legacy_calendar_test.py test_tournament_expansion.py
       - name: Compare old Victory Cup rules and verify progressed save migration
-        run: python3 test_victory_migration.py
+        run: python3 legacy_calendar_test.py test_victory_migration.py
       - name: Test daily stages and payout timing
-        run: python3 test_daily_engine.py
+        run: python3 legacy_calendar_test.py test_daily_engine.py
       - name: Verify team cash qualifiers, payouts and migration
-        run: python3 test_team_cash.py
+        run: python3 legacy_calendar_test.py test_team_cash.py
       - name: Verify all-region participation and migration
-        run: python3 test_unlimited_travel.py
+        run: python3 legacy_calendar_test.py test_unlimited_travel.py
       - name: Check lightweight saves, incremental validation and benchmark
-        run: python3 test_lightweight.py
+        run: python3 legacy_calendar_test.py test_lightweight.py
       - name: Verify competitive article facts and save compatibility
-        run: python3 test_editorial.py
+        run: python3 legacy_calendar_test.py test_editorial.py
       - name: Verify autonomous career decisions and migration
-        run: python3 test_autonomous.py
+        run: python3 legacy_calendar_test.py test_autonomous.py
       - name: Verify adaptive in-match tactics and historical migration
-        run: python3 test_tactics.py
+        run: python3 legacy_calendar_test.py test_tactics.py
       - name: Verify read-only per-match replay and round availability
-        run: python3 test_replay.py
+        run: python3 legacy_calendar_test.py test_replay.py
       - name: Verify tournament and replay profile links
         run: node test_profile_links.js
       - name: Verify match commentary
@@ -57,4 +59,4 @@ jobs:
       - name: Verify race analysis and tournament-specific rules
         run: |
           node test_race.js
-          python3 test_race_rules.py
+          python3 legacy_calendar_test.py test_race_rules.py

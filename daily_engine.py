@@ -27,6 +27,8 @@ def prepare(s):
  s['prize_each_tables']['reload_elite']=e.ELITE_PRIZES
  s['prize_each_tables']['reload_world']={'LAN':e.ELITE_WORLD_PRIZES}
  s['rules']['elite_v30']={'first_week':s['elite_start_week'],'sources':e.ELITE_SOURCES,'format':'compressed Open and final; no separate heats prizes; LAN combined leaderboard proxy; home-region qualifiers; fictional dates'}
+ s.setdefault('weekly_cups_start_week',s['week']+1)
+ s['rules']['weekly_cups_v32']={'first_week':s['weekly_cups_start_week'],'kinds':sorted(e.WEEKLY_KINDS),'notes':'same session days and regional prize tables; championships unchanged; migration next week'}
  s.setdefault('platform_start_week',s['week']+1)
  s['rules']['platform_v31']={'sources':e.PLATFORM_SOURCES,'first_week':s['platform_start_week'],'notes':'fictional platform/rank and schedule; home-region entries; Mobile compressed open/final only; NA Console historic table reused in NAC/NAW; Championship Cup simulated format/prizes, not verified'}
  for kind,table in e.PLATFORM_PRIZES.items():s['prize_each_tables'][kind]=table
@@ -166,10 +168,10 @@ def advance(s,days,previous=None):
     for t in ts:
      for i in t:fatigue[i]+=1
   for kind,offset in (('victory_br',0),('victory_reload',1),('victory_duo_reload',1),('cash',2)):
-   if d==offset and sw in s['rules']['calendar'][kind]:open_cup(kind)
+   if d==offset and e.scheduled(s,w,kind,s['rules']['calendar'][kind]):open_cup(kind)
   if w>=s['team_cash_start_week']:
    for kind,(size,limit,paid,schedule) in e.TEAM_CASH.items():
-    if sw not in schedule:continue
+    if not e.scheduled(s,w,kind,schedule):continue
     # Independent random stream keeps the existing tournaments' random draws unchanged.
     crng=random.Random(s['seed']+1900019*w+8000039*d+size*997)
     if d==1:
@@ -297,7 +299,7 @@ def advance(s,days,previous=None):
       if unlimited:
        for team in finalists:
         for i in team:fatigue[i]+=1
-   if sw in e.PERF_WEEKS and d==6:
+   if e.scheduled(s,w,'performance',e.PERF_WEEKS) and d==6:
     trios={}
     for r in e.R:
      ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
@@ -312,7 +314,7 @@ def advance(s,days,previous=None):
        for i in team:fatigue[i]+=1
   if w>=s['more_cups_start_week']:
    for idx,(kind,(size,lobby,qgames,fgames,vrprize,weeks,day,mode)) in enumerate(e.MORE_CUPS.items()):
-    if sw not in weeks or d!=day:continue
+    if not e.scheduled(s,w,kind,weeks) or d!=day:continue
     # Independent RNG and existing team formation / AI entry policy.
     rr=random.Random(s['seed']+2900019*w+9973*idx)
     src=duos if size==2 else cash_teams('cash_squads',home,duos,ps,rr)
@@ -350,7 +352,7 @@ def advance(s,days,previous=None):
     record('reload_world','LAN',ts,[],f,e.ELITE_WORLD_PRIZES,game_mode='Reload',final_lobby_size=20)
   if w>=s['platform_start_week']:
    for idx,(kind,(size,lobby,qgames,fgames,vrprize,weeks,day,mode)) in enumerate(e.PLATFORM_CUPS.items()):
-    if sw not in weeks or d!=day:continue
+    if not e.scheduled(s,w,kind,weeks) or d!=day:continue
     rr=random.Random(s['seed']+3100019*w+9973*idx)
     src=home if size==1 else duos
     for r in e.ORDER:

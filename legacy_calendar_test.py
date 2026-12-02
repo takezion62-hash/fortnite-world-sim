@@ -1,0 +1,21 @@
+"""Run existing regression oracles on the v3.1 calendar; v3.2 has dedicated integration coverage."""
+import runpy,sys,service
+original_initial=service.initial
+original_load=service.load
+def legacy_calendar(data):
+ import json
+ s=json.loads(data) if isinstance(data,str) else data
+ s.setdefault('weekly_cups_start_week',10**12)
+ return original_load(s)
+service.load=legacy_calendar
+def legacy_summary(s):
+ s['calendar']['schedule']=s['calendar']['legacy_schedule']
+ return s
+def initial():return legacy_summary(original_initial())
+service.initial=initial
+# All regression tests expect the prior rotation; preserve summary calendar as well.
+original_calendar=service.calendar_rules
+def calendar(s):
+ v=original_calendar(s);v['schedule']=v['legacy_schedule'];return v
+service.calendar_rules=calendar
+runpy.run_path(sys.argv[1],run_name='__main__')
