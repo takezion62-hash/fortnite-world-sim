@@ -1,0 +1,36 @@
+{
+  "before": 3280,
+  "after": 5223,
+  "added": 1943,
+  "excluded": 1078,
+  "regions": {
+    "EU": 288,
+    "NAC": 351,
+    "NAW": 342,
+    "BR": 356,
+    "ME": 288,
+    "OCE": 318
+  },
+  "totals": {
+    "EU": 735,
+    "NAC": 735,
+    "NAW": 735,
+    "BR": 735,
+    "ASIA": 813,
+    "ME": 735,
+    "OCE": 735
+  },
+  "valid_pages": 62,
+  "failed_pages": 0,
+  "sources": [
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=BR&round=S41_FNCSDivisionalCup_Division1_Week1Day2_BR",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=EU&round=S41_FNCSDivisionalCup_Division1_Week1Day2_EU",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=ME&round=S41_FNCSDivisionalCup_Division1_Week1Day2_ME",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=ME&round=S41_FNCSDivisionalCup_Division1_Week3Day1_ME",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=NAC&round=S41_FNCSDivisionalCup_Division1_Week1Day2_NAC",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=NAW&round=S41_FNCSDivisionalCup_Division1_Week1Day2_NAW",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=NAW&round=S41_FNCSDivisionalCup_Division1_Week3Day1_NAW",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=OCE&round=S41_FNCSDivisionalCup_Division1_Week1Day2_OCE",
+    "https://www.fortnite.com/competitive/events/S41_FNCSDivisionalCup_Division1/?region=OCE&round=S41_FNCSDivisionalCup_Division1_Week3Day1_OCE"
+  ]
+}
