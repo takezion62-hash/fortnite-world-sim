@@ -32,3 +32,5 @@ jobs:
         run: python3 test_editorial.py
       - name: Verify autonomous career decisions and migration
         run: python3 test_autonomous.py
+      - name: Verify adaptive in-match tactics and historical migration
+        run: python3 test_tactics.py

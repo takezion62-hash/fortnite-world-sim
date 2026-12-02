@@ -1,6 +1,7 @@
 """Offline fictional competitive simulator v0.4. python ... SAVE --weeks 1 --out NEXT.json"""
 import argparse, json, random, math, statistics, copy
 import ai
+import tactics
 import division_v12 as dv
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -34,35 +35,49 @@ def migrate(s):
 def chunks(a,n,rng):
  a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
 
-def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None):
+def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False):
  rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
  # Strength and fatigue are constant throughout one call.
  def strength(t):
   return statistics.mean(rating(ps[i])+ps[i]['form']-(0 if r=='LAN' or ps[i]['home']==r else 9*(1-ps[i]['abilities']['adaptability']/160))-(fatigue or {}).get(i,0)*1.7 for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
  strengths={t:strength(t) for t in teams}
  bases={t:math.exp((v-75)/21) for t,v in strengths.items()}
+ if tactical:
+  profiles={t:tactics.profile(t,ps) for t in teams};prior=prior or {};prior_points={t:prior.get(t,{}).get('points',0) for t in teams};prior_vr={t:prior.get(t,{}).get('vr',0) for t in teams}
+  target=max(1,min(len(teams),target if target is not None else max(1,len(teams)//5)))
+  for row in rows.values():row['tactics']=''
  for m in range(matches):
+  if tactical:
+   points={t:prior_points[t]+rows[t]['points'] for t in teams}
+   played=m+int(bool(prior));cutoff=sorted(points.values(),reverse=True)[target-1] if played and teams else None
+   chosen={t:tactics.choose(profiles[t],mode,kp,played,matches,points[t],cutoff,prior_vr[t]+rows[t]['vr'],vr_priority) for t in teams}
+   effects={t:tactics.EFFECT[chosen[t]] for t in teams}
   for li,lobby in enumerate(chunks(teams,cap,rng),1):
-   ordered=sorted(lobby,key=lambda t:strengths[t]+rng.gauss(0,13),reverse=True)
+   if tactical:ordered=sorted(lobby,key=lambda t:strengths[t]+effects[t][0]+rng.gauss(0,effects[t][1]),reverse=True)
+   else:ordered=sorted(lobby,key=lambda t:strengths[t]+rng.gauss(0,13),reverse=True)
    # Allocate finite elimination budget; eliminated teams cannot get more than player slots removed in lobby (Reload is a proxy).
-   weights=[bases[t]*(1.6-(i/max(1,len(ordered)))*.8) for i,t in enumerate(ordered)]
+   weights=[bases[t]*(1.6-(i/max(1,len(ordered)))*.8)*(effects[t][2] if tactical else 1) for i,t in enumerate(ordered)]
    kills=Counter(rng.choices(ordered,weights=weights,k=(len(ordered)-1)*len(ordered[0])))
    for i,t in enumerate(ordered,1):
     x=rows[t];v=int(i==1);k=kills[t];pt=100*v if mode=='vr100' else v if mode=='vr' else (table[i-1] if i<=len(table) else 0)+k*kp
     x['points']+=pt;x['kills']+=k;x['vr']+=v;x['placement_sum']+=i;x['matches'].append([m+1,li,i,k,pt])
+    if tactical:x['tactics']+=chosen[t]
  result=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
  for i,x in enumerate(result,1):x['rank']=i
  return result
 
-def knockout(teams,ps,r,rng,games,kp):
+def knockout(teams,ps,r,rng,games,kp,tactical=False,target=None):
     # One fixed lobby, qualified winners are removed immediately; retain full per-match records.
     active=list(teams);rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams};winners=[]
+    if tactical:
+        for row in rows.values():row['tactics']=''
     for m in range(1,games+1):
-        result=simulate(active,ps,r,rng,1,50,FN,kp)
+        result=simulate(active,ps,r,rng,1,50,FN,kp,tactical=tactical,target=target,prior=rows if m>1 else None,vr_priority=True)
         winner=next(tuple(x['players']) for x in result if x['vr']);winners.append(winner)
         for x in result:
             t=tuple(x['players']);row=rows[t];_,li,pl,k,pt=x['matches'][0];pt=1000 if pl==1 else pt
             row['points']+=pt;row['kills']+=k;row['vr']+=int(pl==1);row['placement_sum']+=pl;row['matches'].append([m,li,pl,k,pt])
+            if tactical:row['tactics']+=x['tactics']
         active.remove(winner)
     ordered=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum']/len(x['matches']),x['players']))
     for rank,x in enumerate(ordered,1):x['rank']=rank
@@ -291,6 +306,7 @@ def validate(s,previous=None):
      if r=='LAN':lan[i]+=money
      elif ps[i]['home']!=r:away[i]+=money
    assert payout==e['pool']
+   for row in tactics.event_rows(e):tactics.check_row(row)
    if kind in VICTORY_LOBBIES and e.get('victory_rules'):
     cap=VICTORY_LOBBIES[kind];limit=e['qualifier_cap'];assert e['victory_rules']==2 and isinstance(limit,int) and limit>=CAPS[kind][r] and limit%cap==0 and e['final_lobby_size']==cap
     assert len(e['results'])==min(limit,len(ent)) and all(len(x['matches'])==3 for x in e['results'])

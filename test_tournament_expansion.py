@@ -12,6 +12,7 @@ assert len(v['calendar']['schedule'])==17
 assert v['calendar']['team_cash_start_week']==1
 assert v['calendar']['unlimited_travel_start_week']==1
 assert v['calendar']['autonomy_start_week']==1
+assert v['calendar']['tactics_start_week']==1
 assert v['current_date']=='2026-04-01' and v['calendar']['epoch']=='2026-04-01'
 assert service.week_date(5)=='2026-04-29' and service.week_date(5,6)=='2026-05-05'
 assert service.event_dates(1,'division1',1)[-1]['date']=='2026-04-06'
@@ -56,6 +57,8 @@ assert autonomous.validate(service.state)
 assert all(p['career']['autonomy']['days']==84 for p in service.state['players'])
 assert len(v['autonomy_goals'])>=3
 assert sum(v['autonomy_actions'].values())==5223
+assert set(v['match_tactics'])==set('APBV')
+print('TACTICS SEASON',json.dumps(v['match_tactics']))
 print('AUTONOMY SEASON',json.dumps({'goals':v['autonomy_goals'],'actions':v['autonomy_actions'],'learned':sum(bool(p['career']['autonomy']['regions']) for p in service.state['players'])}))
 homes={p['id']:p['home'] for p in service.state['players']}
 from collections import defaultdict

@@ -6,12 +6,15 @@ import ai
 import division_v12 as dv
 import editorial
 import autonomous
+import tactics
 
 def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
  editorial.prepare(s)
  autonomous.prepare(s)
+ s.setdefault('tactics_start_week',s['week']+1)
+ s['rules']['match_tactics']='Per-match strategy based on simulated style, abilities, energy, score gap and format; no changes to points/prizes; historical results unchanged'
  s.setdefault('team_cash_start_week',s['week']+1)
  s.setdefault('unlimited_travel_start_week',s['week']+1)
  s['rules']['away']='Open tournaments: independent decisions for each of six overseas regions, no foreign-region count cap; chronological fatigue; FNCS Major and Solo Reload remain home-locked; LAN separate'
@@ -27,6 +30,7 @@ def combine(a,b):
  for x in a:
   y=lookup[tuple(x['players'])];offset=len(x['matches'])
   x['matches'] += [[m[0]+offset,*m[1:]] for m in y['matches']]
+  if 'tactics' in x or 'tactics' in y:x['tactics']=x.get('tactics','B'*offset)+y.get('tactics','B'*len(y['matches']))
   for k in ('points','kills','vr','placement_sum'):x[k]+=y[k]
  a.sort(key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
  for i,x in enumerate(a,1):x['rank']=i
@@ -103,6 +107,10 @@ def advance(s,days,previous=None):
   news_before=editorial.snapshot(ps);news_start=len(events)
   rng=random.Random(s['seed']+104729*w+8000039*d)
   unlimited=w>=s['unlimited_travel_start_week'];autonomous_mode=w>=s['autonomy_start_week']
+  tactical=w>=s['tactics_start_week']
+  def sim(*args,**kwargs):return e.simulate(*args,tactical=tactical,**kwargs)
+  def knock(*args,**kwargs):return e.knockout(*args,tactical=tactical,**kwargs)
+  def prior(rows):return {tuple(x['players']):x for x in rows} if tactical else None
   home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
   duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in e.R}
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
@@ -129,8 +137,8 @@ def advance(s,days,previous=None):
     ts=assigned[r]
     if not ts:continue
     cap=20 if duo else 40 if rel else 100;table=e.RE if rel else e.BR
-    q=e.simulate(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue)
-    limit=caps[kind][r];f=e.simulate(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
+    q=sim(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue,target=caps[kind][r])
+    limit=caps[kind][r];f=sim(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue)
     meta=dict(victory_rules=2,qualifier_cap=limit,final_lobby_size=cap) if kind in e.VICTORY_LOBBIES and w>=s.get('victory_v14_start',10**12) else {}
     record(kind,r,ts,q,f,e.cash[r] if kind=='cash' else None,**meta)
     for t in ts:
@@ -147,14 +155,14 @@ def advance(s,days,previous=None):
      for r in e.ORDER:
       ts=assigned[r]
       if not ts:continue
-      q=e.simulate(ts,ps,r,crng,10,limit,e.FN,2,fatigue=fatigue)
+      q=sim(ts,ps,r,crng,10,limit,e.FN,2,fatigue=fatigue,target=limit)
       start(kind,r,ts,{'予選':q},qualifier_cap=limit,team_cash_rules=1)
       for team in ts:
        for i in team:fatigue[i]+=1
     elif d==2:
      fatigue=Counter()
      for x in active(kind):
-      r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:limit]),ps,r,crng,6,limit,e.FN,4,fatigue=fatigue)
+      r=x['region'];q=x['rounds']['予選'];f=sim(rows_teams(q[:limit]),ps,r,crng,6,limit,e.FN,4,fatigue=fatigue)
       record(kind,r,ts_of(x),q,f,e.TEAM_CASH_PRIZES[kind][r],qualifier_cap=limit,team_cash_rules=1)
       pending.remove(x)
       for team in ts_of(x):
@@ -162,11 +170,11 @@ def advance(s,days,previous=None):
   if sw in (4,8):
    if d==2:
     for r in e.R:
-     ts=duos[r];q=e.simulate(ts,ps,r,rng,11,50,e.FN,2)
+     ts=duos[r];q=sim(ts,ps,r,rng,11,50,e.FN,2)
      start('major',r,ts,{'Play-In Day 1':q})
    elif d==3:
     for x in active('major'):
-     q=combine(x['rounds'].pop('Play-In Day 1'),e.simulate(ts_of(x),ps,x['region'],rng,11,50,e.FN,2))
+     first=x['rounds'].pop('Play-In Day 1');q=combine(first,sim(ts_of(x),ps,x['region'],rng,11,50,e.FN,2,prior=prior(first)))
      x['rounds']['Play-In 累計']=q;x['last_offset']=d
    elif d==4:
     for x in active('major'):
@@ -176,38 +184,38 @@ def advance(s,days,previous=None):
       k=idx%groups;g=k if (idx//groups)%2==0 else groups-1-k;seed[g].append(tuple(row['players']))
      heats=[];qualified=[]
      for idx,ts in enumerate(seed,1):
-      res,vr=e.knockout(ts,ps,r,rng,5,3);points=[tuple(y['players']) for y in res if not y['vr']][:slots];qualified+=vr+points
+      res,vr=knock(ts,ps,r,rng,5,3,target=slots);points=[tuple(y['players']) for y in res if not y['vr']][:slots];qualified+=vr+points
       heats.append({'heat':idx,'results':res,'vr_qualified':[list(t) for t in vr],'points_qualified':[list(t) for t in points]})
       x['rounds']['Heat '+str(idx)]=res
      x.update(heats=heats,qualified=[list(t) for t in qualified],play_in_cutoff=heat_count,last_offset=d)
    elif d==5:
     for x in active('major'):
      r=x['region'];qualified=[tuple(t) for t in x['qualified']];qs=set(qualified);remaining=[t for t in ts_of(x) if t not in qs]
-     lcq=e.simulate(remaining,ps,r,rng,11,50,e.FN,1);lcl,vr=e.knockout(rows_teams(lcq[:50]),ps,r,rng,5 if r in ('EU','NAC') else 4,0);qualified+=vr
+     lcq=sim(remaining,ps,r,rng,11,50,e.FN,1,target=50);lcl,vr=knock(rows_teams(lcq[:50]),ps,r,rng,5 if r in ('EU','NAC') else 4,0);qualified+=vr
      assert len(set(qualified))==50
-     x['rounds'].update({'LCQ予選':lcq,'Last Chance':lcl,'決勝 Day 1':e.simulate(qualified,ps,r,rng,6,50,e.FN,4)})
+     x['rounds'].update({'LCQ予選':lcq,'Last Chance':lcl,'決勝 Day 1':sim(qualified,ps,r,rng,6,50,e.FN,4)})
      x.update(lcl_qualified=[list(t) for t in vr],last_offset=d)
    elif d==6:
     for x in active('major'):
-     r=x['region'];rd=x['rounds'];f=combine(rd['決勝 Day 1'],e.simulate(rows_teams(rd['決勝 Day 1']),ps,r,rng,6,50,e.FN,4))
+     r=x['region'];rd=x['rounds'];f=combine(rd['決勝 Day 1'],sim(rows_teams(rd['決勝 Day 1']),ps,r,rng,6,50,e.FN,4,prior=prior(rd['決勝 Day 1'])))
      stages=dict(heats=x['heats'],lcq=rd['LCQ予選'],lcl=rd['Last Chance'],lcl_qualified=x['lcl_qualified'],play_in_cutoff=x['play_in_cutoff'])
      record('major',r,ts_of(x),rd['Play-In 累計'],f,e.major[r],stages=stages)
      already={tuple(t) for t in s['world_slots']};s['world_slots'] += [row['players'] for row in f if tuple(row['players']) not in already][:e.QUOTAS[r]]
      pending.remove(x)
   if sw==10:
    if d==2:
-    for r in e.R:start('reload',r,home[r],{'予選':e.simulate(home[r],ps,r,rng,12,40,e.RE,2)})
+    for r in e.R:start('reload',r,home[r],{'予選':sim(home[r],ps,r,rng,12,40,e.RE,2,target=40)})
    if d==3:
     for x in active('reload'):
-     r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:40]),ps,r,rng,10,40,e.RE,5)
+     r=x['region'];q=x['rounds']['予選'];f=sim(rows_teams(q[:40]),ps,r,rng,10,40,e.RE,5)
      record('reload',r,ts_of(x),q,f,e.reload[r]);pending.remove(x)
   if sw==12:
    if d==4:
     assert len(s['world_slots'])==50;ts=[tuple(t) for t in s['world_slots']]
-    start('world','LAN',ts,{'決勝 Day 1':e.simulate(ts,ps,'LAN',rng,6,50,e.FN,4)})
+    start('world','LAN',ts,{'決勝 Day 1':sim(ts,ps,'LAN',rng,6,50,e.FN,4)})
    if d==5:
     for x in active('world'):
-     f=combine(x['rounds']['決勝 Day 1'],e.simulate(ts_of(x),ps,'LAN',rng,6,50,e.FN,4))
+     f=combine(x['rounds']['決勝 Day 1'],sim(ts_of(x),ps,'LAN',rng,6,50,e.FN,4,prior=prior(x['rounds']['決勝 Day 1'])))
      record('world','LAN',ts_of(x),[],f,e.world);pending.remove(x)
   if w>=s.get('extra_start_week',10**12):
    if sw in e.DIV_WEEKS:
@@ -219,14 +227,14 @@ def advance(s,days,previous=None):
       for level,ts in groups.items():
        if not ts:continue
        kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
-       start('division'+str(level),r,ts,{'Day 1':e.simulate(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue)},level=level,division_rules=2)
+       start('division'+str(level),r,ts,{'Day 1':sim(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue,target=50 if level==1 else dv.PROMOTION.get(level,50))},level=level,division_rules=2)
        for t in ts:
         for i in t:fatigue[i]+=1
     if d==4:
      fatigue=Counter()
      for x in [y for y in pending if y['kind'].startswith('division')]:
       r=x['region'];level=x['level'];ts=ts_of(x);kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
-      first=x['rounds']['Day 1'];second=e.simulate(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue)
+      first=x['rounds']['Day 1'];second=sim(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue,target=50 if level==1 else dv.PROMOTION.get(level,50))
       promote={tuple(y['players']) for rows in (first,second) for y in rows[:dv.PROMOTION.get(level,0)]}
       q=combine(first,second)
       if level==1:
@@ -243,7 +251,7 @@ def advance(s,days,previous=None):
     if d==5:
      fatigue=Counter()
      for x in active('division1'):
-      r=x['region'];q=x['rounds']['予選 累計'];finalists=rows_teams(q[:50]);f=e.simulate(finalists,ps,r,rng,6,50,e.FN,4,fatigue=fatigue)
+      r=x['region'];q=x['rounds']['予選 累計'];finalists=rows_teams(q[:50]);f=sim(finalists,ps,r,rng,6,50,e.FN,4,fatigue=fatigue)
       record('division1',r,ts_of(x),q,f,dv.PRIZES[r],division_rules=2);pending.remove(x)
       if unlimited:
        for team in finalists:
@@ -255,14 +263,14 @@ def advance(s,days,previous=None):
      for r in (e.ORDER if unlimited else e.R):
       ts=assigned[r]
       if ts:
-       start('practice',r,ts,{'予選':e.simulate(ts,ps,r,rng,8,50,e.FN,2,fatigue=fatigue)})
+       start('practice',r,ts,{'予選':sim(ts,ps,r,rng,8,50,e.FN,2,fatigue=fatigue,target=50)})
        if unlimited:
         for team in ts:
          for i in team:fatigue[i]+=1
     if d==4:
      fatigue=Counter()
      for x in active('practice'):
-      r=x['region'];q=x['rounds']['予選'];finalists=rows_teams(q[:50]);f=e.simulate(finalists,ps,r,rng,6,50,e.PRACTICE_PTS,4,fatigue=fatigue)
+      r=x['region'];q=x['rounds']['予選'];finalists=rows_teams(q[:50]);f=sim(finalists,ps,r,rng,6,50,e.PRACTICE_PTS,4,fatigue=fatigue)
       record('practice',r,ts_of(x),q,f,e.practice[r]);pending.remove(x)
       if unlimited:
        for team in finalists:
@@ -275,11 +283,12 @@ def advance(s,days,previous=None):
     assigned=assign(trios,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
     for r in (e.ORDER if unlimited else e.R):
      ts=assigned[r]
-     q=e.simulate(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue);f=e.simulate(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue)
+     q=sim(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue,target=26);f=sim(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue)
      record('performance',r,ts,q,f,[])
      if unlimited:
       for team in ts:
        for i in team:fatigue[i]+=1
+  if tactical:tactics.learn(ps,events[news_start:])
   if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)
   s['day_offset']=(d+1)%7
