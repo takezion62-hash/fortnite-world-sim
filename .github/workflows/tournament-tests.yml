@@ -28,3 +28,5 @@ jobs:
         run: python3 test_unlimited_travel.py
       - name: Check lightweight saves, incremental validation and benchmark
         run: python3 test_lightweight.py
+      - name: Verify competitive article facts and save compatibility
+        run: python3 test_editorial.py

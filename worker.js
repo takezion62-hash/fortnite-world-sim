@@ -2,7 +2,7 @@ let py, initPromise, savedCount=0, initialized=false;
 async function init(){
  importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
  py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
- const files=['ai.py','division_v12.py','engine.py','daily_engine.py','service.py','initial.json','roster_expansion_07.json'];
+ const files=['ai.py','division_v12.py','engine.py','editorial.py','daily_engine.py','service.py','initial.json','roster_expansion_07.json'];
  await Promise.all(files.map(async f=>{const resp=await fetch(new URL(f,self.location.href),{cache:'no-cache'});if(!resp.ok)throw Error('Missing '+f);py.FS.writeFile(f,await resp.text());}));
  py.runPython('import sys; sys.path.insert(0,"."); import service,json');
 }

@@ -4,10 +4,12 @@ from collections import Counter
 import engine as e
 import ai
 import division_v12 as dv
+import editorial
 
 def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
+ editorial.prepare(s)
  s.setdefault('team_cash_start_week',s['week']+1)
  s.setdefault('unlimited_travel_start_week',s['week']+1)
  s['rules']['away']='Open tournaments: independent decisions for each of six overseas regions, no foreign-region count cap; chronological fatigue; FNCS Major and Solo Reload remain home-locked; LAN separate'
@@ -92,6 +94,7 @@ def advance(s,days,previous=None):
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
   w=s['week'];sw=s['week_in_season'];events=s['weeks'][-1]['events'];pending=s['daily_pending']
+  news_before=editorial.snapshot(ps);news_start=len(events)
   rng=random.Random(s['seed']+104729*w+8000039*d)
   unlimited=w>=s['unlimited_travel_start_week']
   home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
@@ -271,6 +274,7 @@ def advance(s,days,previous=None):
      if unlimited:
       for team in ts:
        for i in team:fatigue[i]+=1
+  editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)
   s['day_offset']=(d+1)%7
   if not s['day_offset']:assert not pending
  e.validate(s,previous=previous);ai.validate_careers(s);validate(s)
