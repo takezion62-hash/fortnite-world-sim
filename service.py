@@ -166,6 +166,30 @@ def detail(id):
    if match:hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=match['rank'],prize=match['prize_each'],vr=match['vr'],kills=match['kills'],points=match['points']))
    elif any(id in t for t in e['entrants']):hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
  return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=hist[-200:])
+def day_rows(rs,first,last):
+ out=[]
+ for x in rs:
+  ms=[m for m in x['matches'] if first<=m[0]<=last]
+  if not ms:continue
+  out.append(dict(players=x['players'],points=sum(m[4] for m in ms),kills=sum(m[3] for m in ms),vr=sum(m[2]==1 for m in ms),placement_sum=sum(m[2] for m in ms)))
+ out.sort(key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
+ for i,x in enumerate(out,1):x['rank']=i
+ return out
+def dated_rounds(kind,rd,raw_q=None,raw_f=None):
+ # Day tables use only matches already played; payout stays on the overall final.
+ if kind=='major':
+  q=raw_q or rd.get('Play-In 累計')
+  if q:
+   rd['Play-In Day 1']=day_rows(q,1,11);rd['Play-In Day 2']=day_rows(q,12,22)
+  if raw_f:
+   rd['決勝 Day 1']=day_rows(raw_f,1,6);rd['決勝 Day 2']=day_rows(raw_f,7,12)
+ elif kind.startswith('division'):
+  q=(raw_q if kind=='division1' else raw_f) or rd.get('予選 累計')
+  if q and len(q[0]['matches'])==22:
+   rd['Day 1']=day_rows(q,1,11);rd['Day 2']=day_rows(q,12,22)
+ elif kind=='world' and raw_f:
+  rd['決勝 Day 1']=day_rows(raw_f,1,6);rd['決勝 Day 2']=day_rows(raw_f,7,12)
+ return {k:[{a:b for a,b in row.items() if a!='matches'} for row in rs] for k,rs in rd.items()}
 def event(id):
  for w in state['weeks']:
   for e in w['events']:
@@ -176,10 +200,11 @@ def event(id):
     if 'stages' in e:
      for h in e['stages']['heats']:out['rounds']['Heat '+str(h['heat'])]=rows(h['results'])
      out['rounds']['LCQ予選']=rows(e['stages']['lcq']);out['rounds']['Last Chance']=rows(e['stages']['lcl'])
+    if e.get('completed_offset') is not None:out['rounds']=dated_rounds(e['kind'],out['rounds'],e['qualifier'],e['results'])
     return out
  for e in state.get('daily_pending',[]):
   if e['id']==id:
-   return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds={k:[{a:b for a,b in row.items() if a!='matches'} for row in rs] for k,rs in e['rounds'].items()})
+   return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds=dated_rounds(e['kind'],dict(e['rounds'])))
  raise ValueError('大会が見つかりません')
 def advance_days(n):
  global state

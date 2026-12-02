@@ -16,6 +16,7 @@ save=service.dump();before=v['total'];v=service.load(save);assert service.dump()
 v=service.advance_days(1)
 assert v['current_date']=='2026-04-06' and v['total']==before
 assert all(set(x['rounds'])=={'予選 累計'} for x in service.state['daily_pending'])
+assert {'Day 1','Day 2','予選 累計'}==set(service.event(service.state['daily_pending'][0]['id'])['rounds'])
 v=service.advance_days(1)
 assert v['current_date']=='2026-04-07' and v['total']>before and not service.state['daily_pending']
 v=service.advance_days(1);assert v['completed_week']==1 and v['current_date']=='2026-04-08'
