@@ -115,6 +115,9 @@ def validate(s):
 def advance(s,days,previous=None):
  prepare(s)
  ps={p['id']:p for p in s['players']}
+ home={r:[] for r in e.R}
+ for p in ps.values():home[p['home']].append((p['id'],))
+ duos=None;expanded_caps=e.victory_caps(s)
  for _ in range(days):
   d=s['day_offset']
   if d==0:
@@ -122,7 +125,7 @@ def advance(s,days,previous=None):
    if sw==1:s['world_slots']=[];s['elite_slots']=[]
    autonomous_mode=w>=s['autonomy_start_week']
    if autonomous_mode:autonomous.plan(s,w,ps)
-   ai.tick(s,w,autonomous_mode=autonomous_mode)
+   ai.tick(s,w,autonomous_mode=autonomous_mode);duos=None
    for p in ps.values():p['weekly'].append(0)
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
@@ -135,8 +138,10 @@ def advance(s,days,previous=None):
   def sim(*args,**kwargs):return e.simulate(*args,tactical=tactical,**kwargs)
   def knock(*args,**kwargs):return e.knockout(*args,tactical=tactical,**kwargs)
   def prior(rows):return {tuple(x['players']):x for x in rows} if tactical else None
-  home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
-  duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in e.R}
+  if duos is None:
+   duos={r:[] for r in e.R}
+   for p in ps.values():
+    if p['duo_id'] and p['id']<p['duo_id']:duos[p['home']].append((p['id'],p['duo_id']))
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
    n=len(entrants[0]);paid=0
    for x in fin:
@@ -156,7 +161,7 @@ def advance(s,days,previous=None):
   def ts_of(x):return [tuple(t) for t in x['entrants']]
   def open_cup(kind):
    duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind=kind);fatigue=Counter()
-   caps=e.victory_caps(s) if w>=s.get('victory_v14_start',10**12) else e.CAPS
+   caps=expanded_caps if w>=s.get('victory_v14_start',10**12) else e.CAPS
    for r in e.ORDER:
     ts=assigned[r]
     if not ts:continue

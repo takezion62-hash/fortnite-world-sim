@@ -5,6 +5,7 @@ import autonomous
 import tactics
 from pathlib import Path
 state=None
+_week_summary_cache={}
 REGIONS=engine.R
 
 def expand_roster(s):
@@ -200,7 +201,7 @@ def apply_real_org_names(s):
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s;_week_summary_cache.clear()
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
@@ -301,23 +302,39 @@ def summary():
  s=state;ps=s['players'];r=sorted((player(p) for p in ps),key=lambda p:(-p['total'],p['id']));names={p['id']:p['name'] for p in ps};weeks=[];old=0;region={k:0 for k in REGIONS};types=collections.Counter();events=[]
  for p in ps:region[p['home']]+=p['total'];types.update(p['by_event'])
  for w in s['weeks']:
-  pool=sum(e['pool'] for e in w['events']);old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old});
-  for e in w['events']:
-    events.append(dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
+  # Completed older weeks are shared by identity across transactional advances.
+  # The current week can gain results, so do not cache it.
+  cached=_week_summary_cache.get(w['week'])
+  if cached is not None and cached[0] is w and w is not s['weeks'][-1]:
+   pool,compact=cached[1:]
+  else:
+   pool=sum(e['pool'] for e in w['events'])
+   compact=[dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']) for e in w['events']]
+   if w is not s['weeks'][-1]:_week_summary_cache[w['week']]=(w,pool,compact)
+  old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old})
+  events.extend(compact)
  for e in s.get('daily_pending',[]):
   events.append(dict(week=s['week'],sessions=event_dates(s['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=0,entrants=len(e['entrants']),finalists=0,paid_players=0,winner=[],prize=0,in_progress=True,last_offset=e['last_offset']))
  d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
  tactic_totals=collections.Counter()
  for p in ps:tactic_totals.update(p['career'].get('match_tactics',{}))
  return dict(calendar=calendar_rules(s),match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+# Browser overview requires only the fields used by ranking, teams and name lookup.
+# Detailed player endpoint, Python API and exported saves retain all fields.
+BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
+def browser_view(result):
+ if not isinstance(result,dict) or 'roster' not in result:return result
+ return dict(result,roster=[{k:p[k] for k in BROWSER_PLAYER_FIELDS} for p in result['roster']])
 def detail(id):
  p=next(p for p in state['players'] if p['id']==id);hist=[]
- for w in state['weeks']:
-  for e in w['events']:
+ for w in reversed(state['weeks']):
+  for e in reversed(w['events']):
    match=next((x for x in e['results'] if id in x['players']),None)
    if match:hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=match['rank'],prize=match['prize_each'],vr=match['vr'],kills=match['kills'],points=match['points']))
    elif any(id in t for t in e['entrants']):hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
- return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=hist[-200:])
+   if len(hist)>=200:break
+  if len(hist)>=200:break
+ return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)))
 def day_rows(rs,first,last):
  out=[]
  for x in rs:

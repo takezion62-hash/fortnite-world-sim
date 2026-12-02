@@ -343,26 +343,28 @@ TEAM_CASH_PRIZES={kind:{r:[max(50,cash[r][min(i,len(cash[r])-1)]//2) for i in ra
 
 def validate(s,previous=None):
  ps={p['id']:p for p in s['players']};assert len(ps)==len(s['players'])==s['roster_size'] and s['week']==len(s['weeks']);tot=Counter();away=Counter();lan=Counter();wt=Counter();vr=Counter();wins=Counter();appear=Counter();bykind=defaultdict(Counter);byregion=defaultdict(Counter);eventids=set()
- start=0;skip=0;previous_events=0
+ start=0;skip=0;previous_events=0;prefix_weeks=0;previous_players={};previous_ids=set()
  if previous is not None:
   # The prior state has already been validated. Its completed events are immutable.
   assert previous['week']<=s['week'] and len(previous['players'])==len(ps)
+  prefix_weeks=max(0,previous['week']-1)
   for p in previous['players']:
-   i=p['id'];assert i in ps
+   i=p['id'];assert i in ps;previous_players[i]=p
    tot[i]=p['total'];away[i]=p['overseas'];lan[i]=p['lan'];vr[i]=p['vr'];wins[i]=p['wins'];appear[i]=p['events_played']
    bykind[i].update(p['by_event']);byregion[i].update(p['by_region'])
-   for j,v in enumerate(p['weekly'],1):wt[i,j]=v
+   # Earlier weeks are verified by a list comparison, not millions of Counter entries.
+   if previous['week']:wt[i,previous['week']]=p['weekly'][-1]
   previous_events=sum(len(w['events']) for w in previous['weeks'])
   start=max(0,previous['week']-1)
   if previous['week']:
-   skip=len(previous['weeks'][-1]['events'])
+   skip=len(previous['weeks'][-1]['events']);previous_ids={x['id'] for x in previous['weeks'][-1]['events']}
    assert all(a is b for a,b in zip(s['weeks'][start]['events'][:skip],previous['weeks'][-1]['events']))
   assert all(a is b for a,b in zip(s['weeks'][:start],previous['weeks'][:start]))
  for j,w in enumerate(s['weeks'][start:],start):
   for e in w['events'][skip if j==start else 0:]:
    if previous is not None:
     assert e['id']==f"W{w['week']:04}-{e['region']}-{e['kind']}"
-    assert j!=start or not previous['week'] or all(x['id']!=e['id'] for x in previous['weeks'][-1]['events'])
+    assert j!=start or not previous['week'] or e['id'] not in previous_ids
    assert e['id'] not in eventids;eventids.add(e['id']);kind=e['kind'];r=e['region'];n={'solo':1,'duo':2,'trio':3,'squad':4}[e['format']];ent={tuple(t) for t in e['entrants']};seen=set();payout=0
    assert len(ent)==len(e['entrants']) and len({i for t in ent for i in t})==len(ent)*n
    for t in ent:
@@ -419,7 +421,7 @@ def validate(s,previous=None):
     assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0
     level=int(kind[-1]);assert all(x['division_before']==level and 1<=x['division_after']<=3 and abs(x['division_after']-level)<=1 for x in e['results'])
  for i,p in ps.items():
-  assert (p['total'],p['overseas'],p['lan'],p['vr'],p['wins'],p['events_played'])==(tot[i],away[i],lan[i],vr[i],wins[i],appear[i]);assert p['weekly']==[wt[i,w] for w in range(1,s['week']+1)];assert p['by_event']==dict(bykind[i]) and p['by_region']==dict(byregion[i]);assert p['duo_id'] is None or (ps[p['duo_id']]['duo_id']==i and ps[p['duo_id']]['home']==p['home'])
+  assert (p['total'],p['overseas'],p['lan'],p['vr'],p['wins'],p['events_played'])==(tot[i],away[i],lan[i],vr[i],wins[i],appear[i]);assert len(p['weekly'])==s['week'];assert not prefix_weeks or p['weekly'][:prefix_weeks]==previous_players[i]['weekly'][:prefix_weeks];assert p['weekly'][prefix_weeks:]==[wt[i,w] for w in range(prefix_weeks+1,s['week']+1)];assert p['by_event']==dict(bykind[i]) and p['by_region']==dict(byregion[i]);assert p['duo_id'] is None or (ps[p['duo_id']]['duo_id']==i and ps[p['duo_id']]['home']==p['home'])
  return dict(players=len(ps),weeks=s['week'],events=previous_events+len(eventids),total=sum(tot.values()),overseas=sum(away.values()),lan=sum(lan.values()),earners=sum(v>0 for v in tot.values()))
 def main():
  p=argparse.ArgumentParser();p.add_argument('save',type=Path);p.add_argument('--weeks',type=int,default=0);p.add_argument('--out',type=Path);a=p.parse_args();assert a.weeks>=0;s=json.loads(a.save.read_text());validate(s);advance(s,a.weeks);print(validate(s));print([(x['name'],x['home'],x['total']) for x in sorted(s['players'],key=lambda x:-x['total'])[:10]]);

@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify lightweight browser payload, history cache and incremental audit
+        run: |
+          python3 test_perf_v34.py
+          node --check worker.js
       - name: Verify expanded organizations, contracts and team directory
         run: |
           python3 test_org_expansion.py
