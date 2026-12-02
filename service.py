@@ -1,6 +1,7 @@
 import json, copy, collections, gzip, base64
 import engine, ai
 import daily_engine
+import autonomous
 from pathlib import Path
 state=None
 REGIONS=engine.R
@@ -98,7 +99,7 @@ def apply_real_org_names(s):
 def load(data):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);state=s
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s
  return summary()
 def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
@@ -167,7 +168,7 @@ def calendar_rules(s):
  pools['division1']={r:sum(engine.dv.TEAM_PRIZES[r]) for r in REGIONS}
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
- return dict(epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
+ return dict(epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],autonomy_start_week=s['autonomy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
 
 def travel_summary(s):
  # Count unique foreign regions in each completed/open tournament series for the latest simulated week.
@@ -191,7 +192,7 @@ def summary():
  for e in s.get('daily_pending',[]):
   events.append(dict(week=s['week'],sessions=event_dates(s['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=0,entrants=len(e['entrants']),finalists=0,paid_players=0,winner=[],prize=0,in_progress=True,last_offset=e['last_offset']))
  d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
- return dict(calendar=calendar_rules(s),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+ return dict(calendar=calendar_rules(s),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.VICTORY_LOBBIES) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 def detail(id):
  p=next(p for p in state['players'] if p['id']==id);hist=[]
  for w in state['weeks']:

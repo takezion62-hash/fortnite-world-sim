@@ -1,5 +1,6 @@
 """Fictional autonomous career layer. No simulated behavior describes real people."""
 import random, math, statistics, copy
+import autonomous
 from collections import defaultdict, Counter
 REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
 SKILLS=('fighting','rotation','endgame','consistency','adaptability')
@@ -15,7 +16,7 @@ def migrate(s):
  s['rules']['career_ai']='seeded weekly training, recovery, morale, results-driven duo decisions, fictional organizations; qualified duos locked until LAN; no home-region changes; salary separate from prize money'
  return s
 
-def tick(s,w):
+def tick(s,w,autonomous_mode=False):
  rng=random.Random(s['seed']+700001*w);ps={p['id']:p for p in s['players']};news=[];sw=(w-1)%12+1
  def log(kind,ids,**kwargs):news.append(dict(week=w,kind=kind,players=ids,**kwargs))
  locked={i for t in s['world_slots'] for i in t} if sw!=1 else set()
@@ -35,7 +36,7 @@ def tick(s,w):
   c=p['career'];prev=statistics.mean(perf[p['id']]) if perf[p['id']] else .5;c['recent_performance']=round(.65*c['recent_performance']+.35*prev,3);c['poor_weeks']=c['poor_weeks']+1 if c['recent_performance']<.46 else 0
   c['morale']=round(clamp(c['morale']*.8+(45+45*prev)*.2+rng.gauss(0,2),0,100),2)
   c['fatigue']=round(clamp(c['fatigue']+work[p['id']]*2.3-9,0,100),2)
-  old=rating(p);a=p['abilities'];focus='recovery' if c['fatigue']>28 else min(SKILLS,key=lambda k:a[k]+rng.uniform(-5,5));c['focus']=focus
+  old=rating(p);a=p['abilities'];focus='recovery' if c['fatigue']>28 else (c['autonomy']['focus'] if autonomous_mode else min(SKILLS,key=lambda k:a[k]+rng.uniform(-5,5)));c['focus']=focus
   if focus=='recovery':c['fatigue']=max(0,c['fatigue']-19)
   else:c['fatigue']=min(100,c['fatigue']+4)
   for k in SKILLS:
@@ -54,13 +55,14 @@ def tick(s,w):
   target=65+25*observed+ (5 if c['role']!=d['role'] else -3);chem=round(clamp(.85*p['duo_chemistry']+.15*target+rng.gauss(0,1.8),35,99),2);p['duo_chemistry']=q['duo_chemistry']=chem
   if i in locked or j in locked or w-max(c['duo_since'],d['duo_since'])<4:continue
   mismatch=abs(rating(p)-rating(q));prob=clamp(.012+max(0,80-chem)*.004+max(0,.65-observed)*.2+max(0,mismatch-8)*.004+(c['poor_weeks']+d['poor_weeks'])*.009,0,.27)*(1-.55*statistics.mean([c['loyalty'],d['loyalty']]))
+  if autonomous_mode:prob*=autonomous.split_factor(p,q,chem)
   if rng.random()<prob*.43:
    for x,other in [(p,j),(q,i)]:x['duo_id']=None;x['career']['duo_changes']+=1;x['career']['duo_history'].append({'week':w,'action':'split','partner':other})
    log('split',[i,j],chemistry=chem,reason='performance/chemistry model')
  for r in REGIONS:
   pool=[p for p in ps.values() if p['home']==r and not p['duo_id'] and p['id'] not in locked];rng.shuffle(pool);pool.sort(key=rating,reverse=True)
   while len(pool)>1:
-   p=pool.pop(0);c=p['career'];q=max(pool,key=lambda x: -abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
+   p=pool.pop(0);c=p['career'];q=max(pool[:24] if autonomous_mode else pool,key=lambda x: (autonomous.partner_bonus(p,x) if autonomous_mode else 0)-abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
    for x,other in [(p,j),(q,i)]:x['duo_id']=other;x['duo_chemistry']=chem;x['career']['duo_since']=w;x['career']['duo_history'].append({'week':w,'action':'join','partner':other})
    log('duo',[i,j],chemistry=chem)
  # Fictional organizations scout in-region and make bounded contracts. Prize money untouched.
@@ -77,6 +79,8 @@ def tick(s,w):
     if not agents:break
     p=agents[0];c=p['career'];pay=int(clamp(250+(rating(p)-55)*35+c['recent_performance']*350,250,2200)//25*25)
     if pay>budget:break
+    if autonomous_mode and not autonomous.accepts(p,pay,members):
+     agents.append(agents.pop(0));continue
     agents.pop(0);old=next((h['org'] for h in reversed(c['org_history']) if h['action']=='expire'),None);c['org']=k;c['salary']=pay;c['contract_until']=w+rng.choice([7,11,15]);c['org_changes']+=int(old is not None and old!=k);c['org_history'].append({'week':w,'action':'sign','org':k,'previous':old});budget-=pay;log('transfer' if old and old!=k else 'renew' if old==k else 'sign',[p['id']],org=k,previous=old,salary=pay,until=c['contract_until'])
  for p in ps.values():p['career']['salary_total']+=p['career']['salary']
  s['news'].extend(news);return news

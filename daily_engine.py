@@ -5,11 +5,13 @@ import engine as e
 import ai
 import division_v12 as dv
 import editorial
+import autonomous
 
 def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
  editorial.prepare(s)
+ autonomous.prepare(s)
  s.setdefault('team_cash_start_week',s['week']+1)
  s.setdefault('unlimited_travel_start_week',s['week']+1)
  s['rules']['away']='Open tournaments: independent decisions for each of six overseas regions, no foreign-region count cap; chronological fatigue; FNCS Major and Solo Reload remain home-locked; LAN separate'
@@ -31,14 +33,16 @@ def combine(a,b):
  return a
 
 def rows_teams(rows):return [tuple(x['players']) for x in rows]
-def assign(src,ps,rng,minimum=0,unlimited=True):
+def assign(src,ps,rng,minimum=0,unlimited=True,autonomous_mode=False):
  assigned={r:list(src[r]) for r in e.R}
  for r in e.R:
   for t in src[r]:
    probability=max(0,min(1,max(minimum,statistics.mean(ps[i]['travel_tendency'] for i in t))))
    if unlimited:
     for dest in e.ORDER:
-     if dest!=r and rng.random()<probability:assigned[dest].append(t)
+     if dest!=r:
+      chance=statistics.mean(autonomous.travel_probability(ps[i],dest,minimum) for i in t) if autonomous_mode else probability
+      if rng.random()<chance:assigned[dest].append(t)
    elif rng.random()<probability:
     assigned[rng.choice([x for x in e.R if x!=r])].append(t)
  return assigned
@@ -89,14 +93,16 @@ def advance(s,days,previous=None):
   if d==0:
    w=s['week']+1;sw=(w-1)%12+1;season=(w-1)//12+1
    if sw==1:s['world_slots']=[]
-   ai.tick(s,w)
+   autonomous_mode=w>=s['autonomy_start_week']
+   if autonomous_mode:autonomous.plan(s,w,ps)
+   ai.tick(s,w,autonomous_mode=autonomous_mode)
    for p in ps.values():p['weekly'].append(0)
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
   w=s['week'];sw=s['week_in_season'];events=s['weeks'][-1]['events'];pending=s['daily_pending']
   news_before=editorial.snapshot(ps);news_start=len(events)
   rng=random.Random(s['seed']+104729*w+8000039*d)
-  unlimited=w>=s['unlimited_travel_start_week']
+  unlimited=w>=s['unlimited_travel_start_week'];autonomous_mode=w>=s['autonomy_start_week']
   home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
   duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in e.R}
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
@@ -117,7 +123,7 @@ def advance(s,days,previous=None):
   def active(kind):return [x for x in pending if x['kind']==kind]
   def ts_of(x):return [tuple(t) for t in x['entrants']]
   def open_cup(kind):
-   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited);fatigue=Counter()
+   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
    caps=e.victory_caps(s) if w>=s.get('victory_v14_start',10**12) else e.CAPS
    for r in e.ORDER:
     ts=assigned[r]
@@ -137,7 +143,7 @@ def advance(s,days,previous=None):
     # Independent random stream keeps the existing tournaments' random draws unchanged.
     crng=random.Random(s['seed']+1900019*w+8000039*d+size*997)
     if d==1:
-     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng,unlimited=unlimited);fatigue=Counter()
+     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
      for r in e.ORDER:
       ts=assigned[r]
       if not ts:continue
@@ -206,7 +212,7 @@ def advance(s,days,previous=None):
   if w>=s.get('extra_start_week',10**12):
    if sw in e.DIV_WEEKS:
     if d==3:
-     assigned=assign(duos,ps,rng,.15,unlimited=unlimited);fatigue=Counter()
+     assigned=assign(duos,ps,rng,.15,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
      for r in e.ORDER:
       groups={level:[] for level in range(1,dv.bottom(r)+1)}
       for t in assigned[r]:groups[max(ps[i]['regional_divisions'][r] for i in t)].append(t)
@@ -245,7 +251,7 @@ def advance(s,days,previous=None):
    if sw in e.PRACTICE_WEEKS:
     if d==3:
      eligible={r:[t for t in duos[r] if all(ps[i]['regional_divisions'][r]==1 for i in t)] for r in e.R}
-     assigned=assign(eligible,ps,rng,unlimited=unlimited);fatigue=Counter()
+     assigned=assign(eligible,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
      for r in (e.ORDER if unlimited else e.R):
       ts=assigned[r]
       if ts:
@@ -266,7 +272,7 @@ def advance(s,days,previous=None):
     for r in e.R:
      ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
      trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
-    assigned=assign(trios,ps,rng,unlimited=unlimited);fatigue=Counter()
+    assigned=assign(trios,ps,rng,unlimited=unlimited,autonomous_mode=autonomous_mode);fatigue=Counter()
     for r in (e.ORDER if unlimited else e.R):
      ts=assigned[r]
      q=e.simulate(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue);f=e.simulate(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue)
@@ -274,8 +280,9 @@ def advance(s,days,previous=None):
      if unlimited:
       for team in ts:
        for i in team:fatigue[i]+=1
+  if autonomous_mode:autonomous.daily(s,w,d,ps,events[news_start:],pending)
   editorial.publish(s,w,d,ps,news_before,events[news_start:],pending)
   s['day_offset']=(d+1)%7
   if not s['day_offset']:assert not pending
- e.validate(s,previous=previous);ai.validate_careers(s);validate(s)
+ e.validate(s,previous=previous);ai.validate_careers(s);validate(s);autonomous.validate(s)
  return s
