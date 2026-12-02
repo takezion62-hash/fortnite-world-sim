@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),{nextPlan,marks}=require('./next-plan.js');
+const row={matches:[[1,1,8,2,20,'P'],[2,1,1,9,50,'A'],[3,1,4,3,30,'V']]};
+assert.deepEqual(nextPlan(row,0,3,false),{code:'P',changed:false});
+assert.deepEqual(nextPlan(row,1,3,false),{code:'A',changed:true});
+assert.deepEqual(nextPlan(row,2,3,false),{code:'V',changed:true});
+assert.deepEqual(nextPlan(row,3,3,false),{code:'E',changed:false});
+assert.equal(nextPlan(row,1,3,true).code,'A');
+assert.equal(nextPlan(row,2,3,true).code,'Q');
+const legacy={matches:[[1,1,4,3,30,'']]};assert.equal(nextPlan(legacy,0,1,false).code,'U');
+const alternate={matches:[[1,1,8,2,20,'P'],[2,99,88,0,0,'A'],[3,1,4,3,30,'V']]};
+assert.deepEqual(nextPlan(row,1,3,false),nextPlan(alternate,1,3,false));
+assert.equal(Object.keys(marks).length,7);
+console.log('NEXT PLAN PASS: pre-match strategy, changes, knockout, end, legacy and no next-result dependence');
