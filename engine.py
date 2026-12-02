@@ -209,6 +209,10 @@ PLATFORM_SOURCES={
 def platform_pool(kind,r):
  size,lobby,q,f,vr,*_=PLATFORM_CUPS[kind]
  return size*vr*f*math.ceil(PLATFORM_CAPS[kind][r]/lobby) if vr else size*sum(PLATFORM_PRIZES[kind][r])
+# v3.2: weekly recurring cups, without rewriting legacy calendars or results.
+WEEKLY_KINDS=frozenset(('victory_br','victory_reload','victory_duo_reload','cash','cash_duos','cash_trios','cash_squads','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash','mobile_series','console_cash','console_victory','performance'))
+def scheduled(s,w,kind,legacy):
+ return (kind in WEEKLY_KINDS and w>=s.get('weekly_cups_start_week',10**12)) or (w-1)%12+1 in legacy
 def more_pool(kind,r):
  size,lobby,q,f,vr,*_=MORE_CUPS[kind]
  return size*vr*f*math.ceil(MORE_CAPS[kind][r]/lobby) if vr else size*sum(MORE_PRIZES[kind][r])
@@ -387,7 +391,7 @@ def validate(s,previous=None):
     assert len(wins_by_lobby)==3*lobby_count and all(v==1 for v in wins_by_lobby.values()) and payout==300*n*lobby_count
    if kind in MORE_CUPS:
     size,lobby,qgames,fgames,vrprize,weeks,day,mode=MORE_CUPS[kind]
-    assert n==size and e['more_cup_rules']==1 and e['qualifier_cap']==MORE_CAPS[kind][r] and e['completed_offset']==day and w['week_in_season'] in weeks
+    assert n==size and e['more_cup_rules']==1 and e['qualifier_cap']==MORE_CAPS[kind][r] and e['completed_offset']==day and scheduled(s,w['week'],kind,weeks)
     assert len(e['qualifier'])==len(ent) and len(e['results'])==min(MORE_CAPS[kind][r],len(ent))
     assert all(len(x['matches'])==qgames for x in e['qualifier']) and all(len(x['matches'])==fgames for x in e['results'])
     if vrprize:
@@ -396,7 +400,7 @@ def validate(s,previous=None):
     else:assert payout==size*sum(MORE_PRIZES[kind][r][:len(e['results'])])
    if kind in PLATFORM_CUPS:
     size,lobby,q,f,vrprize,weeks,day,mode=PLATFORM_CUPS[kind]
-    assert n==size and r in R and w['week_in_season'] in weeks and e['completed_offset']==day
+    assert n==size and r in R and scheduled(s,w['week'],kind,weeks) and e['completed_offset']==day
     assert all(ps[i]['home']==r for t in ent for i in t)
     if q:
      assert e['qualifier_cap']==PLATFORM_CAPS[kind][r]
@@ -406,7 +410,7 @@ def validate(s,previous=None):
     assert all(len(x['matches'])==f for x in e['results'])
    if kind in TEAM_CASH:
     size,limit,paid,schedule=TEAM_CASH[kind];assert n==size and e['qualifier_cap']==limit and e['completed_offset']==2 and e['team_cash_rules']==1
-    assert w['week_in_season'] in schedule and len(e['results'])==min(limit,len(ent))
+    assert scheduled(s,w['week'],kind,schedule) and len(e['results'])==min(limit,len(ent))
     assert len(e['qualifier'])==len(ent) and all(len(x['matches'])==10 for x in e['qualifier']) and all(len(x['matches'])==6 for x in e['results'])
     assert payout==size*sum(TEAM_CASH_PRIZES[kind][r][:len(e['results'])])
    if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4

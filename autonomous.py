@@ -95,7 +95,7 @@ def platform_choices(s,w,d,ps):
  import engine
  if w<s.get('platform_start_week',10**12):return {}
  sw=(w-1)%12+1
- active={k:v for k,v in engine.PLATFORM_CUPS.items() if sw in v[5] and d==v[6]}
+ active={k:v for k,v in engine.PLATFORM_CUPS.items() if engine.scheduled(s,w,k,v[5]) and d==v[6]}
  if not active:return {}
  rr=random.Random(s['seed']+3100033*w+997*d)
  counts=Counter((p['home'],k) for p in ps.values() for k in active if platform_eligible(p,k))
