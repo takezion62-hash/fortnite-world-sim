@@ -10,6 +10,7 @@ assert len(v['roster'])==5223 and v['total']==0 and v['calendar']['extra_start_w
 assert all(p['total']==0 for p in v['roster'])
 assert len(v['calendar']['schedule'])==17
 assert v['calendar']['team_cash_start_week']==1
+assert v['calendar']['unlimited_travel_start_week']==1
 assert v['current_date']=='2026-04-01' and v['calendar']['epoch']=='2026-04-01'
 assert service.week_date(5)=='2026-04-29' and service.week_date(5,6)=='2026-05-05'
 assert service.event_dates(1,'division1',1)[-1]['date']=='2026-04-06'
@@ -49,6 +50,18 @@ assert engine.validate(service.state)['total']==v['total']
 ai.validate_careers(service.state)
 assert v['earners']>1620 and v['victory_earners']>0
 assert v['completed_week']==12 and v['day_offset']==0 and not service.state['daily_pending']
+homes={p['id']:p['home'] for p in service.state['players']}
+from collections import defaultdict
+travel=defaultdict(set)
+for week in service.state['weeks']:
+ for event in week['events']:
+  if event['region']=='LAN' or event['kind'] in ('major','reload'):continue
+  kind='division' if event['kind'].startswith('division') else event['kind']
+  for team in event['entrants']:
+   for i in team:
+    if homes[i]!=event['region']:travel[(week['week'],kind,i)].add(event['region'])
+assert max(map(len,travel.values()))>=3
+print('UNLIMITED TRAVEL SEASON',json.dumps({'multi_region_players':len({i for (w,k,i),rs in travel.items() if len(rs)>=2}),'max_foreign_regions':max(map(len,travel.values())),'overseas_prize':v['overseas'],'earners':v['earners']}))
 print('VICTORY EXPANDED',json.dumps({'earners':v['earners'],'vc_earners':v['victory_earners'],'vc_prize':sum(v['types'].get(k,0) for k in engine.VICTORY_LOBBIES),'total':v['total'],'events':v['eventCount'],'caps':v['calendar']['qualifier_caps']}))
 assert v['current_date']=='2026-06-24'
 assert v['last_completed_date']=='2026-06-23'

@@ -9,8 +9,12 @@ def prepare(s):
  s.setdefault('day_offset',0)
  s.setdefault('daily_pending',[])
  s.setdefault('team_cash_start_week',s['week']+1)
+ s.setdefault('unlimited_travel_start_week',s['week']+1)
+ s['rules']['away']='Open tournaments: independent decisions for each of six overseas regions, no foreign-region count cap; chronological fatigue; FNCS Major and Solo Reload remain home-locked; LAN separate'
+ s['rules']['unlimited_travel_v18']={'first_week':s['unlimited_travel_start_week'],'probability':'per region, team mean travel tendency; Division minimum 0.15','pending':'already registered teams keep their existing entries'}
+ s['rules']['division_v12']['overseas']='No foreign-region count cap in daily engine; independent regional qualification'
  for kind,table in e.TEAM_CASH_PRIZES.items():s['prize_each_tables'][kind]=table
- s['rules']['team_cash_v17']={'schedule':'Thu qualifier / Fri final; fictional rotation','prize':'half the existing solo per-player prize table, minimum $50, additional paid places use final tier','team_formation':'persistent duos; temporary trios and squads; one extra overseas region per cup','first_week':s['team_cash_start_week']}
+ s['rules']['team_cash_v17']={'schedule':'Thu qualifier / Fri final; fictional rotation','prize':'half the existing solo per-player prize table, minimum $50, additional paid places use final tier','team_formation':'persistent duos; temporary trios and squads; no foreign-region count cap per cup','first_week':s['team_cash_start_week']}
  return s
 
 def combine(a,b):
@@ -25,11 +29,15 @@ def combine(a,b):
  return a
 
 def rows_teams(rows):return [tuple(x['players']) for x in rows]
-def assign(src,ps,rng,minimum=0):
+def assign(src,ps,rng,minimum=0,unlimited=True):
  assigned={r:list(src[r]) for r in e.R}
  for r in e.R:
   for t in src[r]:
-   if rng.random()<max(minimum,statistics.mean(ps[i]['travel_tendency'] for i in t)):
+   probability=max(0,min(1,max(minimum,statistics.mean(ps[i]['travel_tendency'] for i in t))))
+   if unlimited:
+    for dest in e.ORDER:
+     if dest!=r and rng.random()<probability:assigned[dest].append(t)
+   elif rng.random()<probability:
     assigned[rng.choice([x for x in e.R if x!=r])].append(t)
  return assigned
 
@@ -85,6 +93,7 @@ def advance(s,days):
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))
   w=s['week'];sw=s['week_in_season'];events=s['weeks'][-1]['events'];pending=s['daily_pending']
   rng=random.Random(s['seed']+104729*w+8000039*d)
+  unlimited=w>=s['unlimited_travel_start_week']
   home={r:[(p['id'],) for p in ps.values() if p['home']==r] for r in e.R}
   duos={r:[(p['id'],p['duo_id']) for p in ps.values() if p['home']==r and p['duo_id'] and p['id']<p['duo_id']] for r in e.R}
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
@@ -105,7 +114,7 @@ def advance(s,days):
   def active(kind):return [x for x in pending if x['kind']==kind]
   def ts_of(x):return [tuple(t) for t in x['entrants']]
   def open_cup(kind):
-   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng);fatigue=Counter()
+   duo=kind=='victory_duo_reload';rel='reload' in kind;src=duos if duo else home;assigned=assign(src,ps,rng,unlimited=unlimited);fatigue=Counter()
    caps=e.victory_caps(s) if w>=s.get('victory_v14_start',10**12) else e.CAPS
    for r in e.ORDER:
     ts=assigned[r]
@@ -125,7 +134,7 @@ def advance(s,days):
     # Independent random stream keeps the existing tournaments' random draws unchanged.
     crng=random.Random(s['seed']+1900019*w+8000039*d+size*997)
     if d==1:
-     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng);fatigue=Counter()
+     assigned=assign(cash_teams(kind,home,duos,ps,crng),ps,crng,unlimited=unlimited);fatigue=Counter()
      for r in e.ORDER:
       ts=assigned[r]
       if not ts:continue
@@ -194,7 +203,7 @@ def advance(s,days):
   if w>=s.get('extra_start_week',10**12):
    if sw in e.DIV_WEEKS:
     if d==3:
-     assigned=assign(duos,ps,rng,.15);fatigue=Counter()
+     assigned=assign(duos,ps,rng,.15,unlimited=unlimited);fatigue=Counter()
      for r in e.ORDER:
       groups={level:[] for level in range(1,dv.bottom(r)+1)}
       for t in assigned[r]:groups[max(ps[i]['regional_divisions'][r] for i in t)].append(t)
@@ -223,26 +232,45 @@ def advance(s,days):
        for i in t:fatigue[i]+=1
      for p in ps.values():p['division']=p['regional_divisions'][p['home']]
     if d==5:
+     fatigue=Counter()
      for x in active('division1'):
-      r=x['region'];q=x['rounds']['予選 累計'];f=e.simulate(rows_teams(q[:50]),ps,r,rng,6,50,e.FN,4)
+      r=x['region'];q=x['rounds']['予選 累計'];finalists=rows_teams(q[:50]);f=e.simulate(finalists,ps,r,rng,6,50,e.FN,4,fatigue=fatigue)
       record('division1',r,ts_of(x),q,f,dv.PRIZES[r],division_rules=2);pending.remove(x)
+      if unlimited:
+       for team in finalists:
+        for i in team:fatigue[i]+=1
    if sw in e.PRACTICE_WEEKS:
     if d==3:
      eligible={r:[t for t in duos[r] if all(ps[i]['regional_divisions'][r]==1 for i in t)] for r in e.R}
-     for r,ts in assign(eligible,ps,rng).items():
-      if ts:start('practice',r,ts,{'予選':e.simulate(ts,ps,r,rng,8,50,e.FN,2)})
+     assigned=assign(eligible,ps,rng,unlimited=unlimited);fatigue=Counter()
+     for r in (e.ORDER if unlimited else e.R):
+      ts=assigned[r]
+      if ts:
+       start('practice',r,ts,{'予選':e.simulate(ts,ps,r,rng,8,50,e.FN,2,fatigue=fatigue)})
+       if unlimited:
+        for team in ts:
+         for i in team:fatigue[i]+=1
     if d==4:
+     fatigue=Counter()
      for x in active('practice'):
-      r=x['region'];q=x['rounds']['予選'];f=e.simulate(rows_teams(q[:50]),ps,r,rng,6,50,e.PRACTICE_PTS,4)
+      r=x['region'];q=x['rounds']['予選'];finalists=rows_teams(q[:50]);f=e.simulate(finalists,ps,r,rng,6,50,e.PRACTICE_PTS,4,fatigue=fatigue)
       record('practice',r,ts_of(x),q,f,e.practice[r]);pending.remove(x)
+      if unlimited:
+       for team in finalists:
+        for i in team:fatigue[i]+=1
    if sw in e.PERF_WEEKS and d==6:
     trios={}
     for r in e.R:
      ids=[t[0] for t in home[r]];ids.sort(key=lambda i:e.rating(ps[i])+rng.uniform(-18,18),reverse=True)
      trios[r]=[tuple(ids[i:i+3]) for i in range(0,len(ids)-2,3)]
-    for r,ts in assign(trios,ps,rng).items():
-     q=e.simulate(ts,ps,r,rng,8,33,e.FN,2);f=e.simulate(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100')
+    assigned=assign(trios,ps,rng,unlimited=unlimited);fatigue=Counter()
+    for r in (e.ORDER if unlimited else e.R):
+     ts=assigned[r]
+     q=e.simulate(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue);f=e.simulate(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue)
      record('performance',r,ts,q,f,[])
+     if unlimited:
+      for team in ts:
+       for i in team:fatigue[i]+=1
   s['day_offset']=(d+1)%7
   if not s['day_offset']:assert not pending
  e.validate(s);ai.validate_careers(s);validate(s)
