@@ -102,10 +102,12 @@ def platform_choices(s,w,d,ps):
  home=Counter(p['home'] for p in ps.values());choices={};values={}
  for i,p in ps.items():
   r=p['home']
-  vals={'victory_br':platform_utility(p,'victory_br',300*math.ceil(home[r]/100),home[r])+rr.uniform(-.8,.8)}
+  vals={'victory_br':platform_utility(p,'victory_br',(300 if engine.final100_active(s,w,'victory_br') else 300*math.ceil(home[r]/100)),home[r])+rr.uniform(-.8,.8)}
   for k,v in active.items():
    if platform_eligible(p,k):
     pool=engine.platform_pool(k,r)
+    if engine.final100_active(s,w,k):
+     pool=300 if k=='console_victory' else 2*sum(engine.PLATFORM_PRIZES[k][r][:50])
     if v[4]:pool=min(pool,v[4]*v[3]*math.ceil(counts[r,k]/v[1]))
     vals[k]=platform_utility(p,k,pool,counts[r,k])+rr.uniform(-.8,.8)
   values[i]=vals

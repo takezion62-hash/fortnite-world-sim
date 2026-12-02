@@ -295,7 +295,8 @@ def date_patterns():
  **{k:[[v[6],'順位決定戦' if not v[2] else '予選・決勝']] for k,v in engine.PLATFORM_CUPS.items()},
  'reload_elite':[[1,'予選・決勝']], 'reload_world':[[6,'世界決勝']]
  }
-def event_dates(week,kind,division_start=1):
+def event_dates(week,kind,division_start=1,final100=False):
+ if kind=='unreal_cup' and final100:return [{'date':week_date(week,engine.PLATFORM_CUPS[kind][6]),'stage':'予選・決勝'}]
  key='division_legacy' if kind.startswith('division') and week<division_start else kind
  return [{'date':week_date(week,offset),'stage':stage} for offset,stage in date_patterns()[key]]
 
@@ -328,7 +329,11 @@ def calendar_rules(s):
  pools['division1']={r:sum(engine.dv.TEAM_PRIZES[r]) for r in REGIONS}
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
- return dict(weekly_cups_start_week=s['weekly_cups_start_week'],legacy_schedule=legacy_schedule,platform_start_week=s['platform_start_week'],platform_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.PLATFORM_SOURCES[k]) for k,v in engine.PLATFORM_CUPS.items()},elite_start_week=s['elite_start_week'],elite_quotas=engine.ELITE_QUOTAS,elite_slots=len(s['elite_slots']),elite_cups={'reload_elite':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_elite']},'reload_world':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_world']}},more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
+ new_caps['performance']={r:26 for r in REGIONS}
+ final100_pools={k:{r:(300 if k in ('victory_br','console_victory') else 300 if k=='victory_duo_br' else 600 if k=='victory_squad_br' else 2*sum(engine.PLATFORM_PRIZES[k][r][:50]) if k=='unreal_cup' else pools[k][r]) for r in REGIONS} for k in engine.FINAL_100}
+ # BR duo VC: 3 VR x $100 x 2; squad VC: 3 VR x $50 x 4.
+ final100_pools['victory_duo_br']={r:600 for r in REGIONS}
+ return dict(final100_start_week=s['final100_start_week'],final100_caps=engine.FINAL_100,final100_pools=final100_pools,weekly_cups_start_week=s['weekly_cups_start_week'],legacy_schedule=legacy_schedule,platform_start_week=s['platform_start_week'],platform_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.PLATFORM_SOURCES[k]) for k,v in engine.PLATFORM_CUPS.items()},elite_start_week=s['elite_start_week'],elite_quotas=engine.ELITE_QUOTAS,elite_slots=len(s['elite_slots']),elite_cups={'reload_elite':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_elite']},'reload_world':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_world']}},more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
 
 def travel_summary(s):
  # Count unique foreign regions in each completed/open tournament series for the latest simulated week.
@@ -353,7 +358,7 @@ def summary():
    pool,compact=cached[1:]
   else:
    pool=sum(e['pool'] for e in w['events'])
-   compact=[dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']) for e in w['events']]
+   compact=[dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start'],bool(e.get('final100_rules'))),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']) for e in w['events']]
    if w is not s['weeks'][-1]:_week_summary_cache[w['week']]=(w,pool,compact)
   old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old})
   events.extend(compact)
@@ -410,7 +415,7 @@ def event(id):
   for e in w['events']:
    if e['id']==id:
     def rows(rs):return [{k:v for k,v in x.items() if k!='matches'} for x in rs]
-    out={k:v for k,v in e.items() if k not in ('qualifier','results','stages','entrants')};out['rounds']={'決勝':rows(e['results'])};out['sessions']=event_dates(w['week'],e['kind'],state['division_v12_start'])
+    out={k:v for k,v in e.items() if k not in ('qualifier','results','stages','entrants')};out['rounds']={'決勝':rows(e['results'])};out['sessions']=event_dates(w['week'],e['kind'],state['division_v12_start'],bool(e.get('final100_rules')))
     if e['qualifier']:out['rounds']['予選']=rows(e['qualifier'])
     if 'stages' in e:
      for h in e['stages']['heats']:out['rounds']['Heat '+str(h['heat'])]=rows(h['results'])
@@ -444,7 +449,7 @@ def replay_race_rules(raw,round_name,segments,pending,team_count):
    meta['cutoff_label']='Heats進出圏'
   elif k in ('division1','practice'):cap=50
   elif k=='reload':cap=40
-  elif k=='performance':cap=26
+  elif k=='performance':cap=raw.get('qualifier_cap',26)
   elif k in engine.TEAM_CASH:cap=engine.TEAM_CASH[k][1]
   else:cap=raw.get('qualifier_cap',engine.CAPS.get(k,{}).get(r,team_count))
  else:cap=None
