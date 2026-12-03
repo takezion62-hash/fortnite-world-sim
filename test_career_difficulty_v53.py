@@ -49,5 +49,12 @@ v=service.summary(browser=True);assert v['career_mode']['difficulty']=='hardcore
 raw=service.dump();core=service.save_core();chunks=[service.save_week(i) for i in range(s['week'])]
 service.restore_begin(core)
 for blob in chunks:service.restore_week(blob)
-assert service.restore_finish(browser=True)==v and service.dump()==raw
+restored=service.restore_finish(browser=True)
+assert restored==v, ('Browser summary mismatch after restore', [k for k in v if restored.get(k)!=v[k]])
+# Chunk restore appends the weeks key after core keys; JSON object key order is
+# not semantic. Compare every field, including all match rows and player histories.
+before=json.loads(raw);after=json.loads(service.dump())
+assert before==after, ('Save content mismatch after restore', [k for k in set(before)|set(after) if before.get(k)!=after.get(k)])
+assert service.save_core()==core
+assert all(service.save_week(i)==blob for i,blob in enumerate(chunks))
 print('FIVE DIFFICULTIES LEGACY NORMAL HARDCORE GROWTH BROWSER SAVE PASS',p['abilities'])
