@@ -117,6 +117,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify weekly recurring cup schedule, saves and results
         run: python3 test_weekly_cups.py
+      - name: Verify five career difficulties, hardcore growth floor and legacy saves
+        run: |
+          python3 test_career_difficulty_v53.py
+          node test_career_difficulty_v53.js
       - name: Verify optional user career, training, participation and save compatibility
         run: |
           python3 test_career_v50.py

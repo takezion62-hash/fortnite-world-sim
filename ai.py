@@ -40,11 +40,12 @@ def tick(s,w,autonomous_mode=False):
   old=rating(p);a=p['abilities'];focus='recovery' if c['fatigue']>28 else (c['autonomy']['focus'] if autonomous_mode else min(SKILLS,key=lambda k:a[k]+rng.uniform(-5,5)));c['focus']=focus
   if focus=='recovery':c['fatigue']=max(0,c['fatigue']-19)
   else:c['fatigue']=min(100,c['fatigue']+4)
+  floor=career_mode.ability_floor(s,p) if p['id']==career_mode.PLAYER_ID else 40
   for k in SKILLS:
    gain=(.035+.10*c['work_ethic']+.003*(p['potential']-a[k]))*(1-c['fatigue']/140)
    if k==focus:gain+=.16
    if focus=='recovery':gain*=.25
-   a[k]=round(clamp(a[k]+gain+rng.gauss(0,.18),40,99),2)
+   a[k]=round(clamp(a[k]+gain+rng.gauss(0,.18),floor,99),2)
   p['form']=round(clamp(p['form']*.55+rng.gauss(0,2.8)+(c['morale']-70)*.035-c['fatigue']*.045,-8,8),2)
   p['travel_tendency']=round(clamp(c['base_travel']*(.7+.6*c['ambition'])*(1-c['fatigue']/110)*(1.2-.4*c['recent_performance']),.01,.8),3)
   c['rating_history'].append(round(rating(p),3))

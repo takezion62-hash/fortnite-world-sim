@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm');
+const html=fs.readFileSync('index.html','utf8'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(script);
+const defs=script.slice(script.indexOf('const careerDifficultyLabels='),script.indexOf('function renderCareer(){'));
+const ctx={skillLabels:{fighting:'対面',rotation:'進行',endgame:'終盤',consistency:'安定',adaptability:'適応'},data:{career_difficulties:{easy:{base:78,best:86,balanced:80},normal:{base:62,best:70,balanced:64},hard:{base:50,best:58,balanced:52},expert:{base:40,best:48,balanced:42},hardcore:{base:30,best:38,balanced:32}},career_specialty_focus:{fighter:'fighting',rotation:'rotation',balanced:'adaptability'}},esc:String};
+vm.createContext(ctx);vm.runInContext(defs,ctx);
+const result=vm.runInContext("JSON.stringify(careerInitialValues('hardcore','fighter'))",ctx);
+assert.deepEqual(JSON.parse(result),{fighting:38,rotation:30,endgame:30,consistency:30,adaptability:30});
+assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(careerInitialValues('easy','balanced'))",ctx)),{fighting:80,rotation:80,endgame:80,consistency:80,adaptability:80});
+assert(html.includes('id="careerDifficulty"'));assert(html.includes("difficulty:$('careerDifficulty').value"));
+console.log('DIFFICULTY PREVIEW AND CREATE PAYLOAD PASS');
