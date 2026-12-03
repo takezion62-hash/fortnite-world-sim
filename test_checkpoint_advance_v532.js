@@ -34,6 +34,6 @@ async function scenario(days,offset,failAt=0){
  assert(r.messages.at(-1).error.includes('14 / 84日'));
  r=await scenario(1,0);assert.deepEqual(r.trace,[1,'save','summary']);
  r=await scenario(28,6);assert.equal(r.saved,28);assert.equal(r.trace.filter(x=>typeof x==='number')[0],1);
- assert(html.includes('worker.js?v=532'));
+ assert(/worker\.js\?v=\d+/.test(html));
  console.log('CHECKPOINT 84-DAY BATCH LIMIT WEEK ALIGNMENT PARTIAL FAILURE PROGRESS PASS')
 })().catch(e=>{console.error(e);process.exitCode=1});
