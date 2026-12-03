@@ -88,7 +88,10 @@ def update(s,w,ps):
     lead=pool.pop();members=[lead]
     while len(members)<size:
      start=max(0,len(pool)-16)
-     chosen=max(range(start,len(pool)),key=lambda j:-abs(ratings[lead]-ratings[pool[j]])*.65+(4 if ps[pool[j]]['career']['role'] not in {ps[i]['career']['role'] for i in members} else 0)-(18 if any(ps[i].get('duo_id')==pool[j] for i in members) else 0)+rng.uniform(-8,8))
+     candidates=range(start,len(pool))
+     if lead==career_mode.PLAYER_ID:
+      candidates=sorted(range(len(pool)),key=lambda j:(abs(ratings[lead]-ratings[pool[j]]),pool[j]))[:16]
+     chosen=max(candidates,key=lambda j:-abs(ratings[lead]-ratings[pool[j]])*.65+(4 if ps[pool[j]]['career']['role'] not in {ps[i]['career']['role'] for i in members} else 0)-(18 if any(ps[i].get('duo_id')==pool[j] for i in members) else 0)+rng.uniform(-8,8))
      members.append(pool.pop(chosen))
     members.sort();spread=max(ratings[i] for i in members)-min(ratings[i] for i in members)
     chem=round(max(45,min(98,83-.45*spread+3*(len({ps[i]['career']['role'] for i in members})>1)+rng.gauss(0,4))),2)

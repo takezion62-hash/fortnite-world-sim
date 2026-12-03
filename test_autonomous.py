@@ -14,7 +14,7 @@ autonomous.daily({},1,1,ps,[],[])
 assert p['career']['autonomy']['history'][-1]['action']=='training'
 assert sum(p['abilities'].values())>=sum(old.values())
 service.initial();v=service.advance_days(7)
-assert sum(v['autonomy_actions'].values())==14000
+assert sum(v['autonomy_actions'].values())==15400
 assert all(p['career']['autonomy']['days']==7 for p in service.state['players'])
 assert any(p['career']['autonomy']['regions'] for p in service.state['players'])
 saved=service.dump();service.load(saved);assert service.dump()==saved

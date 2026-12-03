@@ -2,7 +2,7 @@ import service,engine,daily_engine,copy,json,time
 v=service.initial()
 slim=service.browser_view(v)
 assert set(slim['roster'][0])==set(service.BROWSER_PLAYER_FIELDS)
-assert len(slim['roster'])==14000
+assert len(slim['roster'])==15400
 assert all(all(p[k]==q[k] for k in service.BROWSER_PLAYER_FIELDS) for p,q in zip(v['roster'],slim['roster']))
 assert len(json.dumps(slim,ensure_ascii=False))<len(json.dumps(v,ensure_ascii=False))
 assert service.detail(v['roster'][0]['id'])['weekly']==[]

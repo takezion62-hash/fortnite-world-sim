@@ -4,7 +4,7 @@ service.advance_days(2);s=service.state
 old_players=copy.deepcopy(s['players']);old_weeks=copy.deepcopy(s['weeks']);pending=copy.deepcopy(s['daily_pending'])
 v=service.career_command('career_create',{'name':'Rose test','home':'ASIA','specialty':'fighter','platform':'PC'})
 s=service.state
-assert s['roster_size']==14001 and s['players'][:-1]==old_players and s['weeks']==old_weeks and s['daily_pending']==pending
+assert s['roster_size']==15401 and s['players'][:-1]==old_players and s['weeks']==old_weeks and s['daily_pending']==pending
 p=s['players'][-1];assert p['id']==cm.PLAYER_ID and p['joined_week']==2 and p['total']==0 and p['division']==3
 assert v['career_mode']['active'] is False and v['career_mode']['rating']<70
 try:service.career_command('career_create',{'name':'second','home':'EU','specialty':'solo','platform':'PC'})
