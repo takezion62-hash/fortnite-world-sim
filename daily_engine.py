@@ -15,6 +15,8 @@ def prepare(s):
  editorial.prepare(s)
  autonomous.prepare(s)
  format_teams.prepare(s)
+ s.setdefault('prize_boost_start_week',s['week']+1)
+ s['rules']['prize_boost_v40']={'first_week':s['prize_boost_start_week'],'cash_kinds':sorted(e.BOOST_CASH),'cash_multiplier':1.5,'rounding':'nearest whole USD, half up','squad_vr_each':100,'notes':'Game-only future prize increase; no retroactive payout changes.'}
  s.setdefault('final100_start_week',s['week']+1)
  s['rules']['final100_v38']={'first_week':s['final100_start_week'],'caps':e.FINAL_100,'notes':'Solo Cash 100; Performance 33 trios. Victory, Unreal, Reload, Mobile unchanged. Historical events and prize rules preserved.'}
  s.setdefault('tactics_start_week',s['week']+1)
@@ -162,9 +164,10 @@ def advance(s,days,previous=None):
    for p in ps.values():
     if p['duo_id'] and p['id']<p['duo_id'] and p.get('joined_week',1)<=w and ps[p['duo_id']].get('joined_week',1)<=w:duos[p['home']].append((p['id'],p['duo_id']))
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
-   n=len(entrants[0]);paid=0
+   n=len(entrants[0]);paid=0;boosted=e.boost_active(s,w,kind)
+   if boosted:meta['prize_boost_rules']=1
    for x in fin:
-    money=e.event_money(kind,x,prizes or []);x['prize_each']=money;x['team_prize']=money*n;paid+=money*n
+    money=e.event_money(kind,x,prizes or [],boosted);x['prize_each']=money;x['team_prize']=money*n;paid+=money*n
     for i in x['players']:
      p=ps[i];p['total']+=money;p['weekly'][-1]+=money;p['vr']+=x['vr'];p['wins']+=int(x['rank']==1 and not kind.startswith('victory'))
      p['by_event'][kind]=p['by_event'].get(kind,0)+money;p['by_region'][r]=p['by_region'].get(r,0)+money
