@@ -292,6 +292,13 @@ def run_extras(s,w,sw,ps,duos,home,record,events):
 # v1.4: proportional qualification capacity, with historical event-specific limits.
 VICTORY_LOBBIES={'victory_br':100,'victory_reload':40,'victory_duo_reload':20}
 VICTORY_PERCENT={'victory_br':65,'victory_reload':60,'victory_duo_reload':60}
+# V3.8: change only the standard ranking final and Performance Evaluation.
+# Victory, Unreal, Reload and Mobile formats remain untouched.
+FINAL_100={'cash':100,'performance':33}
+def final100_active(s,w,kind):
+ return kind in FINAL_100 and w>=s.get('final100_start_week',10**12)
+def final100_cap(s,w,kind,legacy):
+ return FINAL_100[kind] if final100_active(s,w,kind) else legacy
 def victory_caps(s,week=None):
  counts=Counter(p['home'] for p in s['players'] if week is None or p.get('joined_week',1)<=week)
  out={k:dict(v) for k,v in CAPS.items()}
@@ -398,7 +405,7 @@ def validate(s,previous=None,repair_aggregates=False):
     validate_major(e)
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
-    limit={'reload':40,'practice':50,'performance':26,'division1':50}.get(kind) if kind in ('reload','practice','performance','division1') else (e['qualifier_cap'] if 'qualifier_cap' in e else CAPS[kind][r]);assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+    limit=e.get('qualifier_cap',{'reload':40,'practice':50,'performance':26,'division1':50}.get(kind,CAPS.get(kind,{}).get(r,len(ent))));assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
@@ -410,6 +417,11 @@ def validate(s,previous=None,repair_aggregates=False):
      elif ps[i]['home']!=r:away[i]+=money
    assert payout==e['pool']
    for row in tactics.event_rows(e):tactics.check_row(row)
+   if e.get('final100_rules'):
+    assert e['final100_rules']==1 and final100_active(s,w['week'],kind)
+    assert e['qualifier_cap']==FINAL_100[kind] and e['final_lobby_size']==FINAL_100[kind]
+    assert len(e['results'])==min(len(ent),FINAL_100[kind]) and len(e['qualifier'])==len(ent)
+    assert all(m[1]==1 for x in e['results'] for m in x['matches'])
    if kind in VICTORY_LOBBIES and e.get('victory_rules'):
     cap=VICTORY_LOBBIES[kind];limit=e['qualifier_cap'];assert e['victory_rules']==2 and isinstance(limit,int) and limit>=CAPS[kind][r] and limit%cap==0 and e['final_lobby_size']==cap
     assert len(e['results'])==min(limit,len(ent)) and all(len(x['matches'])==3 for x in e['results'])
@@ -439,7 +451,7 @@ def validate(s,previous=None,repair_aggregates=False):
     assert scheduled(s,w['week'],kind,schedule) and len(e['results'])==min(limit,len(ent))
     assert len(e['qualifier'])==len(ent) and all(len(x['matches'])==10 for x in e['qualifier']) and all(len(x['matches'])==6 for x in e['results'])
     assert payout==size*sum(TEAM_CASH_PRIZES[kind][r][:len(e['results'])])
-   if kind=='performance':assert len(e['results'])==26 and payout==4800 and sum(x['vr'] for x in e['results'])==4
+   if kind=='performance':assert len(e['results'])==(min(33,len(ent)) if e.get('final100_rules') else 26) and payout==4800 and sum(x['vr'] for x in e['results'])==4
    if kind.startswith('division') and e.get('division_rules'):dv.validate_event(e,ps)
    elif kind.startswith('division'):
     assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0

@@ -17,9 +17,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Verify near-100-player finals and unchanged Victory/Unreal rules
+        run: python3 test_final100_v38.py
       - name: Verify independent format teams and migration
         run: python3 test_format_teams_v37.py
       - name: Verify save generations, atomic verification and archive compatibility

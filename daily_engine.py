@@ -15,6 +15,8 @@ def prepare(s):
  editorial.prepare(s)
  autonomous.prepare(s)
  format_teams.prepare(s)
+ s.setdefault('final100_start_week',s['week']+1)
+ s['rules']['final100_v38']={'first_week':s['final100_start_week'],'caps':e.FINAL_100,'notes':'Solo Cash 100; Performance 33 trios. Victory, Unreal, Reload, Mobile unchanged. Historical events and prize rules preserved.'}
  s.setdefault('tactics_start_week',s['week']+1)
  s['rules']['match_tactics']='Per-match strategy based on simulated style, abilities, energy, score gap and format; no changes to points/prizes; historical results unchanged'
  s.setdefault('team_cash_start_week',s['week']+1)
@@ -149,6 +151,10 @@ def advance(s,days,previous=None):
    return e.simulate(*args,tactical=tactical,**kwargs)
   def source(kind,fallback):return rosters.get(format_teams.EVENT_SLOT.get(kind),fallback)
   def slot(kind):return format_teams.EVENT_SLOT.get(kind)
+  def final_cap(kind,legacy):return e.final100_cap(s,w,kind,legacy)
+  def final_meta(kind,meta):
+   if e.final100_active(s,w,kind):meta.update(final100_rules=1,qualifier_cap=e.FINAL_100[kind],final_lobby_size=e.FINAL_100[kind])
+   return meta
   def knock(*args,**kwargs):return e.knockout(*args,tactical=tactical,**kwargs)
   def prior(rows):return {tuple(x['players']):x for x in rows} if tactical else None
   if duos is None:
@@ -179,10 +185,10 @@ def advance(s,days,previous=None):
     ts=assigned[r]
     if not ts:continue
     cap=20 if duo else 40 if rel else 100;table=e.RE if rel else e.BR
-    q=sim(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue,target=caps[kind][r],slot=slot(kind))
-    limit=caps[kind][r];f=sim(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue,slot=slot(kind))
+    limit=final_cap(kind,caps[kind][r]);q=sim(ts,ps,r,rng,10 if kind=='cash' else 8,cap,table,2,fatigue=fatigue,target=limit,slot=slot(kind))
+    f=sim(rows_teams(q[:limit]),ps,r,rng,10 if kind=='cash' else 3,cap,table,3,mode='points' if kind=='cash' else 'vr',fatigue=fatigue,slot=slot(kind))
     meta=dict(victory_rules=2,qualifier_cap=limit,final_lobby_size=cap) if kind in e.VICTORY_LOBBIES and w>=s.get('victory_v14_start',10**12) else {}
-    record(kind,r,ts,q,f,e.cash[r] if kind=='cash' else None,**meta)
+    record(kind,r,ts,q,f,e.cash[r] if kind=='cash' else None,**final_meta(kind,meta))
     for t in ts:
      for i in t:fatigue[i]+=1
   for kind,offset in (('victory_br',0),('victory_reload',1),('victory_duo_reload',1),('cash',2)):
@@ -328,8 +334,8 @@ def advance(s,days,previous=None):
     for r in (e.ORDER if unlimited else e.R):
      ts=assigned[r]
      if not ts:continue
-     q=sim(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue,target=26,slot='br_trio');f=sim(rows_teams(q[:26]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue,slot='br_trio')
-     record('performance',r,ts,q,f,[])
+     limit=final_cap('performance',26);q=sim(ts,ps,r,rng,8,33,e.FN,2,fatigue=fatigue,target=limit,slot='br_trio');f=sim(rows_teams(q[:limit]),ps,r,rng,4,33,e.FN,0,mode='vr100',fatigue=fatigue,slot='br_trio')
+     record('performance',r,ts,q,f,[],**final_meta('performance',{}))
      if unlimited:
       for team in ts:
        for i in team:fatigue[i]+=1
