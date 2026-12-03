@@ -16,6 +16,8 @@ const weekKey=(id,i)=>'v20-week-'+id+'-'+i;
 let loadedHead=null,loadedManifest=null;
 function reqResult(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function sameHead(a,b){return (a?.revision||null)===(b?.revision||null)}
+function manifestRef(m){return m?{revision:m.revision,count:m.count,weekKeys:m.weekKeys}:null}
+function sameManifest(a,b){if(!a||!b||a.core!==b.core)return false;const {core:ac,...ar}=a,{core:bc,...br}=b;return JSON.stringify(ar)===JSON.stringify(br)}
 function validManifest(m,id){return m&&m.version===20&&m.revision===id&&Number.isInteger(m.count)&&m.count>=0&&typeof m.core==='string'&&Array.isArray(m.weekKeys)&&m.weekKeys.length===m.count&&new Set(m.weekKeys).size===m.count&&m.weekKeys.every(k=>typeof k==='string'&&k.startsWith('v20-week-'))}
 async function listGenerations(){const list=await read(CATALOG);return Array.isArray(list)?list:[]}
 async function autosave(progress=()=>{}){
@@ -25,7 +27,7 @@ async function autosave(progress=()=>{}){
  const revision=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
  const previous=loadedManifest;
  // Reuse only immutable earlier weeks from a validated V20 generation.
- const first=previous?Math.max(0,Math.min(savedCount-1,savedCompleted,n)):0;
+ const first=previous?Math.max(0,Math.min(savedCount,savedCompleted,n)):0;
  const weekKeys=previous?previous.weekKeys.slice(0,first):[],chunks=[];
  progress('セーブ本体を圧縮中…');
  const core=py.runPython('service.save_core()');
@@ -48,12 +50,12 @@ async function autosave(progress=()=>{}){
    }
    const oldList=await reqResult(st.get(CATALOG))||[];
    const oldManifests=[];
-   for(const e of oldList){const m=await reqResult(st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(m)}
+   for(const e of oldList){const m=await reqResult(st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(manifestRef(m))}
    for(const [key,blob] of chunks)await reqResult(st.put(blob,key));
    await reqResult(st.put(next,manifestKey(revision)));
    progress('保存直後の照合中…');
    const stored=await reqResult(st.get(manifestKey(revision)));
-   if(!validManifest(stored,revision)||JSON.stringify(stored)!==JSON.stringify(next))throw Error('セーブ本体の照合に失敗');
+   if(!validManifest(stored,revision)||!sameManifest(stored,next))throw Error('セーブ本体の照合に失敗');
    for(const [key,blob] of chunks)if(await reqResult(st.get(key))!==blob)throw Error('週データの照合に失敗');
    for(const key of weekKeys.slice(0,first)){const k=await reqResult(st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
    const keep=[entry,...oldList.filter(e=>e.revision!==revision)].slice(0,KEEP);
@@ -63,7 +65,7 @@ async function autosave(progress=()=>{}){
    await reqResult(st.put(keep,CATALOG));await reqResult(st.put({revision},HEAD));
   }catch(e){fail(e)}})();
  });
- loadedHead={revision};loadedManifest=next;loadedMeta=null;savedCount=n;savedCompleted=completed;return {verified:true,revision}
+ loadedHead={revision};loadedManifest=manifestRef(next);loadedMeta=null;savedCount=n;savedCompleted=completed;return {verified:true,revision}
 }
 // One transaction for core and referenced weeks. Explicit restore may choose an older generation.
 async function readSnapshot(progress=()=>{},selected=null){
@@ -95,16 +97,16 @@ async function readSnapshot(progress=()=>{},selected=null){
 }
 function markLoaded(snapshot,forceRewrite=false){
  loadedHead=snapshot.head;loadedMeta=snapshot.meta?.version===19?snapshot.meta:null;
- loadedManifest=forceRewrite?null:snapshot.manifest;
+ loadedManifest=forceRewrite?null:manifestRef(snapshot.manifest);
  savedCount=loadedManifest?.count||0;savedCompleted=Math.max(0,savedCount-1);
  initialized=true;
 }
 async function restore(progress,selected=null){
  const snapshot=await readSnapshot(progress,selected);const {meta,legacy}=snapshot;let result;
  progress('保存内容と大会記録を照合中…');
- if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_finish()),ensure_ascii=False)');
- else if(legacy){input(legacy);result=py.runPython('json.dumps(service.browser_view(service.load(save_blob)),ensure_ascii=False)')}
- else result=py.runPython('json.dumps(service.browser_view(service.initial()),ensure_ascii=False)');
+ if(meta)result=py.runPython('json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
+ else if(legacy){input(legacy);result=py.runPython('json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}
+ else result=py.runPython('json.dumps(service.initial(browser=True),ensure_ascii=False)');
  markLoaded(snapshot,Boolean(selected));return JSON.parse(result)
 }
 async function recover(op,progress){
@@ -130,6 +132,14 @@ async function handle(m){try{
  else if(m.op==='generations')result=await listGenerations();
  else if(m.op==='restore_generation'){if(typeof m.arg!=='string'||!(await listGenerations()).some(x=>x.revision===m.arg))throw Error('世代が見つかりません');result=await restore(progress,m.arg);await autosave(progress)}
  else if(m.op==='autosave'){if(!initialized)throw Error('セーブ未読込');result=await autosave(progress)}
+ else if(m.op==='advance_days'){
+  if(!initialized)throw Error('セーブ未読込');if(!Number.isInteger(m.arg)||m.arg<1||m.arg>84)throw Error('進行日数が不正');
+  try{
+   progress('大会・選手AIを処理中…');py.runPython('service.advance_days_browser('+m.arg+')');
+   await autosave(progress);progress('保存完了・表示データを準備中…');
+   result=JSON.parse(py.runPython('json.dumps(service.summary(browser=True),ensure_ascii=False)'));
+  }catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('進行を中断しました。保存済み世代から再開してください: '+String(e))}
+ }
  else {
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0;loadedManifest=null}
  if(!initialized&&!['reset','import'].includes(m.op))throw Error('セーブ未読込');

@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Verify memory-efficient browser progression and save ordering
+        run: |
+          python3 test_browser_memory_v381.py
+          node test_browser_memory_v381.js
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
       - name: Verify independent format teams and migration

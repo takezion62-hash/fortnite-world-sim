@@ -1,4 +1,4 @@
-import json, copy, collections, gzip, base64
+import json, copy, collections, gzip, base64, io, gc
 import engine, ai
 import daily_engine
 import autonomous
@@ -200,16 +200,41 @@ def apply_real_org_names(s):
  s['rules']['organization_labels']='Real esports organization names used in fictional regional recruitment slots; historical participation does not imply current Fortnite operations, affiliation, endorsement, or actual salary. Existing organization IDs and contracts preserved; historical display names relabeled.'
  return s
 
-def load(data):
+def load(data,browser=False):
  global state
  s=json.loads(data) if isinstance(data,str) else data
  assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s;_week_summary_cache.clear()
- return summary()
-def initial():return load(Path('initial.json').read_text(encoding='utf-8'))
+ return summary(browser=browser)
+def initial(browser=False):return load(Path('initial.json').read_text(encoding='utf-8'),browser=browser)
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
 # Chunked lossless autosaves. Encode just one week at a time to bound peak memory.
 def pack(obj):
- return base64.b64encode(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8'),compresslevel=1,mtime=0)).decode('ascii')
+ # Write bounded JSON batches directly to gzip. Avoid full-size JSON str + UTF-8 copies.
+ out=io.BytesIO()
+ with gzip.GzipFile(fileobj=out,mode='wb',compresslevel=1,mtime=0) as stream:
+  def encode(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+  def write(value):
+   if isinstance(value,dict):
+    stream.write(b'{')
+    for index,(key,item) in enumerate(value.items()):
+     if index:stream.write(b',')
+     stream.write(encode(key if isinstance(key,str) else str(key)));stream.write(b':');write(item)
+    stream.write(b'}')
+   elif isinstance(value,list):
+    stream.write(b'[')
+    # Event records can contain huge arrays even when the enclosing list is short.
+    if any(isinstance(item,dict) and ('entrants' in item or 'results' in item or 'rounds' in item or 'events' in item) for item in value):
+     for index,item in enumerate(value):
+      if index:stream.write(b',')
+      write(item)
+    else:
+     for offset in range(0,len(value),64):
+      if offset:stream.write(b',')
+      stream.write(encode(value[offset:offset+64])[1:-1])
+    stream.write(b']')
+   else:stream.write(encode(value))
+  write(obj)
+ return base64.b64encode(out.getbuffer()).decode('ascii')
 def unpack(blob):return json.loads(gzip.decompress(base64.b64decode(blob)))
 def save_info():
  return dict(week=state['week'],day_offset=state.get('day_offset',0),total=sum(p['total'] for p in state['players']),event_count=sum(len(w['events']) for w in state['weeks']))
@@ -219,9 +244,9 @@ def restore_begin(blob):
  global restoring
  restoring=unpack(blob);restoring['weeks']=[]
 def restore_week(blob):restoring['weeks'].append(unpack(blob))
-def restore_finish():
+def restore_finish(browser=False):
  global restoring
- try:return load(restoring)
+ try:return load(restoring,browser=browser)
  finally:restoring=None
 
 def decode_recovery_archive(archive):
@@ -343,8 +368,8 @@ def travel_summary(s):
     if homes[i]!=e['region']:regions[kind,i].add(e['region'])
  return dict(multi_region_players=len({i for (k,i),rs in regions.items() if len(rs)>=2}),max_foreign_regions=max(map(len,regions.values()),default=0))
 
-def summary():
- s=state;ps=s['players'];r=sorted((player(p) for p in ps),key=lambda p:(-p['total'],p['id']));names={p['id']:p['name'] for p in ps};weeks=[];old=0;region={k:0 for k in REGIONS};types=collections.Counter();events=[]
+def summary(browser=False):
+ s=state;ps=s['players'];r=sorted(((browser_player(p) if browser else player(p)) for p in ps),key=lambda p:(-p['total'],p['id']));names={p['id']:p['name'] for p in ps};weeks=[];old=0;region={k:0 for k in REGIONS};types=collections.Counter();events=[]
  for p in ps:region[p['home']]+=p['total'];types.update(p['by_event'])
  for w in s['weeks']:
   # Completed older weeks are shared by identity across transactional advances.
@@ -367,6 +392,8 @@ def summary():
 # Browser overview requires only the fields used by ranking, teams and name lookup.
 # Detailed player endpoint, Python API and exported saves retain all fields.
 BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
+def browser_player(p):
+ c=p['career'];return dict(id=p['id'],name=p['name'],home=p['home'],total=p['total'],overseas=p['overseas'],lan=p['lan'],last=p['weekly'][-1] if p['weekly'] else 0,rating=round(ai.rating(p),2),org=c['org'],salary=c['salary'])
 def browser_view(result):
  if not isinstance(result,dict) or 'roster' not in result:return result
  return dict(result,roster=[{k:p[k] for k in BROWSER_PLAYER_FIELDS} for p in result['roster']])
@@ -520,6 +547,22 @@ def advance_days(n):
   last=state['weeks'][-1]
   candidate['weeks'][-1]=dict(last,events=list(last['events']))
  daily_engine.advance(candidate,n,previous=state);state=candidate;return summary()
+def discard_browser_state():
+ global state
+ state=None;_week_summary_cache.clear();gc.collect()
+def advance_days_browser(n):
+ # Browser transaction boundary is the verified IndexedDB generation, not a second giant RAM copy.
+ # Keep only the aggregate audit baseline; on any failure discard the uncommitted state.
+ assert isinstance(n,int) and 1<=n<=84 and state is not None
+ fields=('id','total','overseas','lan','vr','wins','events_played')
+ previous={'week':state['week'],'weeks':list(state['weeks']),'players':[dict({k:p[k] for k in fields},weekly=list(p['weekly']),by_event=dict(p['by_event']),by_region=dict(p['by_region'])) for p in state['players']]}
+ if previous['weeks']:
+  last=previous['weeks'][-1];previous['weeks'][-1]=dict(last,events=list(last['events']))
+ try:daily_engine.advance(state,n,previous=previous)
+ except Exception:
+  discard_browser_state();raise
+ finally:del previous
+ gc.collect()
 def advance(n):
  global state
  assert isinstance(n,int) and 1<=n<=12
