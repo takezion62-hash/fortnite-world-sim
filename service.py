@@ -4,6 +4,7 @@ import daily_engine
 import autonomous
 import tactics
 import format_teams
+import career_mode
 from pathlib import Path
 state=None
 _week_summary_cache={}
@@ -203,7 +204,7 @@ def apply_real_org_names(s):
 def load(data,browser=False):
  global state
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);state=s;_week_summary_cache.clear()
+ assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
  return summary(browser=browser)
 def initial(browser=False):return load(Path('initial.json').read_text(encoding='utf-8'),browser=browser)
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
@@ -393,7 +394,7 @@ def summary(browser=False):
  d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
  tactic_totals=collections.Counter()
  for p in ps:tactic_totals.update(p['career'].get('match_tactics',{}))
- return dict(calendar=calendar_rules(s),specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+ return dict(calendar=calendar_rules(s),career_mode=career_mode.summary(s,r),specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 # Browser overview requires only the fields used by ranking, teams and name lookup.
 # Detailed player endpoint, Python API and exported saves retain all fields.
 BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
@@ -572,7 +573,14 @@ def advance(n):
  global state
  assert isinstance(n,int) and 1<=n<=12
  return advance_days(n*7)
+def career_command(op,arg,browser=False):
+ if op=='career_create':career_mode.create(state,arg)
+ elif op=='career_plan':career_mode.set_plan(state,arg)
+ else:raise ValueError('unknown career operation')
+ career_mode.validate(state)
+ return None if browser else summary()
 def dispatch(op,arg=None):
+ if op in ('career_create','career_plan'):return career_command(op,arg)
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)

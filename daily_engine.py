@@ -8,6 +8,7 @@ import editorial
 import autonomous
 import tactics
 import format_teams
+import career_mode
 
 def prepare(s):
  s.setdefault('day_offset',0)
@@ -117,6 +118,7 @@ def validate(s):
   assert x['entrants'] and all(i in valid_ids for t in x['entrants'] for i in t)
   assert x.get('rounds') and isinstance(x['rounds'],dict)
  format_teams.validate(s)
+ career_mode.validate(s)
  return True
 
 def advance(s,days,previous=None):

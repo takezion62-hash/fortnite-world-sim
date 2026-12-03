@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Verify optional user career, training, participation and save compatibility
+        run: |
+          python3 test_career_v50.py
+          node test_career_v50.js
       - name: Verify versioned prize boosts and historical prize preservation
         run: python3 test_prize_boost_v40.py
       - name: Verify player specializations, distinct behavior and legacy saves
