@@ -7,5 +7,5 @@ vm.createContext(ctx);vm.runInContext(defs,ctx);
 const result=vm.runInContext("JSON.stringify(careerInitialValues('hardcore','fighter'))",ctx);
 assert.deepEqual(JSON.parse(result),{fighting:38,rotation:30,endgame:30,consistency:30,adaptability:30});
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(careerInitialValues('easy','balanced'))",ctx)),{fighting:80,rotation:80,endgame:80,consistency:80,adaptability:80});
-assert(html.includes('id="careerDifficulty"'));assert(html.includes("difficulty:$('careerDifficulty').value"));
+assert(html.includes('id="careerDifficulty"'));assert(html.includes('id="careerAbilityMode"'));assert(html.includes('deleteCareer()'));assert(vm.runInContext("careerInitialPreview('hardcore','fighter','random')",ctx).includes('33～43'));assert(html.includes("difficulty:$('careerDifficulty').value"));
 console.log('DIFFICULTY PREVIEW AND CREATE PAYLOAD PASS');

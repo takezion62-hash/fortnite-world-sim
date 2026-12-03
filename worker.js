@@ -132,7 +132,7 @@ async function handle(m){try{
  else if(m.op==='generations')result=await listGenerations();
  else if(m.op==='restore_generation'){if(typeof m.arg!=='string'||!(await listGenerations()).some(x=>x.revision===m.arg))throw Error('世代が見つかりません');result=await restore(progress,m.arg);await autosave(progress)}
  else if(m.op==='autosave'){if(!initialized)throw Error('セーブ未読込');result=await autosave(progress)}
- else if(['career_create','career_plan'].includes(m.op)){
+ else if(['career_create','career_plan','career_delete'].includes(m.op)){
   if(!initialized)throw Error('セーブ未読込');
   py.globals.set('request_json',JSON.stringify({op:m.op,arg:m.arg??null}));
   // Both career commands validate their input before mutation; persist before returning UI state.

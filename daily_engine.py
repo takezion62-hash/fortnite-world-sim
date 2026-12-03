@@ -127,7 +127,7 @@ def advance(s,days,previous=None):
  def eligible_home(w):
   out={r:[] for r in e.R}
   for p in ps.values():
-   if p.get('joined_week',1)<=w:out[p['home']].append((p['id'],))
+   if career_mode.eligible(p,w):out[p['home']].append((p['id'],))
   return out
  home=eligible_home(s['week']);duos=None;expanded_caps=e.victory_caps(s,week=s['week'])
  rosters,chemistry=format_teams.context(s,ps,s['week'])
@@ -136,6 +136,7 @@ def advance(s,days,previous=None):
   if d==0:
    w=s['week']+1;sw=(w-1)%12+1;season=(w-1)//12+1
    if sw==1:s['world_slots']=[];s['elite_slots']=[]
+   career_mode.defer_locked_retirements(s,w,ps)
    autonomous_mode=w>=s['autonomy_start_week']
    if autonomous_mode:autonomous.plan(s,w,ps)
    ai.tick(s,w,autonomous_mode=autonomous_mode);duos=None
@@ -164,7 +165,7 @@ def advance(s,days,previous=None):
   if duos is None:
    duos={r:[] for r in e.R}
    for p in ps.values():
-    if p['duo_id'] and p['id']<p['duo_id'] and p.get('joined_week',1)<=w and ps[p['duo_id']].get('joined_week',1)<=w:duos[p['home']].append((p['id'],p['duo_id']))
+    if p['duo_id'] and p['id']<p['duo_id'] and career_mode.eligible(p,w) and career_mode.eligible(ps[p['duo_id']],w):duos[p['home']].append((p['id'],p['duo_id']))
   def record(kind,r,entrants,qual,fin,prizes=None,**meta):
    n=len(entrants[0]);paid=0;boosted=e.boost_active(s,w,kind)
    if boosted:meta['prize_boost_rules']=1

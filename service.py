@@ -412,7 +412,7 @@ def detail(id):
    elif any(id in t for t in e['entrants']):hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
    if len(hist)>=200:break
   if len(hist)>=200:break
- return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
+ return dict(**player(p),retire_week=p.get('retire_week'),retired=career_mode.retired(p,state['week']),career_difficulty=p.get('career_difficulty'),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
 def day_rows(rs,first,last):
  out=[]
  for x in rs:
@@ -576,11 +576,12 @@ def advance(n):
 def career_command(op,arg,browser=False):
  if op=='career_create':career_mode.create(state,arg)
  elif op=='career_plan':career_mode.set_plan(state,arg)
+ elif op=='career_delete':career_mode.retire(state,arg)
  else:raise ValueError('unknown career operation')
  career_mode.validate(state)
  return None if browser else summary()
 def dispatch(op,arg=None):
- if op in ('career_create','career_plan'):return career_command(op,arg)
+ if op in ('career_create','career_plan','career_delete'):return career_command(op,arg)
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)

@@ -32,7 +32,7 @@ def prepare(s):
  s.setdefault('format_team_changes',[])
  s['rules']['format_teams_v37']={'first_week':s['format_teams_start_week'],'slots':SLOTS,'events':EVENT_SLOT,'scope':'same home region; independent persistent teams; qualification rosters frozen; next-week migration; simulated roles and chemistry'}
 def eligible(p,slot,w):
- if p.get('joined_week',1)>w:return False
+ if not career_mode.eligible(p,w):return False
  profile=p['career'].get('sim_platform',{})
  if slot=='console_duo':return profile.get('primary')=='Console' and profile.get('rank')!='Gold'
  if slot=='unreal_duo':return profile.get('rank')=='Unreal'
@@ -90,7 +90,7 @@ def form_mixed(s,w,slot,size,ps,byhome,ratings,keep,changes):
 
 def update(s,w,ps):
  if not active(s,w):return
- observed=observe(s);changes=[]
+ observed=observe(s);changes=[];user_id=career_mode.active_id(s)
  qualified={tuple(sorted(t)) for t in s.get('elite_slots',[])}
  locked={i for t in qualified for i in t}
  for idx,(slot,size) in enumerate(SLOTS.items()):
@@ -99,7 +99,7 @@ def update(s,w,ps):
   mix=mixed_active(s,w,slot);released=set()
   if mix and w==s['mixed_teams_start_week'] and old:
    for r in REGIONS:
-    candidates=[rec for rec in old if ps[rec[0][0]]['home']==r and not mixed(rec[0],ps) and career_mode.PLAYER_ID not in rec[0]]
+    candidates=[rec for rec in old if ps[rec[0][0]]['home']==r and not mixed(rec[0],ps) and user_id not in rec[0]]
     candidates.sort(key=lambda rec:(-statistics.mean(travel_interest(ps[i]) for i in rec[0]),rec[0]))
     released.update(tuple(rec[0]) for rec in candidates[:min(20,max(0,len(candidates)//50))])
   # Format-specific results, chemistry and loyalty govern retention after four weeks.
@@ -133,13 +133,13 @@ def update(s,w,ps):
    pool=byhome[region]
    # Bounded matching window: avoid quadratic searches through the 14,000-player roster.
    pool.sort(key=lambda i:ratings[i]+rng.uniform(-12,12))
-   if career_mode.PLAYER_ID in pool:pool.remove(career_mode.PLAYER_ID);pool.append(career_mode.PLAYER_ID)
+   if user_id in pool:pool.remove(user_id);pool.append(user_id)
    while len(pool)>=size:
     lead=pool.pop();members=[lead]
     while len(members)<size:
      start=max(0,len(pool)-16)
      candidates=range(start,len(pool))
-     if lead==career_mode.PLAYER_ID:
+     if lead==user_id:
       candidates=sorted(range(len(pool)),key=lambda j:(abs(ratings[lead]-ratings[pool[j]]),pool[j]))[:16]
      chosen=max(candidates,key=lambda j:-abs(ratings[lead]-ratings[pool[j]])*.65+(4 if ps[pool[j]]['career']['role'] not in {ps[i]['career']['role'] for i in members} else 0)-(18 if any(ps[i].get('duo_id')==pool[j] for i in members) else 0)+rng.uniform(-8,8))
      members.append(pool.pop(chosen))

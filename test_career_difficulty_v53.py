@@ -1,7 +1,7 @@
 import service,career_mode as cm,engine,copy,json
 service.initial();s=service.state
 expected={'easy':(78,86,80),'normal':(62,70,64),'hard':(50,58,52),'expert':(40,48,42),'hardcore':(30,38,32)}
-assert cm.DIFFICULTIES==expected
+assert cm.difficulty_options()=={k:{'base':b,'best':v,'balanced':z} for k,(b,v,z) in expected.items()}
 assert service.summary(browser=True)['career_difficulties']==cm.difficulty_options()
 args={'name':'Difficulty test Rose','home':'ASIA','specialty':'fighter','platform':'PC'}
 # Test all creation choices without duplicating entire worlds.
@@ -13,8 +13,8 @@ for level,(base,best,balanced) in expected.items():
   assert candidate['career_mode']['difficulty']==level
   assert p['potential']==97 and p['division']==3 and p['total']==0
   assert candidate['players'][:-1]==s['players']
-  assert cm.ability_floor(candidate,p)==(20 if level=='hardcore' else 40)
-  assert cm.ability_floor(candidate,s['players'][0])==40
+  assert cm.ability_floor(p)==(20 if level=='hardcore' else 40)
+  assert cm.ability_floor(s['players'][0])==40
   cm.validate(candidate)
 for invalid in ('unknown',None,[],42):
  candidate=dict(s,players=list(s['players']))

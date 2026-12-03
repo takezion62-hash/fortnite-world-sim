@@ -3,6 +3,7 @@ import argparse, json, random, math, statistics, copy
 import ai
 import tactics
 import autonomous
+import career_mode
 import division_v12 as dv
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -315,7 +316,7 @@ def final100_active(s,w,kind):
 def final100_cap(s,w,kind,legacy):
  return FINAL_100[kind] if final100_active(s,w,kind) else legacy
 def victory_caps(s,week=None):
- counts=Counter(p['home'] for p in s['players'] if week is None or p.get('joined_week',1)<=week)
+ counts=Counter(p['home'] for p in s['players'] if (not career_mode.retired(p,s['week']) if week is None else career_mode.eligible(p,week)))
  out={k:dict(v) for k,v in CAPS.items()}
  for kind,cap in VICTORY_LOBBIES.items():
   for r in R:
