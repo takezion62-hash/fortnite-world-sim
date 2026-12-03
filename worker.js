@@ -7,14 +7,52 @@ async function init(){
  py.runPython('import sys; sys.path.insert(0,"."); import service,json');
 }
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('fws05',1);r.onupgradeneeded=()=>r.result.createObjectStore('saves');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('保存領域が別画面で使用中'))})}
-async function read(key,connection=null){const d=connection||await db();return new Promise((resolve,reject)=>{const t=d.transaction('saves','readonly');const r=t.objectStore('saves').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);t.oncomplete=()=>{if(!connection)d.close()};t.onabort=()=>{if(!connection)d.close();reject(t.error)}})}
+async function read(key,connection=null){
+ const d=connection||await db();
+ return new Promise((resolve,reject)=>{
+  let t,result,closed=false;
+  const finish=(error)=>{if(closed)return;closed=true;if(!connection)d.close();if(error)reject(error);else resolve(result)};
+  try{
+   t=d.transaction('saves','readonly');
+   t.oncomplete=()=>finish();
+   t.onabort=t.onerror=()=>finish(t.error||Error('保存領域の読み込み失敗'));
+   const r=t.objectStore('saves').get(key);
+   r.onsuccess=()=>{result=r.result};
+   r.onerror=()=>finish(r.error||Error('保存領域の読み込み失敗'));
+  }catch(e){finish(e)}
+ });
+}
 function input(blob){py.globals.set('save_blob',blob)}
 // V20 manifests reference immutable week blobs. Never overwrite V19 data.
 const HEAD='current_v20',CATALOG='generations_v20',KEEP=3;
 const manifestKey=id=>'v20-manifest-'+id;
 const weekKey=(id,i)=>'v20-week-'+id+'-'+i;
 let loadedHead=null,loadedManifest=null;
-function reqResult(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+// Safari/WebKit may deactivate an IndexedDB transaction as soon as its
+// request callback returns. Advance the generator synchronously INSIDE
+// each success callback, never through an awaited Promise continuation.
+function transactionSteps(d,mode,steps){
+ return new Promise((resolve,reject)=>{
+  let tx,failure=null,finished=false,value;
+  try{
+   tx=d.transaction('saves',mode);
+   const iterator=steps(tx.objectStore('saves'));
+   const fail=e=>{failure=e;try{tx.abort()}catch(_){reject(e)}};
+   tx.oncomplete=()=>{if(!finished||failure)reject(failure||Error('保存取引が途中で終了しました'));else resolve(value)};
+   tx.onabort=tx.onerror=()=>reject(failure||tx.error||Error('保存取引に失敗しました'));
+   function step(input){
+    try{
+     const next=iterator.next(input);
+     if(next.done){finished=true;value=next.value;return}
+     const req=next.value;
+     req.onsuccess=()=>step(req.result);
+     req.onerror=()=>fail(req.error||Error('保存取引に失敗しました'));
+    }catch(e){fail(e)}
+   }
+   step();
+  }catch(e){try{tx?.abort()}catch(_){};reject(e)}
+ });
+}
 function sameHead(a,b){return (a?.revision||null)===(b?.revision||null)}
 function manifestRef(m){return m?{revision:m.revision,count:m.count,weekKeys:m.weekKeys}:null}
 function sameManifest(a,b){if(!a||!b||a.core!==b.core)return false;const {core:ac,...ar}=a,{core:bc,...br}=b;return JSON.stringify(ar)===JSON.stringify(br)}
@@ -37,63 +75,80 @@ async function autosave(progress=()=>{}){
  const d=await db();
  // Stage, read back and verify changed records, then atomically publish the pointer.
  // Any quota/verification/conflict failure aborts the entire transaction.
- await new Promise((resolve,reject)=>{
-  const tx=d.transaction('saves','readwrite'),st=tx.objectStore('saves');let failure=null;
-  const fail=e=>{failure=e;try{tx.abort()}catch(_){}};
-  tx.oncomplete=()=>{d.close();resolve()};tx.onabort=tx.onerror=()=>{d.close();reject(failure||tx.error||Error('保存失敗'))};
-  (async()=>{try{
-   const head=await reqResult(st.get(HEAD));
+ try{
+  await transactionSteps(d,'readwrite',function*(st){
+   const head=yield (st.get(HEAD));
    if(!sameHead(head,loadedHead))throw Error('別タブでセーブが更新されました。再読み込みしてください');
    if(!head&&loadedMeta){
-    const legacy=await reqResult(st.get('current_v19'));
+    const legacy=yield (st.get('current_v19'));
     if(!legacy||legacy.count!==loadedMeta.count||legacy.core!==loadedMeta.core)throw Error('旧形式のセーブが別タブで更新されました');
    }
-   const oldList=await reqResult(st.get(CATALOG))||[];
+   const oldList=yield (st.get(CATALOG))||[];
    const oldManifests=[];
-   for(const e of oldList){const m=await reqResult(st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(manifestRef(m))}
-   for(const [key,blob] of chunks)await reqResult(st.put(blob,key));
-   await reqResult(st.put(next,manifestKey(revision)));
+   for(const e of oldList){const m=yield (st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(manifestRef(m))}
+   for(const [key,blob] of chunks)yield (st.put(blob,key));
+   yield (st.put(next,manifestKey(revision)));
    progress('保存直後の照合中…');
-   const stored=await reqResult(st.get(manifestKey(revision)));
+   const stored=yield (st.get(manifestKey(revision)));
    if(!validManifest(stored,revision)||!sameManifest(stored,next))throw Error('セーブ本体の照合に失敗');
-   for(const [key,blob] of chunks)if(await reqResult(st.get(key))!==blob)throw Error('週データの照合に失敗');
-   for(const key of weekKeys.slice(0,first)){const k=await reqResult(st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
+   for(const [key,blob] of chunks)if((yield st.get(key))!==blob)throw Error('週データの照合に失敗');
+   for(const key of weekKeys.slice(0,first)){const k=yield (st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
    const keep=[entry,...oldList.filter(e=>e.revision!==revision)].slice(0,KEEP);
    const keepIds=new Set(keep.map(e=>e.revision)),keepKeys=new Set(weekKeys);
    for(const m of oldManifests)if(keepIds.has(m.revision))for(const k of m.weekKeys)keepKeys.add(k);
-   for(const m of oldManifests)if(!keepIds.has(m.revision)){await reqResult(st.delete(manifestKey(m.revision)));for(const k of m.weekKeys)if(!keepKeys.has(k))await reqResult(st.delete(k))}
-   await reqResult(st.put(keep,CATALOG));await reqResult(st.put({revision},HEAD));
-  }catch(e){fail(e)}})();
- });
+   for(const m of oldManifests)if(!keepIds.has(m.revision)){yield (st.delete(manifestKey(m.revision)));for(const k of m.weekKeys)if(!keepKeys.has(k))yield (st.delete(k))}
+   yield (st.put(keep,CATALOG));yield (st.put({revision},HEAD));
+  });
+ }finally{d.close()}
  loadedHead={revision};loadedManifest=manifestRef(next);loadedMeta=null;savedCount=n;savedCompleted=completed;return {verified:true,revision}
 }
-// One transaction for core and referenced weeks. Explicit restore may choose an older generation.
+// Read each immutable record in its own short transaction. Decompression
+// happens only AFTER transaction completion, not while IndexedDB is active.
+// Check the generation pointer again before accepting the assembled snapshot.
+// A concurrent writer can delete old chunks; fail closed rather than mix saves.
 async function readSnapshot(progress=()=>{},selected=null){
  const d=await db();
- return new Promise((resolve,reject)=>{
-  const tx=d.transaction('saves','readonly'),st=tx.objectStore('saves');let failure=null,out={meta:null,legacy:null,head:null,manifest:null};
-  const fail=e=>{failure=e;try{tx.abort()}catch(_){}};
-  tx.oncomplete=()=>{d.close();resolve(out)};tx.onabort=tx.onerror=()=>{d.close();reject(failure||tx.error||Error('読み込み失敗'))};
-  (async()=>{try{
-   out.head=await reqResult(st.get(HEAD))||null;
-   const id=selected||out.head?.revision;
-   if(id){
-    const m=await reqResult(st.get(manifestKey(id)));
-    if(!validManifest(m,id))throw Error('世代セーブ情報が不正です');
-    out.manifest=m;out.meta=m;
-   }else{
-    out.meta=await reqResult(st.get('current_v19'))||null;
-    if(!out.meta){out.legacy=await reqResult(st.get('current'))||null;return}
-    if(out.meta.version!==19||!Number.isInteger(out.meta.count)||out.meta.count<0)throw Error('旧セーブ情報が不正です');
-   }
-   progress('セーブ本体を読み込み中…');input(out.meta.core);py.runPython('service.restore_begin(save_blob)');
+ const out={meta:null,legacy:null,head:null,manifest:null};
+ const get=key=>read(key,d);
+ try{
+  out.head=await get(HEAD)||null;
+  const id=selected||out.head?.revision;
+  if(id){
+   const m=await get(manifestKey(id));
+   if(!validManifest(m,id))throw Error('世代セーブ情報が不正です');
+   out.manifest=m;out.meta=m;
+  }else{
+   out.meta=await get('current_v19')||null;
+   if(!out.meta)out.legacy=await get('current')||null;
+   else if(out.meta.version!==19||!Number.isInteger(out.meta.count)||out.meta.count<0||typeof out.meta.core!=='string')throw Error('旧セーブ情報が不正です');
+  }
+  if(out.meta){
+   progress('セーブ本体を読み込み中…');
+   input(out.meta.core);try{py.runPython('service.restore_begin(save_blob)')}finally{py.globals.delete?.('save_blob')}
    for(let i=0;i<out.meta.count;i++){
     const key=out.manifest?out.manifest.weekKeys[i]:'v19-week-'+i;
-    const blob=await reqResult(st.get(key));if(typeof blob!=='string')throw Error('週データ不足 W'+(i+1));
-    input(blob);py.runPython(out.meta.count>=4&&i<out.meta.count-1?'service.restore_week(save_blob,True)':'service.restore_week(save_blob)');py.globals.delete?.('save_blob');progress('大会履歴の読み込み '+(i+1)+' / '+out.meta.count+'週');
+    const blob=await get(key);if(typeof blob!=='string')throw Error('週データ不足 W'+(i+1));
+    input(blob);try{py.runPython(out.meta.count>=4&&i<out.meta.count-1?'service.restore_week(save_blob,True)':'service.restore_week(save_blob)')}finally{py.globals.delete?.('save_blob')}
+    progress('大会履歴の読み込み '+(i+1)+' / '+out.meta.count+'週');
    }
-  }catch(e){try{py.globals.delete?.('save_blob');py.runPython('service.clear_restoring()')}catch(_){};fail(e)}})();
- });
+  }
+  // One final short read-only transaction, synchronous request chaining.
+  // Validate both the head and selected manifest (even for explicit rollback).
+  await transactionSteps(d,'readonly',function*(st){
+   const head=(yield st.get(HEAD))||null;
+   if(!sameHead(head,out.head))throw Error('読み込み中に別タブでセーブが更新されました。再読み込みしてください');
+   if(out.manifest){
+    const m=yield st.get(manifestKey(id));
+    if(!validManifest(m,id)||!sameManifest(m,out.manifest))throw Error('読み込み中に世代セーブが変更されました。再読み込みしてください');
+   }else{
+    const meta=(yield st.get('current_v19'))||null;
+    if(out.meta){if(!meta||meta.version!==19||meta.count!==out.meta.count||meta.core!==out.meta.core)throw Error('読み込み中に旧セーブが変更されました。再読み込みしてください')}
+    else if(meta||((yield st.get('current'))||null)!==out.legacy)throw Error('読み込み中に旧セーブが変更されました。再読み込みしてください');
+   }
+  });
+  return out;
+ }catch(e){try{py.globals.delete?.('save_blob');py.runPython('service.clear_restoring()')}catch(_){};throw e}
+ finally{d.close()}
 }
 function markLoaded(snapshot,forceRewrite=false){
  loadedHead=snapshot.head;loadedMeta=snapshot.meta?.version===19?snapshot.meta:null;

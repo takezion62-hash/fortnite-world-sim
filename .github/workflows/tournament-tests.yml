@@ -158,7 +158,7 @@ jobs:
         run: python3 legacy_calendar_test.py test_platform_cups.py
       - name: Verify decision policy and migration
         run: python3 legacy_calendar_test.py test_entry_policy.py
-      - name: Verify save generations, atomic verification and archive compatibility
+      - name: Verify save generations, strict WebKit transaction lifecycle and archive compatibility
         run: |
           python3 test_save_generations_v353.py
           node test_save_generations_v353.js
