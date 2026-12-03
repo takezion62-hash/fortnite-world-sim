@@ -8,7 +8,8 @@ def profile(team,ps):
  for i in team:
   p=ps[i];a=p['career'].get('autonomy',{});risk+=a.get('risk',.5);energy+=a.get('energy',100)
   fight+=p['abilities']['fighting'];rotate+=(p['abilities']['rotation']+p['abilities']['endgame'])/2
-  styles[a.get('style','balanced')]+=1
+  specialty=a.get('specialty');style={'fighter':'aggressive','rotation':'strategist','consistent':'patient','endgame':'closer'}.get(specialty,a.get('style','balanced'))
+  styles[style]+=1
  style=max(styles,key=lambda x:(styles[x],x))
  return style,risk/n,energy/n,(fight-rotate)/n
 def choose(p,mode,kp,m,matches,points,cutoff,vr=0,vr_priority=False):
@@ -21,6 +22,7 @@ def choose(p,mode,kp,m,matches,points,cutoff,vr=0,vr_priority=False):
   if gap>=6:return 'P'
   if gap<=-6 and (m>=max(1,matches//2) or risk>=.65):return 'A' if kp else 'V'
  if energy<35:return 'P'
+ if style=='closer':return 'V' if m>=max(1,matches//2) or vr_priority else 'P'
  if style=='aggressive' or (skill>5 and risk>.6):return 'A' if kp else 'V'
  if style in ('strategist','patient') or (skill<-5 and risk<.55):return 'P'
  if vr_priority:return 'V'

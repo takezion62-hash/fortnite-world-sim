@@ -6,10 +6,16 @@ REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
 SKILLS=('fighting','rotation','endgame','consistency','adaptability')
 GOALS=('first_prize','division_climb','world_title','overseas','consistent','major_title')
 STYLES=('aggressive','strategist','balanced','traveler','patient')
+SPECIALTIES=('fighter','rotation','endgame','consistent','overseas','reload','zero_build','solo','team','balanced')
+SPECIALTY_FOCUS={'fighter':'fighting','rotation':'rotation','endgame':'endgame','consistent':'consistency','overseas':'adaptability','reload':'fighting','zero_build':'rotation','solo':'consistency','team':'rotation'}
+SPECIALTY_FAMILIES={'fighter':('victory_br','victory_reload','victory_duo_br','victory_squad_br','zb_duo_cash','zb_reload_duo_cash'),'rotation':('division','practice','major','world'),'endgame':('major','world','performance','victory_br','victory_duo_br','victory_squad_br'),'consistent':('cash','team_cash','practice','division','console_cash','championship_cup'),'reload':('victory_reload','reload','reload_elite','reload_world','zb_reload_duo_cash'),'zero_build':('zb_duo_cash','zb_reload_duo_cash','console_victory','mobile_series'),'solo':('cash','victory_br','reload','mobile_series','console_victory'),'team':('team_cash','practice','performance','division','major','world','victory_duo_br','victory_squad_br','reload_elite','reload_world','zb_duo_cash','zb_reload_duo_cash','console_cash','unreal_cup','championship_cup')}
+
 def clamp(x,a,b):return max(a,min(b,x))
 def prepare(s):
  s.setdefault('autonomy_start_week',s['week']+1)
  s.setdefault('entry_policy_start_week',s['week']+1)
+ s.setdefault('specialty_start_week',s['week']+1)
+ s['rules']['specialty_v39']={'first_week':s['specialty_start_week'],'types':list(SPECIALTIES),'notes':'Fictional individual specializations; evaluate on first eligible week and season boundary; bounded ability and decision effects; existing results unchanged.'}
  for p in s['players']:
   c=p['career']
   if 'sim_platform' not in c:
@@ -35,6 +41,50 @@ def family(kind):
  if kind.startswith('cash_'):return 'team_cash'
  if kind in ('victory_reload','victory_duo_reload'):return 'victory_reload'
  return kind
+def specialty(p):return p['career'].get('autonomy',{}).get('specialty','balanced')
+def choose_specialty(p,seed):
+ # Reuse already recorded learning. Initial ratings are fictional, not scouting claims.
+ c=p['career'];a=c['autonomy'];skills=p['abilities'];mean=sum(skills.values())/5
+ rr=random.Random(str(seed)+':specialty:'+p['id'])
+ scores={k:rr.uniform(-4,4) for k in SPECIALTIES}
+ for k,focus in SPECIALTY_FOCUS.items():scores[k]+=.40*(skills[focus]-mean)
+ style={'aggressive':'fighter','strategist':'rotation','patient':'consistent','traveler':'overseas','balanced':'balanced'}.get(a['style'])
+ scores[style]+=3
+ scores['endgame']+=.15*(skills['endgame']-skills['rotation'])
+ scores['reload']+=.16*(skills['adaptability']-mean)
+ scores['zero_build']+=.16*(skills['fighting']-mean)
+ scores['overseas']+=5*(c['base_travel']-.15)
+ scores['team']+=3*(c['loyalty']-.5)
+ scores['solo']+=3*(a['risk']-.5)
+ # Shrink evidence and cap its contribution; one lucky event cannot drive a switch.
+ families=a['entry_policy']['families']
+ for k,fs in SPECIALTY_FAMILIES.items():
+  mem=[families[f] for f in fs if f in families]
+  count=sum(m['entries'] for m in mem)
+  if count:scores[k]+=6*sum((m['score']-.5)*m['entries'] for m in mem)/(count+12)
+ away=[m for r,m in a['regions'].items() if r!=p['home']]
+ count=sum(m['entries'] for m in away)
+ if count:scores['overseas']+=6*sum((m['score']-.5)*m['entries'] for m in away)/(count+12)
+ # Hysteresis preserves identity; reassess only once per 12-week season.
+ if a.get('specialty') in scores:scores[a['specialty']]+=3
+ return max(SPECIALTIES,key=lambda k:scores[k])
+def specialty_preference(p,kind):
+ k=specialty(p);f=family(kind)
+ # A solo specialist should not favor the duo Reload cup via its shared legacy family.
+ if k=='solo' and kind=='victory_duo_reload':return -.045
+ if k=='team' and kind=='victory_duo_reload':return .09
+ if k=='solo' and (kind.startswith('cash_') or f in ('division','practice','performance','major','world','victory_duo_br','victory_squad_br','reload_elite','reload_world','zb_duo_cash','zb_reload_duo_cash','console_cash','unreal_cup','championship_cup')):return -.045
+ if k=='team' and f in ('cash','victory_br','reload','mobile_series','console_victory'):return -.045
+ return .09 if f in SPECIALTY_FAMILIES.get(k,()) else 0.
+def specialty_strength(p,team_size,reload=False,zero_build=False,away=False):
+ # Small bounded modifiers to simulated skill, never to score or prize rules.
+ k=specialty(p)
+ if k=='reload' and reload:return 2.5
+ if k=='zero_build' and zero_build:return 2.5
+ if k=='solo' and team_size==1:return 2.
+ if k=='team' and team_size>1:return 2.
+ if k=='overseas' and away:return 2.
+ return 0.
 def preference(p,kind):
  a=p['career']['autonomy'];f=family(kind);m=a['entry_policy']['families'].get(f,{})
  entries=m.get('entries',0)
@@ -49,7 +99,7 @@ def preference(p,kind):
  if f in ('victory_reload','zb_reload_duo_cash') and style=='aggressive':value+=.08
  if f in ('cash','practice','division') and style in ('patient','strategist'):value+=.06
  if f=='team_cash' and p.get('duo_id'):value+=.035
- return clamp(value+.38*form+.18*paid,.45,.98)
+ return clamp(value+.38*form+.18*paid+specialty_preference(p,kind),.45,.98)
 def registration_score(p,kind,dest,load,important=False,minimum=0):
  a=p['career']['autonomy'];home=dest==p['home'];energy=a['energy'];pref=preference(p,kind)
  if home and kind=='division':return 1.,'division_priority'
@@ -205,9 +255,10 @@ def plan(s,w,ps):
  locked={i for t in s['world_slots'] for i in t}
  for p in ps.values():
   c=p['career'];a=c['autonomy'];old=a['goal']
+  if w>=s.get('specialty_start_week',10**12) and p.get('joined_week',1)<=w and ('specialty' not in a or (w-1)%12==0):a['specialty']=choose_specialty(p,s['seed'])
   if p['id'] in locked:goal='world_title';reason='世界大会出場権を獲得'
   elif not p['total']:goal='first_prize';reason='キャリア初賞金を目指す'
-  elif a['style']=='traveler' or (a['risk']>.74 and p['overseas']>p['total']*.18):goal='overseas';reason='海外遠征への志向・獲得実績'
+  elif a['style']=='traveler' or specialty(p)=='overseas' or (a['risk']>.74 and p['overseas']>p['total']*.18):goal='overseas';reason='海外遠征への志向・獲得実績'
   elif p.get('division',3)>1:goal='division_climb';reason='主戦場のDivision昇格を優先'
   elif c['ambition']>.75 and c['recent_performance']>.55:goal='major_title';reason='直近の好成績からFNCS上位を目指す'
   else:goal='consistent';reason='安定した成績と賞金獲得を目指す'
@@ -215,7 +266,8 @@ def plan(s,w,ps):
   a['reason']=reason
   bonus={'aggressive':'fighting','strategist':'rotation','traveler':'adaptability','patient':'consistency'}.get(a['style'])
   goal_skill={'overseas':'adaptability','world_title':'endgame','consistent':'consistency','division_climb':'rotation','major_title':'endgame'}.get(goal)
-  a['focus']=min(SKILLS,key=lambda k:p['abilities'][k]-(5 if k==bonus else 0)-(5 if k==goal_skill else 0))
+  emphasis=SPECIALTY_FOCUS.get(specialty(p))
+  a['focus']=min(SKILLS,key=lambda k:p['abilities'][k]-(5 if k==bonus else 0)-(5 if k==goal_skill else 0)-(10 if k==emphasis else 0))
 def travel_probability(p,dest,minimum=0):
  c=p['career'];a=c.get('autonomy')
  base=max(minimum,p['travel_tendency'])
@@ -227,6 +279,7 @@ def travel_probability(p,dest,minimum=0):
  factor*=1+evidence*.9+min(.25,mem.get('paid',0)*.025)
  factor*=.7+.6*a['risk']
  factor*=.55+.45*a['energy']/100
+ if specialty(p)=='overseas':factor*=1.35
  return clamp(max(minimum*.6,base*factor),0,1)
 def partner_bonus(p,q):
  a=p['career']['autonomy'];b=q['career']['autonomy']
@@ -269,13 +322,14 @@ def daily(s,w,d,ps,events,pending):
  today=(date(2026,4,1)+timedelta(days=(w-1)*7+d)).isoformat()
  for i,p in ps.items():
   c=p['career'];a=c['autonomy'];before=a['energy'];load=workload[i];focus=a['focus'];gain=0
+  k=specialty(p);rest_threshold=72 if k=='consistent' else 58 if k=='fighter' else 65
   if load:
-   action='competition';reason=f'本日{load}大会・ラウンドに参加';energy=before-5*load+3
-  elif before<65 or c['fatigue']>65:
+   action='competition';reason=f'本日{load}大会・ラウンドに参加';energy=before-(4.5 if k=='consistent' else 5)*load+3
+  elif before<rest_threshold or c['fatigue']>65:
    action='rest';reason='疲労回復を優先';energy=before+22
   else:
    action='training';reason='目標に合わせた重点練習';energy=before-4
-   gain=round(.025+.055*c['work_ethic']*(before/100),3)
+   gain=round((.025+.055*c['work_ethic']*(before/100))*(1.25 if SPECIALTY_FOCUS.get(k)==focus else 1),3)
    old=p['abilities'][focus];p['abilities'][focus]=round(min(99,old+gain),2);gain=round(p['abilities'][focus]-old,2)
   a['energy']=round(clamp(energy,0,100),2);a['days']+=1
   a['actions'][action]=a['actions'].get(action,0)+1
@@ -288,6 +342,8 @@ def validate(s):
   a=p['career'].get('autonomy')
   if not a:continue
   assert a['goal'] in GOALS and a['style'] in STYLES and a['focus'] in SKILLS
+  if 'specialty' in a:assert a['specialty'] in SPECIALTIES
+  if s['week']>=s.get('specialty_start_week',10**12) and s['week']>=s.get('autonomy_start_week',10**12) and p.get('joined_week',1)<=s['week']:assert a.get('specialty') in SPECIALTIES
   assert 0<=a['energy']<=100 and 0<=a['risk']<=1 and len(a['history'])<=14
   assert a['days']==sum(a['actions'].values())
   ep=a.get('entry_policy')
