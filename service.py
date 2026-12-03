@@ -394,7 +394,7 @@ def summary(browser=False):
  d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
  tactic_totals=collections.Counter()
  for p in ps:tactic_totals.update(p['career'].get('match_tactics',{}))
- return dict(calendar=calendar_rules(s),mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],career_mode=career_mode.summary(s,r),specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+ return dict(calendar=calendar_rules(s),mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],career_mode=career_mode.summary(s,r),career_difficulties=career_mode.difficulty_options(),career_specialty_focus=career_mode.FOCUS,specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
 # Browser overview requires only the fields used by ranking, teams and name lookup.
 # Detailed player endpoint, Python API and exported saves retain all fields.
 BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
@@ -412,7 +412,7 @@ def detail(id):
    elif any(id in t for t in e['entrants']):hist.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
    if len(hist)>=200:break
   if len(hist)>=200:break
- return dict(**player(p),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
+ return dict(**player(p),retire_week=p.get('retire_week'),retired=career_mode.retired(p,state['week']),career_difficulty=p.get('career_difficulty'),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
 def day_rows(rs,first,last):
  out=[]
  for x in rs:
@@ -576,11 +576,12 @@ def advance(n):
 def career_command(op,arg,browser=False):
  if op=='career_create':career_mode.create(state,arg)
  elif op=='career_plan':career_mode.set_plan(state,arg)
+ elif op=='career_delete':career_mode.retire(state,arg)
  else:raise ValueError('unknown career operation')
  career_mode.validate(state)
  return None if browser else summary()
 def dispatch(op,arg=None):
- if op in ('career_create','career_plan'):return career_command(op,arg)
+ if op in ('career_create','career_plan','career_delete'):return career_command(op,arg)
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)

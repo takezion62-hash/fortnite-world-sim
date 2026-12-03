@@ -220,14 +220,15 @@ def make_registration(s,w,d,ps):
    if elite_selection[(i,j)]:elite_members.update((i,j))
  platform_selection=platform_choices(s,w,d,ps)
  from format_teams import MIXED_EVENTS, mixed, anchor
+ user_id=career_mode.active_id(s)
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
   cross=kind in MIXED_EVENTS and len(t)>1 and mixed(t,ps)
   if cross and dest==anchor(t,ps):
    scored=[(min(.98,prob+.12*clamp((ps[i]['career']['autonomy']['energy']-15)/70,0,1)/(1+.13*load[i])) if ps[i]['home']!=dest else prob,reason) for i,(prob,reason) in zip(t,scored)]
   veto=False
-  if career_mode.PLAYER_ID in t and career_mode.config(s):
-   idx=t.index(career_mode.PLAYER_ID);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
+  if user_id in t:
+   idx=t.index(user_id);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
@@ -265,6 +266,7 @@ def observe_family(a,kind,score,prize):
 def plan(s,w,ps):
  locked={i for t in s['world_slots'] for i in t}
  for p in ps.values():
+  if career_mode.retired(p,w):continue
   c=p['career'];a=c['autonomy'];old=a['goal']
   if w>=s.get('specialty_start_week',10**12) and p.get('joined_week',1)<=w and ('specialty' not in a or (w-1)%12==0):a['specialty']=choose_specialty(p,s['seed'])
   if p['id'] in locked:goal='world_title';reason='世界大会出場権を獲得'
@@ -332,9 +334,9 @@ def daily(s,w,d,ps,events,pending):
     for i in team:workload[i]+=1
  today=(date(2026,4,1)+timedelta(days=(w-1)*7+d)).isoformat()
  for i,p in ps.items():
-  if career_mode.controlled(s,p) and p.get('joined_week',1)>w:continue
+  if career_mode.retired(p,w) or (career_mode.controlled(s,p) and p.get('joined_week',1)>w):continue
   c=p['career'];a=c['autonomy'];before=a['energy'];load=workload[i];focus=a['focus'];gain=0
-  override=career_mode.daily_override(s,p,load) if i==career_mode.PLAYER_ID else None
+  override=career_mode.daily_override(s,p,load) if career_mode.controlled(s,p) else None
   k=specialty(p);rest_threshold=72 if k=='consistent' else 58 if k=='fighter' else 65
   if load:
    action='competition';reason=f'本日{load}大会・ラウンドに参加';energy=before-(4.5 if k=='consistent' else 5)*load+3

@@ -18,9 +18,18 @@ def migrate(s):
  return s
 
 def tick(s,w,autonomous_mode=False):
- rng=random.Random(s['seed']+700001*w);ps={p['id']:p for p in s['players']};news=[];sw=(w-1)%12+1
+ rng=random.Random(s['seed']+700001*w);ps={p['id']:p for p in s['players']};news=[];sw=(w-1)%12+1;user_id=career_mode.active_id(s)
  def log(kind,ids,**kwargs):news.append(dict(week=w,kind=kind,players=ids,**kwargs))
  locked={i for t in s['world_slots'] for i in t} if sw!=1 else set()
+ for p in ps.values():
+  if not career_mode.retired(p,w):continue
+  c=p['career'];j=p['duo_id']
+  if j:
+   q=ps[j]
+   for x,other in ((p,j),(q,p['id'])):x['duo_id']=None;x['career']['duo_changes']+=1;x['career']['duo_history'].append({'week':w,'action':'split','partner':other})
+   log('split',[p['id'],j],reason='retirement')
+  if c['org']:
+   old=c['org'];c['org']=None;c['salary']=0;c['contract_until']=0;c['org_history'].append({'week':w,'action':'expire','org':old});log('contract_end',[p['id']],org=old)
  # Prior-week results drive morale, training and pair choices; qualifying together matters.
  perf=defaultdict(list);work=Counter();pair_perf=defaultdict(list)
  if s['weeks']:
@@ -34,17 +43,20 @@ def tick(s,w,autonomous_mode=False):
     for i in t:perf[i].append(score)
     if len(t)==2 and e['kind']!='world' and (w-1<s.get('format_teams_start_week',10**12) or e['kind'] in ('major','practice','division1','division2','division3','division4','division5')):pair_perf[frozenset(t)].append(score)
  for p in ps.values():
+  if career_mode.retired(p,w):
+   p['career']['rating_history'].append(round(rating(p),3));continue
   c=p['career'];prev=statistics.mean(perf[p['id']]) if perf[p['id']] else .5;c['recent_performance']=round(.65*c['recent_performance']+.35*prev,3);c['poor_weeks']=c['poor_weeks']+1 if c['recent_performance']<.46 else 0
   c['morale']=round(clamp(c['morale']*.8+(45+45*prev)*.2+rng.gauss(0,2),0,100),2)
   c['fatigue']=round(clamp(c['fatigue']+work[p['id']]*2.3-9,0,100),2)
   old=rating(p);a=p['abilities'];focus='recovery' if c['fatigue']>28 else (c['autonomy']['focus'] if autonomous_mode else min(SKILLS,key=lambda k:a[k]+rng.uniform(-5,5)));c['focus']=focus
   if focus=='recovery':c['fatigue']=max(0,c['fatigue']-19)
   else:c['fatigue']=min(100,c['fatigue']+4)
+  floor=career_mode.ability_floor(p)
   for k in SKILLS:
    gain=(.035+.10*c['work_ethic']+.003*(p['potential']-a[k]))*(1-c['fatigue']/140)
    if k==focus:gain+=.16
    if focus=='recovery':gain*=.25
-   a[k]=round(clamp(a[k]+gain+rng.gauss(0,.18),40,99),2)
+   a[k]=round(clamp(a[k]+gain+rng.gauss(0,.18),floor,99),2)
   p['form']=round(clamp(p['form']*.55+rng.gauss(0,2.8)+(c['morale']-70)*.035-c['fatigue']*.045,-8,8),2)
   p['travel_tendency']=round(clamp(c['base_travel']*(.7+.6*c['ambition'])*(1-c['fatigue']/110)*(1.2-.4*c['recent_performance']),.01,.8),3)
   c['rating_history'].append(round(rating(p),3))
@@ -61,14 +73,14 @@ def tick(s,w,autonomous_mode=False):
    for x,other in [(p,j),(q,i)]:x['duo_id']=None;x['career']['duo_changes']+=1;x['career']['duo_history'].append({'week':w,'action':'split','partner':other})
    log('split',[i,j],chemistry=chem,reason='performance/chemistry model')
  for r in REGIONS:
-  pool=[p for p in ps.values() if p['home']==r and not p['duo_id'] and p['id'] not in locked];rng.shuffle(pool);pool.sort(key=rating,reverse=True)
+  pool=[p for p in ps.values() if p['home']==r and not p['duo_id'] and p['id'] not in locked and not career_mode.retired(p,w)];rng.shuffle(pool);pool.sort(key=rating,reverse=True)
   # Prioritize the user's free agent without breaking existing or qualified duos.
   if career_mode.config(s):
-   own=next((p for p in pool if p['id']==career_mode.PLAYER_ID),None)
+   own=next((p for p in pool if p['id']==user_id),None)
    if own is not None:pool.remove(own);pool.insert(0,own)
   while len(pool)>1:
    p=pool.pop(0);c=p['career'];candidates=pool[:24] if autonomous_mode else pool
-   if p['id']==career_mode.PLAYER_ID:
+   if p['id']==user_id:
     candidates=sorted(pool,key=lambda x:(abs(rating(p)-rating(x)),x['id']))[:24]
    q=max(candidates,key=lambda x: (autonomous.partner_bonus(p,x) if autonomous_mode else 0)-abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
    for x,other in [(p,j),(q,i)]:x['duo_id']=other;x['duo_chemistry']=chem;x['career']['duo_since']=w;x['career']['duo_history'].append({'week':w,'action':'join','partner':other})
@@ -82,7 +94,7 @@ def tick(s,w,autonomous_mode=False):
  for p in ps.values():
   if p['career']['org']:members_by_org[p['career']['org']].append(p)
  for r in REGIONS:
-  agents=[p for p in ps.values() if p['home']==r and not p['career']['org']];rng.shuffle(agents);agents.sort(key=lambda p:rating(p)+12*p['career']['recent_performance']+rng.gauss(0,4),reverse=True)
+  agents=[p for p in ps.values() if p['home']==r and not p['career']['org'] and not career_mode.retired(p,w)];rng.shuffle(agents);agents.sort(key=lambda p:rating(p)+12*p['career']['recent_performance']+rng.gauss(0,4),reverse=True)
   orgs=[(k,o) for k,o in s['organizations'].items() if o['region']==r and w>=o.get('joined_week',1)];rng.shuffle(orgs)
   for k,o in orgs:
    members=members_by_org[k];budget=o['weekly_budget']-sum(p['career']['salary'] for p in members);slots=o['capacity']-len(members)
