@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify cross-region open lineups, migration and regional eligibility
         run: python3 test_mixed_teams_v52.py
+      - name: Verify long-save compact history and exact old-week replay
+        run: python3 test_long_history_v531.py
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
   suite_2:

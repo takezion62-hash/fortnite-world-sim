@@ -1,4 +1,5 @@
 import json, copy, collections, gzip, base64, io, gc
+from collections.abc import Mapping
 import engine, ai
 import daily_engine
 import autonomous
@@ -207,7 +208,10 @@ def load(data,browser=False):
  assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
  return summary(browser=browser)
 def initial(browser=False):return load(Path('initial.json').read_text(encoding='utf-8'),browser=browser)
-def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'))
+def json_archive_default(value):
+ if isinstance(value,ArchivedWeek):return value.materialize()
+ raise TypeError(type(value).__name__)
+def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'),default=json_archive_default)
 # Chunked lossless autosaves. Encode just one week at a time to bound peak memory.
 def pack(obj):
  # Write bounded JSON batches directly to gzip. Avoid full-size JSON str + UTF-8 copies.
@@ -236,15 +240,61 @@ def pack(obj):
    else:stream.write(encode(value))
   write(obj)
  return base64.b64encode(out.getbuffer()).decode('ascii')
-def unpack(blob):return json.loads(gzip.decompress(base64.b64decode(blob)))
+def unpack(blob):
+ # Keep decompression buffers local. Release decoded gzip bytes before JSON parsing.
+ with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(blob)),mode='rb') as stream:
+  text=io.TextIOWrapper(stream,encoding='utf-8').read()
+ return json.loads(text)
+
+class ArchivedWeek(Mapping):
+ """Immutable completed week, losslessly compressed in RAM, never caches decoded rows.
+    Metadata is tiny; the event list is materialized only for the caller's current week.
+    Not a new disk format: the original V19/V20 week blob is retained verbatim."""
+ __slots__=('blob','meta','event_count')
+ def __init__(self,blob,decoded=None):
+  week=unpack(blob) if decoded is None else decoded
+  assert isinstance(week,dict) and isinstance(week['events'],list)
+  self.blob=blob;self.meta={k:v for k,v in week.items() if k!='events'};self.event_count=len(week['events'])
+ def materialize(self):return unpack(self.blob)
+ def __getitem__(self,key):
+  if key=='events':return self.materialize()['events']
+  return self.meta[key]
+ def __iter__(self):return iter((*self.meta,'events'))
+ def __len__(self):return len(self.meta)+1
+ def __deepcopy__(self,memo):return self
+ def __eq__(self,other):
+  if self is other:return True
+  if isinstance(other,ArchivedWeek) and self.blob==other.blob:return True
+  if isinstance(other,Mapping):return self.materialize()==(other.materialize() if isinstance(other,ArchivedWeek) else dict(other))
+  return NotImplemented
+
+def archive_week(week):
+ if isinstance(week,ArchivedWeek):return week
+ return ArchivedWeek(pack(week),week)
+
+def compact_history(s):
+ # Keep the latest week mutable for ongoing rounds and next-week AI.
+ for i in range(len(s['weeks'])-1):
+  if not isinstance(s['weeks'][i],ArchivedWeek):s['weeks'][i]=archive_week(s['weeks'][i])
+def event_count(w):return w.event_count if isinstance(w,ArchivedWeek) else len(w['events'])
+def event_weeks(event_id):
+ # Avoid decoding every historic week to retrieve a known tournament.
+ try:
+  i=int(event_id.split('-',1)[0][1:])-1
+  if event_id.startswith('W') and 0<=i<len(state['weeks']):return (state['weeks'][i],)
+ except (ValueError,AttributeError):pass
+ return state['weeks']
+
 def save_info():
- return dict(week=state['week'],day_offset=state.get('day_offset',0),total=sum(p['total'] for p in state['players']),event_count=sum(len(w['events']) for w in state['weeks']))
+ return dict(week=state['week'],day_offset=state.get('day_offset',0),total=sum(p['total'] for p in state['players']),event_count=sum(event_count(w) for w in state['weeks']))
 def save_core():return pack({k:v for k,v in state.items() if k!='weeks'})
-def save_week(i):return pack(state['weeks'][i])
+def save_week(i):
+ w=state['weeks'][i];return w.blob if isinstance(w,ArchivedWeek) else pack(w)
 def restore_begin(blob):
  global restoring
  restoring=unpack(blob);restoring['weeks']=[]
-def restore_week(blob):restoring['weeks'].append(unpack(blob))
+def restore_week(blob,archived=False):
+ restoring['weeks'].append(ArchivedWeek(blob) if archived else unpack(blob))
 def restore_finish(browser=False):
  global restoring
  try:return load(restoring,browser=browser)
@@ -270,7 +320,7 @@ def decode_recovery_archive(archive):
 
 def restore_raw():
  # Read-only export of an assembled save, even when its totals fail validation.
- try:return json.dumps(restoring,ensure_ascii=False,separators=(',',':'))
+ try:return json.dumps(restoring,ensure_ascii=False,separators=(',',':'),default=json_archive_default)
  finally:clear_restoring()
 def clear_restoring():
  global restoring
@@ -394,7 +444,7 @@ def summary(browser=False):
  d=s.get('day_offset',0);completed=s['week']-int(d>0);current=week_date(s['week'] if d else s['week']+1,d)
  tactic_totals=collections.Counter()
  for p in ps:tactic_totals.update(p['career'].get('match_tactics',{}))
- return dict(calendar=calendar_rules(s),mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],career_mode=career_mode.summary(s,r),career_difficulties=career_mode.difficulty_options(),career_specialty_focus=career_mode.FOCUS,specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(len(w['events']) for w in s['weeks']))
+ return dict(calendar=calendar_rules(s),mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],career_mode=career_mode.summary(s,r),career_difficulties=career_mode.difficulty_options(),career_specialty_focus=career_mode.FOCUS,specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(event_count(w) for w in s['weeks']))
 # Browser overview requires only the fields used by ranking, teams and name lookup.
 # Detailed player endpoint, Python API and exported saves retain all fields.
 BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
@@ -440,7 +490,7 @@ def dated_rounds(kind,rd,raw_q=None,raw_f=None):
   rd['決勝 Day 1']=day_rows(raw_f,1,6);rd['決勝 Day 2']=day_rows(raw_f,7,12)
  return {k:[{a:b for a,b in row.items() if a!='matches'} for row in rs] for k,rs in rd.items()}
 def event(id):
- for w in state['weeks']:
+ for w in event_weeks(id):
   for e in w['events']:
    if e['id']==id:
     def rows(rs):return [{k:v for k,v in x.items() if k!='matches'} for x in rs]
@@ -499,7 +549,7 @@ def replay_race_rules(raw,round_name,segments,pending,team_count):
 def replay(arg):
  # Read-only view of recorded matches. Never simulate or modify the save.
  event_id=arg['id'];round_name=arg['round'];raw=None;pending=False
- for w in state['weeks']:
+ for w in event_weeks(event_id):
   for e in w['events']:
    if e['id']==event_id:raw=e;break
   if raw is not None:break
@@ -564,7 +614,10 @@ def advance_days_browser(n):
  previous={'week':state['week'],'weeks':list(state['weeks']),'players':[dict({k:p[k] for k in fields},weekly=list(p['weekly']),by_event=dict(p['by_event']),by_region=dict(p['by_region'])) for p in state['players']]}
  if previous['weeks']:
   last=previous['weeks'][-1];previous['weeks'][-1]=dict(last,events=list(last['events']))
- try:daily_engine.advance(state,n,previous=previous)
+ try:
+  daily_engine.advance(state,n,previous=previous,archive_week=archive_week)
+  # Only after validation may the starting week's object identity change.
+  if state['week']>=4:compact_history(state)
  except Exception:
   discard_browser_state();raise
  finally:del previous
