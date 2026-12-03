@@ -389,7 +389,7 @@ def advance(s,days,previous=None):
     rr=random.Random(s['seed']+3100019*w+9973*idx)
     src=home if size==1 else source(kind,duos)
     for r in e.ORDER:
-     ts=[t for t in src[r] if all(autonomous.platform_eligible(ps[i],kind) for i in t) and (picker is None or picker(t,kind,r))]
+     ts=[t for t in src[r] if all(ps[i]['home']==r and autonomous.platform_eligible(ps[i],kind) for i in t) and (picker is None or picker(t,kind,r))]
      if not ts:continue
      table=e.RE if mode=='Blitz ZB' else e.FN
      cap=e.PLATFORM_CAPS.get(kind,{}).get(r,len(ts))

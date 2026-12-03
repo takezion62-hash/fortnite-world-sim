@@ -170,6 +170,7 @@ def platform_choices(s,w,d,ps):
    if active[kind][0]!=2:continue
    for members,*_ in s.get('format_teams',{}).get(format_teams.EVENT_SLOT.get(kind),[]):
     i,j=members
+    if ps[i]['home']!=ps[j]['home']:continue
     if kind not in values[i] or kind not in values[j]:continue
     utility=.65*(values[i][kind]+values[j][kind])/2+.35*min(values[i][kind],values[j][kind])
     gain=utility-(values[i][choices[i]]+values[j][choices[j]])/2
@@ -218,8 +219,12 @@ def make_registration(s,w,d,ps):
    elite_selection[(i,j)]=not any(k in elite_locked for k in (i,j)) and choice_rng.random()<.65*statistics.mean(probs)+.35*min(probs)
    if elite_selection[(i,j)]:elite_members.update((i,j))
  platform_selection=platform_choices(s,w,d,ps)
+ from format_teams import MIXED_EVENTS, mixed, anchor
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
+  cross=kind in MIXED_EVENTS and len(t)>1 and mixed(t,ps)
+  if cross and dest==anchor(t,ps):
+   scored=[(min(.98,prob+.12*clamp((ps[i]['career']['autonomy']['energy']-15)/70,0,1)/(1+.13*load[i])) if ps[i]['home']!=dest else prob,reason) for i,(prob,reason) in zip(t,scored)]
   veto=False
   if career_mode.PLAYER_ID in t and career_mode.config(s):
    idx=t.index(career_mode.PLAYER_ID);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
@@ -227,17 +232,17 @@ def make_registration(s,w,d,ps):
   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
   if veto:yes=False;prob=0.;scored=[(0.,'user_plan') for _ in t]
-  if elite_day and kind in ('reload_elite','victory_duo_reload') and dest==ps[t[0]]['home']:
+  if elite_day and kind in ('reload_elite','victory_duo_reload') and any(ps[i]['home']==dest for i in t):
    allowed=elite_selection.get(tuple(sorted(t)),False) if kind=='reload_elite' else not (any(i in elite_members for i in t) if separate else elite_selection.get(tuple(sorted(t)),False))
    if not allowed:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
-  if platform_selection and dest==ps[t[0]]['home']:
+  if platform_selection and any(ps[i]['home']==dest for i in t):
    from engine import PLATFORM_CUPS
    # Same local session: new cups and the existing BR cups cannot double-book.
    if kind in PLATFORM_CUPS:
     compatible=all(platform_selection.get(i)==kind and platform_eligible(ps[i],kind) for i in t)
    elif kind in ('victory_br','victory_duo_br','victory_squad_br'):
-    compatible=all(platform_selection.get(i)=='victory_br' for i in t)
+    compatible=all(platform_selection.get(i)=='victory_br' for i in t if ps[i]['home']==dest)
    else:compatible=True
    if not compatible:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]

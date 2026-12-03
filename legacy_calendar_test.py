@@ -8,6 +8,7 @@ def legacy_calendar(data,browser=False):
  s.setdefault('weekly_cups_start_week',10**12)
  s.setdefault('org_expansion_v33_enabled',False)
  s.setdefault('format_teams_start_week',10**12)
+ s.setdefault('mixed_teams_start_week',10**12)
  s.setdefault('final100_start_week',10**12)
  s.setdefault('specialty_start_week',10**12)
  s.setdefault('prize_boost_start_week',10**12)
