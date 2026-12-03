@@ -90,9 +90,9 @@ async function readSnapshot(progress=()=>{},selected=null){
    for(let i=0;i<out.meta.count;i++){
     const key=out.manifest?out.manifest.weekKeys[i]:'v19-week-'+i;
     const blob=await reqResult(st.get(key));if(typeof blob!=='string')throw Error('週データ不足 W'+(i+1));
-    input(blob);py.runPython('service.restore_week(save_blob)');progress('大会履歴の読み込み '+(i+1)+' / '+out.meta.count+'週');
+    input(blob);py.runPython(out.meta.count>=4&&i<out.meta.count-1?'service.restore_week(save_blob,True)':'service.restore_week(save_blob)');py.globals.delete?.('save_blob');progress('大会履歴の読み込み '+(i+1)+' / '+out.meta.count+'週');
    }
-  }catch(e){fail(e)}})();
+  }catch(e){try{py.globals.delete?.('save_blob');py.runPython('service.clear_restoring()')}catch(_){};fail(e)}})();
  });
 }
 function markLoaded(snapshot,forceRewrite=false){
@@ -107,7 +107,7 @@ async function restore(progress,selected=null){
  if(meta)result=py.runPython('json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
  else if(legacy){input(legacy);result=py.runPython('json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}
  else result=py.runPython('json.dumps(service.initial(browser=True),ensure_ascii=False)');
- markLoaded(snapshot,Boolean(selected));return JSON.parse(result)
+ const parsed=JSON.parse(result);markLoaded(snapshot,Boolean(selected));return parsed
 }
 async function recover(op,progress){
  const snapshot=await readSnapshot(progress);const {meta,legacy}=snapshot;

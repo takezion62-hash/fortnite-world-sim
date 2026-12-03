@@ -121,8 +121,9 @@ def validate(s):
  career_mode.validate(s)
  return True
 
-def advance(s,days,previous=None):
+def advance(s,days,previous=None,archive_week=None):
  prepare(s)
+ starting_week=s['week']
  ps={p['id']:p for p in s['players']}
  def eligible_home(w):
   out={r:[] for r in e.R}
@@ -141,6 +142,9 @@ def advance(s,days,previous=None):
    if autonomous_mode:autonomous.plan(s,w,ps)
    ai.tick(s,w,autonomous_mode=autonomous_mode);duos=None
    format_teams.update(s,w,ps);rosters,chemistry=format_teams.context(s,ps,w)
+   # Old weekly data is immutable now; preserve the starting week's identity for incremental audit.
+   if archive_week is not None and s['week']>starting_week and s['week']>=3:
+    s['weeks'][-1]=archive_week(s['weeks'][-1])
    for p in ps.values():p['weekly'].append(0)
    s.update(week=w,season=season,week_in_season=sw)
    s['weeks'].append(dict(week=w,season=season,week_in_season=sw,events=[]))

@@ -400,7 +400,7 @@ def validate(s,previous=None,repair_aggregates=False):
    bykind[i].update(p['by_event']);byregion[i].update(p['by_region'])
    # Earlier weeks are verified by a list comparison, not millions of Counter entries.
    if previous['week']:wt[i,previous['week']]=p['weekly'][-1]
-  previous_events=sum(len(w['events']) for w in previous['weeks'])
+  previous_events=sum(w.event_count if hasattr(w,'event_count') else len(w['events']) for w in previous['weeks'])
   start=max(0,previous['week']-1)
   if previous['week']:
    skip=len(previous['weeks'][-1]['events']);previous_ids={x['id'] for x in previous['weeks'][-1]['events']}
