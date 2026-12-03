@@ -101,8 +101,9 @@ def preference(p,kind):
  if f in ('cash','practice','division') and style in ('patient','strategist'):value+=.06
  if f=='team_cash' and p.get('duo_id'):value+=.035
  return clamp(value+.38*form+.18*paid+specialty_preference(p,kind),.45,.98)
-def registration_score(p,kind,dest,load,important=False,minimum=0):
- a=p['career']['autonomy'];home=dest==p['home'];energy=a['energy'];pref=preference(p,kind)
+def registration_score(p,kind,dest,load,important=False,minimum=0,pref=None):
+ a=p['career']['autonomy'];home=dest==p['home'];energy=a['energy']
+ if pref is None:pref=preference(p,kind)
  if home and kind=='division':return 1.,'division_priority'
  pressure=clamp((energy-15)/70,.12,1.)
  # A qualifier or final already entered takes precedence over another optional cup.
@@ -151,15 +152,20 @@ def platform_choices(s,w,d,ps):
  rr=random.Random(s['seed']+3100033*w+997*d)
  counts=Counter((p['home'],k) for p in ps.values() for k in active if platform_eligible(p,k))
  home=Counter(p['home'] for p in ps.values());choices={};values={}
+ # Pools and eligible field sizes depend on region/event, not on the player.
+ pools={}
  for i,p in ps.items():
   r=p['home']
   vals={'victory_br':platform_utility(p,'victory_br',300*math.ceil(home[r]/100),home[r])+rr.uniform(-.8,.8)}
   for k,v in active.items():
    if platform_eligible(p,k):
-    pool=engine.platform_pool(k,r)
-    if engine.boost_active(s,w,k) and k in engine.BOOST_CASH:pool=v[0]*sum(engine.event_prizes(k,engine.PLATFORM_PRIZES[k][r],True))
-    if v[4]:pool=min(pool,v[4]*v[3]*math.ceil(counts[r,k]/v[1]))
-    vals[k]=platform_utility(p,k,pool,counts[r,k])+rr.uniform(-.8,.8)
+    key=(r,k)
+    if key not in pools:
+     pool=engine.platform_pool(k,r)
+     if engine.boost_active(s,w,k) and k in engine.BOOST_CASH:pool=v[0]*sum(engine.event_prizes(k,engine.PLATFORM_PRIZES[k][r],True))
+     if v[4]:pool=min(pool,v[4]*v[3]*math.ceil(counts[r,k]/v[1]))
+     pools[key]=pool
+    vals[k]=platform_utility(p,k,pools[key],counts[r,k])+rr.uniform(-.8,.8)
   values[i]=vals
   choices[i]=max((k for k in vals if k=='victory_br' or active[k][0]==1),key=vals.get)
  # Compare feasible duo choices jointly with the two individual alternatives.
@@ -221,8 +227,17 @@ def make_registration(s,w,d,ps):
  platform_selection=platform_choices(s,w,d,ps)
  from format_teams import MIXED_EVENTS, mixed, anchor
  user_id=career_mode.active_id(s)
+ # Preference reads learned family results, goal, style and specialty. These
+ # are updated only by daily() AFTER all registrations. Keep one kind's
+ # cache at a time, bounded by roster size; load/region/energy remain live.
+ cached_kind=None;preferences={}
  def pick(t,kind,dest,minimum=0):
-  scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
+  nonlocal cached_kind
+  if kind!=cached_kind:preferences.clear();cached_kind=kind
+  scored=[]
+  for i in t:
+   if i not in preferences:preferences[i]=preference(ps[i],kind)
+   scored.append(registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum,pref=preferences[i]))
   cross=kind in MIXED_EVENTS and len(t)>1 and mixed(t,ps)
   if cross and dest==anchor(t,ps):
    scored=[(min(.98,prob+.12*clamp((ps[i]['career']['autonomy']['energy']-15)/70,0,1)/(1+.13*load[i])) if ps[i]['home']!=dest else prob,reason) for i,(prob,reason) in zip(t,scored)]
@@ -230,7 +245,7 @@ def make_registration(s,w,d,ps):
   if user_id in t:
    idx=t.index(user_id);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
-  chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
+  chances=[x[0] for x in scored];avg=chances[0] if len(chances)==1 else statistics.mean(chances);prob=.65*avg+.35*min(chances)
   yes=rng.random()<prob
   if veto:yes=False;prob=0.;scored=[(0.,'user_plan') for _ in t]
   if elite_day and kind in ('reload_elite','victory_duo_reload') and any(ps[i]['home']==dest for i in t):
