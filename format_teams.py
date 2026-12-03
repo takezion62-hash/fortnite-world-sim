@@ -1,5 +1,5 @@
 """Persistent independent format rosters. All memberships, roles and results are fictional."""
-import random, statistics
+import random, statistics, zlib
 import career_mode
 from collections import defaultdict, Counter
 REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
@@ -7,8 +7,26 @@ REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
 SLOTS={'br_duo':2,'reload_duo':2,'reload_elite':2,'zb_duo':2,'zb_reload_duo':2,'br_trio':3,'br_squad':4,'console_duo':2,'unreal_duo':2}
 EVENT_SLOT={'cash_duos':'br_duo','victory_duo_br':'br_duo','championship_cup':'br_duo','victory_duo_reload':'reload_duo','reload_elite':'reload_elite','reload_world':'reload_elite','zb_duo_cash':'zb_duo','zb_reload_duo_cash':'zb_reload_duo','cash_trios':'br_trio','performance':'br_trio','cash_squads':'br_squad','victory_squad_br':'br_squad','console_cash':'console_duo','unreal_cup':'unreal_duo'}
 LABELS={'br_duo':'BR デュオ','reload_duo':'Reload デュオ','reload_elite':'Reload Elite','zb_duo':'Zero Build デュオ','zb_reload_duo':'Zero Build Reload','br_trio':'BR トリオ','br_squad':'BR スクワッド','console_duo':'Console デュオ','unreal_duo':'Unreal デュオ'}
+# Open-format lineups only. Championship shares br_duo but remains home-only.
+MIXED_SLOTS=frozenset(('br_duo','reload_duo','zb_duo','zb_reload_duo','br_trio','br_squad'))
+MIXED_EVENTS=frozenset(k for k,v in EVENT_SLOT.items() if v in MIXED_SLOTS and k!='championship_cup')
+def mixed_active(s,w,slot):return slot in MIXED_SLOTS and w>=s.get('mixed_teams_start_week',10**12)
+def mixed(members,ps):return any(ps[i]['home']!=ps[members[0]]['home'] for i in members[1:])
+def anchor(members,ps):
+ counts=Counter(ps[i]['home'] for i in members)
+ if len(counts)==1:return next(iter(counts))
+ best=sorted(r for r,n in counts.items() if n==max(counts.values()))
+ return best[zlib.crc32('|'.join(sorted(members)).encode())%len(best)]
+def travel_interest(p):
+ a=p['career'].get('autonomy',{});c=p['career']
+ return c.get('base_travel',p['travel_tendency'])+.45*(a.get('specialty')=='overseas')+.15*(a.get('style')=='traveler')+.10*(a.get('goal')=='overseas')+.002*p['abilities']['adaptability']
+def mixed_summary(s):
+ homes={p['id']:p['home'] for p in s['players']}
+ return {slot:sum(any(homes[i]!=homes[m[0]] for i in m[1:]) for m,*_ in s.get('format_teams',{}).get(slot,[])) for slot in sorted(MIXED_SLOTS)}
 def active(s,w):return w>=s.get('format_teams_start_week',10**12)
 def prepare(s):
+ s.setdefault('mixed_teams_start_week',s['week']+1)
+ s['rules']['mixed_teams_v52']={'first_week':s['mixed_teams_start_week'],'slots':sorted(MIXED_SLOTS),'events':sorted(MIXED_EVENTS),'target_share':.03,'migration':'up to 20 non-user domestic teams per region and slot, once at week boundary; later natural free agents only','notes':'Fictional open lineups; stable base; individual overseas accounting; protected cups unchanged'}
  s.setdefault('format_teams_start_week',s['week']+1)
  s.setdefault('format_teams',{})
  s.setdefault('format_team_changes',[])
@@ -45,6 +63,31 @@ def observe(s):
    score=.55+.45*(1-(finals[t]-1)/max(1,len(finals)-1)) if t in finals else .55*(1-(quals.get(t,len(quals))-1)/max(1,len(quals)-1)) if quals else .1
    scores[slot][t].append(score)
  return scores
+def form_mixed(s,w,slot,size,ps,byhome,ratings,keep,changes):
+ rr=random.Random(str(s['seed'])+':mixed:'+str(w)+':'+slot)
+ target=max(1,int(.03*sum(1 for p in ps.values() if eligible(p,slot,w))/size))
+ budget=max(0,target-sum(mixed(rec[0],ps) for rec in keep))
+ if not budget:return
+ interests={i:travel_interest(ps[i]) for r in REGIONS for i in byhome[r]}
+ pools={r:sorted(byhome[r],key=lambda i:(-interests[i],i))[:80] for r in REGIONS}
+ taken=set()
+ for _ in range(budget):
+  available=[r for r in REGIONS if pools[r]]
+  if len(available)<2 or sum(len(pools[r]) for r in available)<size:break
+  lead_region=max(available,key=lambda r:(interests[pools[r][0]],r))
+  lead=pools[lead_region].pop(0);members=[lead];regions={lead_region}
+  for _ in range(size-1):
+   others=[r for r in REGIONS if pools[r] and r not in regions]
+   options=others or [r for r in REGIONS if pools[r]]
+   candidates=[i for r in options for i in pools[r][:16]]
+   chosen=max(candidates,key=lambda i:-abs(ratings[lead]-ratings[i])*.65+6*interests[i]+(3 if ps[i]['career']['role'] not in {ps[m]['career']['role'] for m in members} else 0)+rr.uniform(-3,3))
+   r=ps[chosen]['home'];pools[r].remove(chosen);members.append(chosen);regions.add(r)
+  members.sort();spread=max(ratings[i] for i in members)-min(ratings[i] for i in members)
+  chem=round(max(45,min(94,78-.45*spread+4*statistics.mean(ps[i]['abilities']['adaptability'] for i in members)/100+rr.gauss(0,3))),2)
+  keep.append([members,chem,w,.5,0]);taken.update(members)
+  changes.append({'week':w,'slot':slot,'action':'join','members':members,'mixed':True})
+ for r in REGIONS:byhome[r]=[i for i in byhome[r] if i not in taken]
+
 def update(s,w,ps):
  if not active(s,w):return
  observed=observe(s);changes=[]
@@ -53,6 +96,12 @@ def update(s,w,ps):
  for idx,(slot,size) in enumerate(SLOTS.items()):
   rng=random.Random(s['seed']+3700019*w+100003*idx)
   old=s['format_teams'].get(slot,[]);used=set();keep=[]
+  mix=mixed_active(s,w,slot);released=set()
+  if mix and w==s['mixed_teams_start_week'] and old:
+   for r in REGIONS:
+    candidates=[rec for rec in old if ps[rec[0][0]]['home']==r and not mixed(rec[0],ps) and career_mode.PLAYER_ID not in rec[0]]
+    candidates.sort(key=lambda rec:(-statistics.mean(travel_interest(ps[i]) for i in rec[0]),rec[0]))
+    released.update(tuple(rec[0]) for rec in candidates[:min(20,max(0,len(candidates)//50))])
   # Format-specific results, chemistry and loyalty govern retention after four weeks.
   for rec in old:
    members,chem,since,score,entries=rec;t=tuple(members)
@@ -64,7 +113,7 @@ def update(s,w,ps):
     chem=round(max(35,min(99,.85*chem+.15*(62+33*avg))),2)
    loyalty=statistics.mean(ps[i]['career']['loyalty'] for i in t)
    split=entries>0 and w-since>=4 and rng.random()<min(.30,.025+max(0,.55-score)*.4+max(0,75-chem)*.003)*(1-.55*loyalty)
-   if split and not (slot=='reload_elite' and t in qualified):
+   if (split or t in released) and not (slot=='reload_elite' and t in qualified):
     changes.append({'week':w,'slot':slot,'action':'split','members':members});continue
    keep.append([members,chem,since,score,entries]);used.update(t)
   # Legacy Elite qualifiers remain a frozen team even when format rosters are introduced midseason.
@@ -79,6 +128,7 @@ def update(s,w,ps):
    if i in used or not eligible(p,slot,w):continue
    if slot=='reload_elite' and i in locked:continue
    ratings[i]=skill(p,slot);byhome[p['home']].append(i)
+  if mix:form_mixed(s,w,slot,size,ps,byhome,ratings,keep,changes)
   for region in REGIONS:
    pool=byhome[region]
    # Bounded matching window: avoid quadratic searches through the 14,000-player roster.
@@ -107,7 +157,7 @@ def context(s,ps,w):
   for slot,records in s['format_teams'].items():
    byhome={r:[] for r in REGIONS};chem={}
    for members,value,*_ in records:
-    t=tuple(members);byhome[ps[t[0]]['home']].append(t);chem[t]=value
+    t=tuple(members);byhome[anchor(t,ps) if mixed(t,ps) else ps[t[0]]['home']].append(t);chem[t]=value
    rosters[slot]=byhome;chemistry[slot]=chem
  return rosters,chemistry
 def validate(s):
@@ -121,7 +171,7 @@ def validate(s):
   for members,chem,since,score,entries in records:
    assert len(members)==SLOTS[slot] and members==sorted(set(members))
    assert all(i in ps and i not in used for i in members)
-   assert len({ps[i]['home'] for i in members})==1
+   if mixed(members,ps):assert mixed_active(s,since,slot)
    assert 35<=chem<=99 and 1<=since<=s['week'] and 0<=score<=1 and isinstance(entries,int) and entries>=0
    used.update(members)
  return True
@@ -131,6 +181,6 @@ def detail(s,p):
   for members,chem,since,score,entries in s.get('format_teams',{}).get(slot,[]):
    if p['id'] in members:
     rolemap=roles(members,ps)
-    out.append({'slot':slot,'label':LABELS[slot],'members':[{'id':i,'name':ps[i]['name'],'role':rolemap[i]} for i in members],'chemistry':chem,'since':since,'score':score,'entries':entries})
+    out.append({'slot':slot,'label':LABELS[slot],'members':[{'id':i,'name':ps[i]['name'],'role':rolemap[i],'home':ps[i]['home']} for i in members],'mixed':mixed(members,ps),'base_region':anchor(members,ps),'chemistry':chem,'since':since,'score':score,'entries':entries})
     break
  return out

@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Verify cross-region open lineups, migration and regional eligibility
+        run: python3 test_mixed_teams_v52.py
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
   suite_2:
