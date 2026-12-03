@@ -83,7 +83,7 @@ async function autosave(progress=()=>{}){
     const legacy=yield (st.get('current_v19'));
     if(!legacy||legacy.count!==loadedMeta.count||legacy.core!==loadedMeta.core)throw Error('旧形式のセーブが別タブで更新されました');
    }
-   const oldList=yield (st.get(CATALOG))||[];
+   const oldList=(yield st.get(CATALOG))||[];
    const oldManifests=[];
    for(const e of oldList){const m=yield (st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(manifestRef(m))}
    for(const [key,blob] of chunks)yield (st.put(blob,key));
