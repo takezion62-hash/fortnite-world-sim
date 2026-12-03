@@ -9,6 +9,7 @@ def legacy_calendar(data,browser=False):
  s.setdefault('org_expansion_v33_enabled',False)
  s.setdefault('format_teams_start_week',10**12)
  s.setdefault('final100_start_week',10**12)
+ s.setdefault('specialty_start_week',10**12)
  return original_load(s,browser=browser)
 service.load=legacy_calendar
 def legacy_summary(s):

@@ -63,6 +63,7 @@ for region in ('EU','LAN'):
 import daily_engine,copy
 base=service.state
 base['format_teams_start_week']=10**12 # v3.4 reference has no format-specific chemistry
+base['specialty_start_week']=10**12 # reference uses legacy strength arithmetic
 old=copy.deepcopy(base);new=copy.deepcopy(base)
 fast_fn=engine.simulate
 try:

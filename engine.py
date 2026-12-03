@@ -2,6 +2,7 @@
 import argparse, json, random, math, statistics, copy
 import ai
 import tactics
+import autonomous
 import division_v12 as dv
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -46,9 +47,12 @@ def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tact
  def individual(i):
   p=ps[i];return mode_rating(p)+p['form']-(0 if r=='LAN' or p['home']==r else 9*(1-p['abilities']['adaptability']/160))-fatigue.get(i,0)*1.7
  def strength(t):
-  if len(t)==1:return individual(t[0])+0.
-  if team_chemistry is not None:return statistics.mean(individual(i) for i in t)+(team_chemistry.get(tuple(sorted(t)),70)-70)*.09
-  return statistics.mean(individual(i) for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(len(t)==2)
+  n=len(t);reload=table is RE or table is ELITE_FINAL_TABLE
+  def specialized(i):
+   p=ps[i];return individual(i)+autonomous.specialty_strength(p,n,reload,zero_build,r!='LAN' and p['home']!=r)
+  if n==1:return specialized(t[0])+0.
+  if team_chemistry is not None:return statistics.mean(specialized(i) for i in t)+(team_chemistry.get(tuple(sorted(t)),70)-70)*.09
+  return statistics.mean(specialized(i) for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(n==2)
  strengths={t:strength(t) for t in teams}
  bases={t:math.exp((v-75)/21) for t,v in strengths.items()}
  # VR-only formats (including zero-KP knockout) always select V in tactics.choose.
