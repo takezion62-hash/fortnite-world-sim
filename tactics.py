@@ -4,7 +4,13 @@ CODES='APBV'
 # placement adjustment, noise, elimination weight; no change to official scoring or prize rules.
 EFFECT={'A':(-1.8,16.0,1.55),'P':(2.0,10.5,.70),'B':(0.,13.,1.),'V':(2.8,16.,.90)}
 def profile(team,ps):
- n=len(team);risk=energy=fight=rotate=0.;styles=Counter()
+ n=len(team);risk=energy=fight=rotate=0.
+ # Solo is the largest field; no style vote or Counter is needed.
+ if n==1:
+  p=ps[team[0]];a=p['career'].get('autonomy',{});skills=p['abilities']
+  style={'fighter':'aggressive','rotation':'strategist','consistent':'patient','endgame':'closer'}.get(a.get('specialty'),a.get('style','balanced'))
+  return style,(0.+a.get('risk',.5))/n,(0.+a.get('energy',100))/n,((0.+skills['fighting'])-(0.+(skills['rotation']+skills['endgame'])/2))/n
+ styles=Counter()
  for i in team:
   p=ps[i];a=p['career'].get('autonomy',{});risk+=a.get('risk',.5);energy+=a.get('energy',100)
   fight+=p['abilities']['fighting'];rotate+=(p['abilities']['rotation']+p['abilities']['endgame'])/2
