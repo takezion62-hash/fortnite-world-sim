@@ -67,7 +67,10 @@ def tick(s,w,autonomous_mode=False):
    own=next((p for p in pool if p['id']==career_mode.PLAYER_ID),None)
    if own is not None:pool.remove(own);pool.insert(0,own)
   while len(pool)>1:
-   p=pool.pop(0);c=p['career'];q=max(pool[:24] if autonomous_mode else pool,key=lambda x: (autonomous.partner_bonus(p,x) if autonomous_mode else 0)-abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
+   p=pool.pop(0);c=p['career'];candidates=pool[:24] if autonomous_mode else pool
+   if p['id']==career_mode.PLAYER_ID:
+    candidates=sorted(pool,key=lambda x:(abs(rating(p)-rating(x)),x['id']))[:24]
+   q=max(candidates,key=lambda x: (autonomous.partner_bonus(p,x) if autonomous_mode else 0)-abs(rating(p)-rating(x))*1.4+(7 if x['career']['role']!=c['role'] else 0)+rng.uniform(-7,7)-(30 if c['duo_history'] and c['duo_history'][-1]['action']=='split' and c['duo_history'][-1]['partner']==x['id'] and len(pool)>1 else 0));pool.remove(q);i,j=p['id'],q['id'];chem=round(clamp(86-abs(rating(p)-rating(q))*.6+(4 if c['role']!=q['career']['role'] else -4)+rng.gauss(0,4),45,98),2)
    for x,other in [(p,j),(q,i)]:x['duo_id']=other;x['duo_chemistry']=chem;x['career']['duo_since']=w;x['career']['duo_history'].append({'week':w,'action':'join','partner':other})
    log('duo',[i,j],chemistry=chem)
  # Fictional organizations scout in-region and make bounded contracts. Prize money untouched.
