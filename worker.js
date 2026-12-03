@@ -142,11 +142,25 @@ async function handle(m){try{
  }
  else if(m.op==='advance_days'){
   if(!initialized)throw Error('セーブ未読込');if(!Number.isInteger(m.arg)||m.arg<1||m.arg>84)throw Error('進行日数が不正');
+  // Bound each in-place simulation, audit and save to a single week at most.
+  // Align long requests to week boundaries so completed chunks can be reused.
+  // No intermediate full roster/overview transfer; only verified checkpoints.
+  let done=0;
   try{
-   progress('大会・選手AIを処理中…');py.runPython('service.advance_days_browser('+m.arg+')');
-   await autosave(progress);progress('保存完了・表示データを準備中…');
+   let offset=m.arg>7?py.runPython('service.state["day_offset"]'):0;
+   if(!Number.isInteger(offset)||offset<0||offset>6)throw Error('進行日付が不正です');
+   while(done<m.arg){
+    const batch=Math.min(m.arg-done,7-offset);
+    const end=done+batch;
+    progress('進行 '+done+' / '+m.arg+'日 · 次の'+batch+'日を処理中…');
+    py.runPython('service.advance_days_browser('+batch+')');
+    await autosave(v=>progress('進行 '+done+' / '+m.arg+'日保存済み · '+v));
+    done=end;offset=0;
+    progress('進行 '+done+' / '+m.arg+'日 · 保存確認済み');
+   }
+   progress('保存完了・表示データを準備中…');
    result=JSON.parse(py.runPython('json.dumps(service.summary(browser=True),ensure_ascii=False)'));
-  }catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('進行を中断しました。保存済み世代から再開してください: '+String(e))}
+  }catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('進行を中断しました（'+done+' / '+m.arg+'日分の保存確認済み）。保存済み世代から再開してください: '+String(e))}
  }
  else {
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0;loadedManifest=null}

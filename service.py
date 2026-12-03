@@ -434,8 +434,11 @@ def summary(browser=False):
   if cached is not None and cached[0] is w and w is not s['weeks'][-1]:
    pool,compact=cached[1:]
   else:
-   pool=sum(e['pool'] for e in w['events'])
-   compact=[dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']) for e in w['events']]
+   # ArchivedWeek['events'] decompresses the week. Materialize only once.
+   rows=w['events']
+   pool=sum(e['pool'] for e in rows)
+   compact=[dict(week=w['week'],sessions=event_dates(w['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[i] for i in e['results'][0]['players']],prize=e['results'][0]['prize_each']) for e in rows]
+   del rows
    if w is not s['weeks'][-1]:_week_summary_cache[w['week']]=(w,pool,compact)
   old+=pool;weeks.append({'week':w['week'],'start_date':week_date(w['week']),'end_date':week_date(w['week'],6),'pool':pool,'total':old})
   events.extend(compact)
