@@ -17,7 +17,8 @@ assert service.restore_finish(browser=True)==expected_summary
 assert service.dump()==expected
 # Fail closed on a partially mutated state. The worker must not save that state.
 original=service.daily_engine.advance
-def fail(s,n,previous=None):
+def fail(s,n,previous=None,archive_week=None):
+ assert archive_week is service.archive_week
  s['players'][0]['total']+=1
  raise RuntimeError('simulated interrupted advance')
 service.daily_engine.advance=fail
