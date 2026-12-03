@@ -14,87 +14,139 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Balanced with measured runtimes from run 47097882307. All regression tests remain.
+# Each runner has an isolated checkout; no save fixtures or mutable state are shared.
 jobs:
-  test:
+  suite_1:
+    name: Regression suite 1
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Verify optional user career, training, participation and save compatibility
-        run: |
-          python3 test_career_v50.py
-          node test_career_v50.js
-      - name: Verify versioned prize boosts and historical prize preservation
-        run: python3 test_prize_boost_v40.py
-      - name: Verify player specializations, distinct behavior and legacy saves
-        run: python3 test_specialties_v39.py
-      - name: Verify memory-efficient browser progression and save ordering
-        run: |
-          python3 test_browser_memory_v381.py
-          node test_browser_memory_v381.js
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
-      - name: Verify independent format teams and migration
-        run: python3 test_format_teams_v37.py
-      - name: Verify save generations, atomic verification and archive compatibility
-        run: |
-          python3 test_save_generations_v353.py
-          node test_save_generations_v353.js
-      - name: Verify native backup archive and recovery progress UI
-        run: |
-          python3 test_recovery_archive_v352.py
-          node test_recovery_ui_v352.js
+  suite_2:
+    name: Regression suite 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check lightweight saves, incremental validation and benchmark
+        run: python3 legacy_calendar_test.py test_lightweight.py
       - name: Verify non-destructive save recovery and snapshot syntax
         run: |
           python3 test_recovery_v351.py
           node --check worker.js
-      - name: Verify exact match equivalence and simulation benchmark
-        run: python3 test_simulation_v35.py
-      - name: Verify lightweight browser payload, history cache and incremental audit
-        run: |
-          python3 test_perf_v34.py
-          node --check worker.js
-      - name: Verify expanded organizations, contracts and team directory
-        run: |
-          python3 test_org_expansion.py
-          node test_team_directory.js
-      - name: Verify weekly recurring cup schedule, saves and results
-        run: python3 test_weekly_cups.py
-      - name: Verify decision policy and migration
-        run: python3 legacy_calendar_test.py test_entry_policy.py
-      - name: Verify new tournament modes, prizes and migration
-        run: python3 legacy_calendar_test.py test_more_cups.py
-      - name: Verify Reload Elite Series and choice policy
-        run: python3 legacy_calendar_test.py test_reload_elite.py
-      - name: Verify platform cups and concurrent tournament choices
-        run: python3 legacy_calendar_test.py test_platform_cups.py
-      - name: Run tournament and save regression
-        run: python3 legacy_calendar_test.py test_tournament_expansion.py
-      - name: Compare old Victory Cup rules and verify progressed save migration
-        run: python3 legacy_calendar_test.py test_victory_migration.py
-      - name: Test daily stages and payout timing
-        run: python3 legacy_calendar_test.py test_daily_engine.py
-      - name: Verify team cash qualifiers, payouts and migration
-        run: python3 legacy_calendar_test.py test_team_cash.py
-      - name: Verify all-region participation and migration
-        run: python3 legacy_calendar_test.py test_unlimited_travel.py
-      - name: Check lightweight saves, incremental validation and benchmark
-        run: python3 legacy_calendar_test.py test_lightweight.py
-      - name: Verify competitive article facts and save compatibility
-        run: python3 legacy_calendar_test.py test_editorial.py
       - name: Verify autonomous career decisions and migration
         run: python3 legacy_calendar_test.py test_autonomous.py
-      - name: Verify adaptive in-match tactics and historical migration
-        run: python3 legacy_calendar_test.py test_tactics.py
-      - name: Verify read-only per-match replay and round availability
-        run: python3 legacy_calendar_test.py test_replay.py
+      - name: Compare old Victory Cup rules and verify progressed save migration
+        run: python3 legacy_calendar_test.py test_victory_migration.py
       - name: Verify tournament and replay profile links
         run: node test_profile_links.js
       - name: Verify match commentary
         run: node test_commentary.js
       - name: Verify next-match tactics without spoilers
         run: node test_next_plan.js
+  suite_3:
+    name: Regression suite 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tournament and save regression
+        run: python3 legacy_calendar_test.py test_tournament_expansion.py
+      - name: Verify lightweight browser payload, history cache and incremental audit
+        run: python3 test_perf_v34.py
+      - name: Verify expanded organizations, contracts and team directory
+        run: |
+          python3 test_org_expansion.py
+          node test_team_directory.js
+      - name: Verify adaptive in-match tactics and historical migration
+        run: python3 legacy_calendar_test.py test_tactics.py
       - name: Verify race analysis and tournament-specific rules
         run: |
           node test_race.js
           python3 legacy_calendar_test.py test_race_rules.py
+  suite_4:
+    name: Regression suite 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify independent format teams and migration
+        run: python3 test_format_teams_v37.py
+      - name: Test daily stages and payout timing
+        run: python3 legacy_calendar_test.py test_daily_engine.py
+      - name: Verify platform cups and concurrent tournament choices
+        run: python3 legacy_calendar_test.py test_platform_cups.py
+      - name: Verify decision policy and migration
+        run: python3 legacy_calendar_test.py test_entry_policy.py
+      - name: Verify save generations, atomic verification and archive compatibility
+        run: |
+          python3 test_save_generations_v353.py
+          node test_save_generations_v353.js
+      - name: Verify competitive article facts and save compatibility
+        run: python3 legacy_calendar_test.py test_editorial.py
+  suite_5:
+    name: Regression suite 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify versioned prize boosts and historical prize preservation
+        run: python3 test_prize_boost_v40.py
+      - name: Verify player specializations, distinct behavior and legacy saves
+        run: python3 test_specialties_v39.py
+      - name: Verify new tournament modes, prizes and migration
+        run: python3 legacy_calendar_test.py test_more_cups.py
+      - name: Verify team cash qualifiers, payouts and migration
+        run: python3 legacy_calendar_test.py test_team_cash.py
+      - name: Verify native backup archive and recovery progress UI
+        run: |
+          python3 test_recovery_archive_v352.py
+          node test_recovery_ui_v352.js
+      - name: Verify read-only per-match replay and round availability
+        run: python3 legacy_calendar_test.py test_replay.py
+  suite_6:
+    name: Regression suite 6
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify weekly recurring cup schedule, saves and results
+        run: python3 test_weekly_cups.py
+      - name: Verify optional user career, training, participation and save compatibility
+        run: |
+          python3 test_career_v50.py
+          node test_career_v50.js
+      - name: Verify memory-efficient browser progression and save ordering
+        run: |
+          python3 test_browser_memory_v381.py
+          node test_browser_memory_v381.js
+      - name: Verify exact match equivalence and simulation benchmark
+        run: python3 test_simulation_v35.py
+      - name: Verify all-region participation and migration
+        run: python3 legacy_calendar_test.py test_unlimited_travel.py
+      - name: Verify Reload Elite Series and choice policy
+        run: python3 legacy_calendar_test.py test_reload_elite.py
+  test:
+    # Preserve the original required check name and fail closed on any failed/skipped suite.
+    name: test
+    if: ${{ always() }}
+    needs: [suite_1, suite_2, suite_3, suite_4, suite_5, suite_6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every regression suite to succeed
+        env:
+          SUITE_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          results = json.loads(os.environ['SUITE_RESULTS'])
+          expected = {f'suite_{i}' for i in range(1, 7)}
+          print(json.dumps(results, indent=2))
+          if set(results) != expected or any(v['result'] != 'success' for v in results.values()):
+              sys.exit('One or more required regression suites did not succeed')
+          print('All six regression suites passed')
+          PY
