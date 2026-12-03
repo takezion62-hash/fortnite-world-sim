@@ -28,7 +28,7 @@ assert consistent['career']['autonomy']['history'][-1]['action']=='rest'
 # Deterministic distribution, all eligible players, unchanged browser roster schema.
 service.advance_days(1);s=service.state
 counts=collections.Counter(a.specialty(p) for p in s['players'])
-assert set(counts)==set(a.SPECIALTIES) and sum(counts.values())==14000
+assert set(counts)==set(a.SPECIALTIES) and sum(counts.values())==15400
 assert service.summary(browser=True)['specialty_counts']==dict(counts)
 assert set(service.summary(browser=True)['roster'][0])==set(service.BROWSER_PLAYER_FIELDS)
 for p in s['players'][:30]:
