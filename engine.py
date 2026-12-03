@@ -38,7 +38,13 @@ def chunks(a,n,rng):
  a=list(a);rng.shuffle(a);k=math.ceil(len(a)/n);return [a[i::k] for i in range(k)] if k else []
 
 def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tactical=False,target=None,prior=None,vr_priority=False,zero_build=False,platform_specialty=False,team_chemistry=None):
- rows={t:dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in teams}
+ # Dense round-local indices replace repeated tuple hashing in the match loop.
+ # Keep original team order (including duplicate inputs' historical semantics).
+ unique=list(dict.fromkeys(teams))
+ indices=list(range(len(unique)))
+ if len(unique)!=len(teams):
+  lookup={t:i for i,t in enumerate(unique)};indices=[lookup[t] for t in teams]
+ rows=[dict(players=list(t),points=0,kills=0,vr=0,placement_sum=0,matches=[]) for t in unique]
  # Preserve the legacy arithmetic and random draw order. Singleton means are exact.
  fatigue=fatigue or {}
  def mode_rating(p):
@@ -54,28 +60,30 @@ def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tact
   if n==1:return specialized(t[0])+0.
   if team_chemistry is not None:return statistics.mean(specialized(i) for i in t)+(team_chemistry.get(tuple(sorted(t)),70)-70)*.09
   return statistics.mean(specialized(i) for i in t)+(statistics.mean(ps[i]['duo_chemistry'] for i in t)-70)*.09*(n==2)
- strengths={t:strength(t) for t in teams}
- bases={t:math.exp((v-75)/21) for t,v in strengths.items()}
+ strengths=[strength(t) for t in unique]
+ bases=[math.exp((v-75)/21) for v in strengths]
  # VR-only formats (including zero-KP knockout) always select V in tactics.choose.
  # Avoid constructing profiles, score cutoffs and effect dictionaries for those rounds.
  fixed_v=tactical and (mode in ('vr','vr100') or (vr_priority and kp==0))
  dynamic=tactical and not fixed_v
  if dynamic:
-  profiles={t:tactics.profile(t,ps) for t in teams};prior=prior or {};prior_points={t:prior.get(t,{}).get('points',0) for t in teams};prior_vr={t:prior.get(t,{}).get('vr',0) for t in teams}
+  profiles=[tactics.profile(t,ps) for t in unique];prior=prior or {};prior_points=[prior.get(t,{}).get('points',0) for t in unique];prior_vr=[prior.get(t,{}).get('vr',0) for t in unique]
   target=max(1,min(len(teams),target if target is not None else max(1,len(teams)//5)))
  if tactical:
-  for row in rows.values():row['tactics']=''
+  for row in rows:row['tactics']=''
  # Lobby sizes are stable over matches; cache exact placement multipliers by size.
  placement_weights={}
  v_effect=tactics.EFFECT['V']
  table_len=len(table)
  for m in range(matches):
   if dynamic:
-   points={t:prior_points[t]+rows[t]['points'] for t in teams}
-   played=m+int(bool(prior));cutoff=sorted(points.values(),reverse=True)[target-1] if played and teams else None
-   chosen={t:tactics.choose(profiles[t],mode,kp,played,matches,points[t],cutoff,prior_vr[t]+rows[t]['vr'],vr_priority) for t in teams}
-   effects={t:tactics.EFFECT[chosen[t]] for t in teams}
-  for li,lobby in enumerate(chunks(teams,cap,rng),1):
+   points=[p+row['points'] for p,row in zip(prior_points,rows)]
+   played=m+int(bool(prior));cutoff=sorted(points,reverse=True)[target-1] if played and teams else None
+   chosen=[tactics.choose(profile,mode,kp,played,matches,point,cutoff,pvr+row['vr'],vr_priority) for profile,point,pvr,row in zip(profiles,points,prior_vr,rows)]
+   effects=[tactics.EFFECT[code] for code in chosen]
+  # Shuffle and sort identical population positions; choices use identical weights
+  # and random draws. Only the temporary representation differs.
+  for li,lobby in enumerate(chunks(indices,cap,rng),1):
    if dynamic:ordered=sorted(lobby,key=lambda t:strengths[t]+effects[t][0]+rng.gauss(0,effects[t][1]),reverse=True)
    elif fixed_v:ordered=sorted(lobby,key=lambda t:strengths[t]+v_effect[0]+rng.gauss(0,v_effect[1]),reverse=True)
    else:ordered=sorted(lobby,key=lambda t:strengths[t]+rng.gauss(0,13),reverse=True)
@@ -86,13 +94,13 @@ def simulate(teams,ps,r,rng,matches,cap,table,kp,mode='points',fatigue=None,tact
    if dynamic:weights=[bases[t]*factor*effects[t][2] for t,factor in zip(ordered,factors)]
    elif fixed_v:weights=[bases[t]*factor*v_effect[2] for t,factor in zip(ordered,factors)]
    else:weights=[bases[t]*factor for t,factor in zip(ordered,factors)]
-   kills=Counter(rng.choices(ordered,weights=weights,k=(n-1)*len(ordered[0])))
+   kills=Counter(rng.choices(ordered,weights=weights,k=(n-1)*len(unique[ordered[0]])))
    for i,t in enumerate(ordered,1):
     x=rows[t];v=int(i==1);k=kills[t];pt=100*v if mode=='vr100' else v if mode=='vr' else (table[i-1] if i<=table_len else 0)+k*kp
     x['points']+=pt;x['kills']+=k;x['vr']+=v;x['placement_sum']+=i;x['matches'].append([m+1,li,i,k,pt])
     if fixed_v:x['tactics']+='V'
     elif dynamic:x['tactics']+=chosen[t]
- result=sorted(rows.values(),key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
+ result=sorted(rows,key=lambda x:(-x['points'],-x['vr'],-x['kills'],x['placement_sum'],x['players']))
  for i,x in enumerate(result,1):x['rank']=i
  return result
 

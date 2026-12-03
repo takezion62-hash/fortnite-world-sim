@@ -132,6 +132,10 @@ jobs:
         run: python3 legacy_calendar_test.py test_tournament_expansion.py
       - name: Verify lightweight browser payload, history cache and incremental audit
         run: python3 test_perf_v34.py
+      - name: Verify dense-index simulation exactness and benchmark against previous version
+        run: |
+          git fetch --no-tags --depth=1 origin ffef55e7c19339fafc1ccf9c1398789d4a30ae8d
+          python3 test_match_performance_v535.py
       - name: Verify expanded organizations, contracts and team directory
         run: |
           python3 test_org_expansion.py
