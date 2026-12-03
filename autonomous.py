@@ -1,5 +1,6 @@
 """Local, bounded, deterministic decision policies for fictional game careers."""
 import random, statistics, math
+import career_mode
 from collections import Counter
 from datetime import date,timedelta
 REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
@@ -219,9 +220,13 @@ def make_registration(s,w,d,ps):
  platform_selection=platform_choices(s,w,d,ps)
  def pick(t,kind,dest,minimum=0):
   scored=[registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum) for i in t]
+  veto=False
+  if career_mode.PLAYER_ID in t and career_mode.config(s):
+   idx=t.index(career_mode.PLAYER_ID);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
+  if veto:yes=False;prob=0.;scored=[(0.,'user_plan') for _ in t]
   if elite_day and kind in ('reload_elite','victory_duo_reload') and dest==ps[t[0]]['home']:
    allowed=elite_selection.get(tuple(sorted(t)),False) if kind=='reload_elite' else not (any(i in elite_members for i in t) if separate else elite_selection.get(tuple(sorted(t)),False))
    if not allowed:
@@ -322,11 +327,19 @@ def daily(s,w,d,ps,events,pending):
     for i in team:workload[i]+=1
  today=(date(2026,4,1)+timedelta(days=(w-1)*7+d)).isoformat()
  for i,p in ps.items():
+  if career_mode.controlled(s,p) and p.get('joined_week',1)>w:continue
   c=p['career'];a=c['autonomy'];before=a['energy'];load=workload[i];focus=a['focus'];gain=0
+  override=career_mode.daily_override(s,p,load) if i==career_mode.PLAYER_ID else None
   k=specialty(p);rest_threshold=72 if k=='consistent' else 58 if k=='fighter' else 65
   if load:
    action='competition';reason=f'本日{load}大会・ラウンドに参加';energy=before-(4.5 if k=='consistent' else 5)*load+3
-  elif before<rest_threshold or c['fatigue']>65:
+  elif override and override[0]=='rest':
+   action='rest';reason='育成：指定した休息';energy=before+35;c['fatigue']=round(max(0,c['fatigue']-8),2)
+  elif override and override[0]=='training' and before>=20:
+   action='training';focus=override[1];reason='育成：指定した重点練習';energy=before-12
+   old=p['abilities'][focus];gain=(.18+.32*before/100)*c['work_ethic']*(1.15 if SPECIALTY_FOCUS.get(k)==focus else 1)
+   p['abilities'][focus]=round(min(99,old+gain),2);gain=round(p['abilities'][focus]-old,2)
+  elif (override and override[0]=='training') or before<rest_threshold or c['fatigue']>65:
    action='rest';reason='疲労回復を優先';energy=before+22
   else:
    action='training';reason='目標に合わせた重点練習';energy=before-4

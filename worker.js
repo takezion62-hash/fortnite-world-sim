@@ -2,7 +2,7 @@ let py, initPromise, savedCount=0, savedCompleted=0, initialized=false, loadedMe
 async function init(){
  importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
  py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
- const files=['ai.py','division_v12.py','engine.py','editorial.py','autonomous.py','tactics.py','daily_engine.py','format_teams.py','service.py','initial.json','roster_expansion_07.json'];
+ const files=['ai.py','division_v12.py','engine.py','editorial.py','autonomous.py','tactics.py','daily_engine.py','format_teams.py','career_mode.py','service.py','initial.json','roster_expansion_07.json'];
  await Promise.all(files.map(async f=>{const resp=await fetch(new URL(f,self.location.href),{cache:'no-cache'});if(!resp.ok)throw Error('Missing '+f);py.FS.writeFile(f,await resp.text());}));
  py.runPython('import sys; sys.path.insert(0,"."); import service,json');
 }
@@ -132,6 +132,14 @@ async function handle(m){try{
  else if(m.op==='generations')result=await listGenerations();
  else if(m.op==='restore_generation'){if(typeof m.arg!=='string'||!(await listGenerations()).some(x=>x.revision===m.arg))throw Error('世代が見つかりません');result=await restore(progress,m.arg);await autosave(progress)}
  else if(m.op==='autosave'){if(!initialized)throw Error('セーブ未読込');result=await autosave(progress)}
+ else if(['career_create','career_plan'].includes(m.op)){
+  if(!initialized)throw Error('セーブ未読込');
+  py.globals.set('request_json',JSON.stringify({op:m.op,arg:m.arg??null}));
+  // Both career commands validate their input before mutation; persist before returning UI state.
+  py.runPython('req=json.loads(request_json); service.career_command(req["op"],req["arg"],browser=True)');
+  try{await autosave(progress);result=JSON.parse(py.runPython('json.dumps(service.summary(browser=True),ensure_ascii=False)'))}
+  catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('育成設定の保存を確認できません。再読み込みしてください: '+String(e))}
+ }
  else if(m.op==='advance_days'){
   if(!initialized)throw Error('セーブ未読込');if(!Number.isInteger(m.arg)||m.arg<1||m.arg>84)throw Error('進行日数が不正');
   try{

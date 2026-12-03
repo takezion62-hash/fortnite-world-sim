@@ -1,5 +1,6 @@
 """Persistent independent format rosters. All memberships, roles and results are fictional."""
 import random, statistics
+import career_mode
 from collections import defaultdict, Counter
 REGIONS=('EU','NAC','NAW','BR','ASIA','ME','OCE')
 # FNCS/Division/Practice/World continue using the original duo_id and qualification slots.
@@ -82,6 +83,7 @@ def update(s,w,ps):
    pool=byhome[region]
    # Bounded matching window: avoid quadratic searches through the 14,000-player roster.
    pool.sort(key=lambda i:ratings[i]+rng.uniform(-12,12))
+   if career_mode.PLAYER_ID in pool:pool.remove(career_mode.PLAYER_ID);pool.append(career_mode.PLAYER_ID)
    while len(pool)>=size:
     lead=pool.pop();members=[lead]
     while len(members)<size:
