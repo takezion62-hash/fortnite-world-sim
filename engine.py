@@ -242,7 +242,18 @@ def more_pool(kind,r):
  size,lobby,q,f,vr,*_=MORE_CUPS[kind]
  return size*vr*f*math.ceil(MORE_CAPS[kind][r]/lobby) if vr else size*sum(MORE_PRIZES[kind][r])
 
-def event_money(kind,x,prizes):
+# V4.0 fictional prize boost; original tables remain for historical validation.
+BOOST_CASH=frozenset(('cash','cash_duos','cash_trios','cash_squads','zb_duo_cash','zb_reload_duo_cash','console_cash'))
+BOOST_KINDS=BOOST_CASH|{'victory_squad_br'}
+def boost_active(s,w,kind):
+ return kind in BOOST_KINDS and w>=s.get('prize_boost_start_week',10**12)
+def boost_value(amount):return (3*amount+1)//2
+def event_prizes(kind,prizes,boosted=False):
+ return [boost_value(x) for x in prizes] if boosted and kind in BOOST_CASH else prizes
+def event_money(kind,x,prizes,boosted=False):
+ if boosted and kind=='victory_squad_br':return 100*x['vr']
+ if boosted and kind in BOOST_CASH:
+  return boost_value(prizes[x['rank']-1]) if x['rank']<=len(prizes) else 0
  if kind in PLATFORM_CUPS and PLATFORM_CUPS[kind][4]:return PLATFORM_CUPS[kind][4]*x['vr']
  if kind in MORE_CUPS and MORE_CUPS[kind][4]:return MORE_CUPS[kind][4]*x['vr']
  if kind=='performance':return 400*x['vr']
@@ -410,10 +421,13 @@ def validate(s,previous=None,repair_aggregates=False):
    elif e['qualifier']:
     assert {tuple(x['players']) for x in e['qualifier']}==ent
     limit=e.get('qualifier_cap',{'reload':40,'practice':50,'performance':26,'division1':50}.get(kind,CAPS.get(kind,{}).get(r,len(ent))));assert {tuple(x['players']) for x in e['results']}=={tuple(x['players']) for x in e['qualifier'][:limit]}
+   boosted=e.get('prize_boost_rules',0)==1
+   if boosted:assert boost_active(s,w['week'],kind)
+   assert e.get('prize_boost_rules',0) in (0,1)
    for rank,x in enumerate(e['results'],1):
     t=tuple(x['players']);assert t in ent and t not in seen and x['rank']==rank;seen.add(t)
     assert x['vr']==sum(m[2]==1 for m in x['matches']) and x['kills']==sum(m[3] for m in x['matches']) and x['points']==sum(m[4] for m in x['matches'])
-    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=event_money(kind,x,[] if kind.startswith('division') and not e.get('division_rules') else table)
+    table=s['prize_each_tables'].get(kind,{}).get(r,[]);money=event_money(kind,x,[] if kind.startswith('division') and not e.get('division_rules') else table,boosted)
     assert x['prize_each']==money and x['team_prize']==n*money;payout+=n*money
     for i in t:
      tot[i]+=money;wt[i,w['week']]+=money;vr[i]+=x['vr'];wins[i]+=int(rank==1 and not kind.startswith('victory'));bykind[i][kind]+=money;byregion[i][r]+=money
@@ -436,10 +450,11 @@ def validate(s,previous=None,repair_aggregates=False):
     assert n==size and e['more_cup_rules']==1 and e['qualifier_cap']==MORE_CAPS[kind][r] and e['completed_offset']==day and scheduled(s,w['week'],kind,weeks)
     assert len(e['qualifier'])==len(ent) and len(e['results'])==min(MORE_CAPS[kind][r],len(ent))
     assert all(len(x['matches'])==qgames for x in e['qualifier']) and all(len(x['matches'])==fgames for x in e['results'])
+    if boosted and kind=='victory_squad_br':vrprize=100
     if vrprize:
      lobby_count=math.ceil(len(e['results'])/lobby);winners=Counter((m[0],m[1]) for x in e['results'] for m in x['matches'] if m[2]==1)
      assert len(winners)==fgames*lobby_count and all(v==1 for v in winners.values()) and payout==size*vrprize*fgames*lobby_count
-    else:assert payout==size*sum(MORE_PRIZES[kind][r][:len(e['results'])])
+    else:assert payout==size*sum(event_prizes(kind,MORE_PRIZES[kind][r],boosted)[:len(e['results'])])
    if kind in PLATFORM_CUPS:
     size,lobby,q,f,vrprize,weeks,day,mode=PLATFORM_CUPS[kind]
     assert n==size and r in R and scheduled(s,w['week'],kind,weeks) and e['completed_offset']==day
@@ -454,7 +469,7 @@ def validate(s,previous=None,repair_aggregates=False):
     size,limit,paid,schedule=TEAM_CASH[kind];assert n==size and e['qualifier_cap']==limit and e['completed_offset']==2 and e['team_cash_rules']==1
     assert scheduled(s,w['week'],kind,schedule) and len(e['results'])==min(limit,len(ent))
     assert len(e['qualifier'])==len(ent) and all(len(x['matches'])==10 for x in e['qualifier']) and all(len(x['matches'])==6 for x in e['results'])
-    assert payout==size*sum(TEAM_CASH_PRIZES[kind][r][:len(e['results'])])
+    assert payout==size*sum(event_prizes(kind,TEAM_CASH_PRIZES[kind][r],boosted)[:len(e['results'])])
    if kind=='performance':assert len(e['results'])==(min(33,len(ent)) if e.get('final100_rules') else 26) and payout==4800 and sum(x['vr'] for x in e['results'])==4
    if kind.startswith('division') and e.get('division_rules'):dv.validate_event(e,ps)
    elif kind.startswith('division'):

@@ -354,7 +354,12 @@ def calendar_rules(s):
  pools.update({k:{r:0 for r in ('EU','NAC')} for k in ('division4','division5')})
  pools['practice']={r:2*sum(engine.practice[r]) for r in REGIONS};pools['performance']={r:4800 for r in REGIONS}
  new_caps['performance']={r:26 for r in REGIONS}
- return dict(final100_start_week=s['final100_start_week'],final100_caps=engine.FINAL_100,weekly_cups_start_week=s['weekly_cups_start_week'],legacy_schedule=legacy_schedule,platform_start_week=s['platform_start_week'],platform_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.PLATFORM_SOURCES[k]) for k,v in engine.PLATFORM_CUPS.items()},elite_start_week=s['elite_start_week'],elite_quotas=engine.ELITE_QUOTAS,elite_slots=len(s['elite_slots']),elite_cups={'reload_elite':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_elite']},'reload_world':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_world']}},more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
+ boosted_pools={}
+ for k in sorted(engine.BOOST_CASH):
+  size=1 if k=='cash' else engine.TEAM_CASH[k][0] if k in engine.TEAM_CASH else engine.MORE_CUPS[k][0] if k in engine.MORE_CUPS else engine.PLATFORM_CUPS[k][0]
+  boosted_pools[k]={r:size*sum(engine.event_prizes(k,s['prize_each_tables'][k][r],True)) for r in REGIONS}
+ boosted_pools['victory_squad_br']={r:pools['victory_squad_br'][r]*2 for r in REGIONS}
+ return dict(prize_boost_start_week=s['prize_boost_start_week'],boosted_pools=boosted_pools,final100_start_week=s['final100_start_week'],final100_caps=engine.FINAL_100,weekly_cups_start_week=s['weekly_cups_start_week'],legacy_schedule=legacy_schedule,platform_start_week=s['platform_start_week'],platform_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.PLATFORM_SOURCES[k]) for k,v in engine.PLATFORM_CUPS.items()},elite_start_week=s['elite_start_week'],elite_quotas=engine.ELITE_QUOTAS,elite_slots=len(s['elite_slots']),elite_cups={'reload_elite':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_elite']},'reload_world':{'size':2,'mode':'Reload','source':engine.ELITE_SOURCES['reload_world']}},more_cups_start_week=s['more_cups_start_week'],more_cups={k:dict(size=v[0],lobby=v[1],qual_matches=v[2],final_matches=v[3],vr_prize=v[4],mode=v[7],source=engine.CUP_SOURCES[k]) for k,v in engine.MORE_CUPS.items()},epoch=CALENDAR_EPOCH.isoformat(),date_patterns=date_patterns(),schedule=schedule,pools=pools,qualifier_caps=new_caps,legacy_qualifier_caps=engine.CAPS,legacy_victory_pools=legacy_victory_pools,victory_v14_start=s['victory_v14_start'],victory_lobbies=engine.VICTORY_LOBBIES,world_quotas=engine.QUOTAS,season_weeks=12,extra_start_week=s['extra_start_week'],extra_kinds=engine.EXTRA_KINDS+engine.dv.NEW_KINDS,division_v12_start=s['division_v12_start'],tactics_start_week=s['tactics_start_week'],autonomy_start_week=s['autonomy_start_week'],entry_policy_start_week=s['entry_policy_start_week'],unlimited_travel_start_week=s['unlimited_travel_start_week'],team_cash_start_week=s['team_cash_start_week'],team_cash_kinds=list(engine.TEAM_CASH),team_cash_paid={k:v[2] for k,v in engine.TEAM_CASH.items()})
 
 def travel_summary(s):
  # Count unique foreign regions in each completed/open tournament series for the latest simulated week.
@@ -482,10 +487,10 @@ def replay_race_rules(raw,round_name,segments,pending,team_count):
  if k in engine.PLATFORM_CUPS and engine.PLATFORM_CUPS[k][4]:
   meta.update(mode='vr',vr_prize=engine.PLATFORM_CUPS[k][4]);return meta
  if k.startswith('victory') or k=='performance':
-  meta.update(mode='vr',vr_prize=400 if k=='performance' else engine.MORE_CUPS[k][4] if k in engine.MORE_CUPS else 100);return meta
+  meta.update(mode='vr',vr_prize=400 if k=='performance' else (100 if k=='victory_squad_br' and raw.get('prize_boost_rules') else engine.MORE_CUPS[k][4]) if k in engine.MORE_CUPS else 100);return meta
  table=state['prize_each_tables'].get(k,{}).get(r,[])
  if k=='division1' and not raw.get('division_rules'):table=[]
- meta['prizes']=table[:team_count]
+ meta['prizes']=engine.event_prizes(k,table,bool(raw.get('prize_boost_rules')))[:team_count]
  paid=sum(1 for x in meta['prizes'] if x>0)
  if paid:meta.update(cutoff=paid,cutoff_label='賞金圏')
  return meta

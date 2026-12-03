@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Verify versioned prize boosts and historical prize preservation
+        run: python3 test_prize_boost_v40.py
       - name: Verify player specializations, distinct behavior and legacy saves
         run: python3 test_specialties_v39.py
       - name: Verify memory-efficient browser progression and save ordering

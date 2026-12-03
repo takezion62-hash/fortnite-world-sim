@@ -156,6 +156,7 @@ def platform_choices(s,w,d,ps):
   for k,v in active.items():
    if platform_eligible(p,k):
     pool=engine.platform_pool(k,r)
+    if engine.boost_active(s,w,k) and k in engine.BOOST_CASH:pool=v[0]*sum(engine.event_prizes(k,engine.PLATFORM_PRIZES[k][r],True))
     if v[4]:pool=min(pool,v[4]*v[3]*math.ceil(counts[r,k]/v[1]))
     vals[k]=platform_utility(p,k,pool,counts[r,k])+rr.uniform(-.8,.8)
   values[i]=vals
