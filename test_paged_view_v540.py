@@ -37,6 +37,30 @@ for op,arg,reference in [('player',pid,service.detail(pid)),('event',eid,service
  assert v==reference
  if op=='event':assert all(i in names for rows in v['rounds'].values() for row in rows for i in row['players'])
  if op=='replay':assert all(i in names for row in v['rows'] for i in row['players'])
+# New event tables preserve exact ranks, tactics, payout, stage labels and scoped names.
+# Cover one representative per kind and pending/completed status in real saved data.
+seen_kinds=set()
+for meta in legacy['events']:
+ key=(meta['kind'],bool(meta.get('in_progress')))
+ if key in seen_kinds:continue
+ seen_kinds.add(key);ref=service.event(meta['id'])
+ first=service.event_table({'id':meta['id']})
+ assert first['round_labels']==list(ref['rounds']) and first['round']==next(iter(ref['rounds']))
+ assert first['pool']==ref['pool'] and first['sessions']==ref['sessions']
+ for round_name,rows in ref['rounds'].items():
+  for requested in (0,1,9999):
+   v=service.event_table(dict(id=meta['id'],round=round_name,page=requested))
+   page=min(requested,max(0,(len(rows)-1)//50))
+   assert v['rows']==rows[page*50:page*50+50] and v['count']==len(rows) and v['page']==page,(meta['id'],round_name)
+   assert set(v['names'])=={i for r in v['rows'] for i in r['players']}
+  if rows:
+   q=rows[0]['players'][0].lower()
+   lookup=service.names_for(i for r in rows for i in r['players'])
+   expected=[r for r in rows if any(q in i.lower() or q in lookup[i].lower() for i in r['players'])]
+   v=service.event_table(dict(id=meta['id'],round=round_name,query=q))
+   assert v['rows']==expected[:50] and v['count']==len(expected)
+   if round_name==first['round']:
+    assert len(v['rows'])<=50
 # Scope check: overview and ranking must not inflate any archived week.
 original=service.ArchivedWeek.materialize
 seen=[]
@@ -67,4 +91,11 @@ assert service.restore_finish(browser='paged')==base
 assert service.summary(browser=True)==legacy
 def size(v):return len(json.dumps(v,ensure_ascii=False,separators=(',',':')).encode())
 print('PAGED_PAYLOAD_BENCHMARK',json.dumps(dict(players=base['rosterCount'],weeks=base['week'],previous_bytes=size(legacy),base_bytes=size(base),overview_bytes=size(overview),ranking_bytes=size(service.page_view('ranking')),results_bytes=size(service.page_view('results')),news_bytes=size(service.page_view('news')))))
+large=max((e for e in legacy['events'] if not e.get('in_progress')),key=lambda e:e['entrants'])
+import time
+start=time.perf_counter();full=service.event(large['id']);old_seconds=time.perf_counter()-start
+round_name=max(full['rounds'],key=lambda k:len(full['rounds'][k]))
+start=time.perf_counter();one=service.event_table(dict(id=large['id'],round=round_name));new_seconds=time.perf_counter()-start
+assert one['rows']==full['rounds'][round_name][:50]
+print('EVENT_TABLE_BENCHMARK',json.dumps(dict(round=round_name,entries=one['total'],previous_bytes=size(full),page_bytes=size(one),previous_seconds=round(old_seconds,5),page_seconds=round(new_seconds,5))))
 print('PAGED BROWSER EXACT SUMMARY RANKING CALENDAR NEWS DETAIL SAVE PASS')
