@@ -44,6 +44,19 @@ def counted(self):seen.append(self['week']);return original(self)
 service.ArchivedWeek.materialize=counted
 try:
  service.page_view('overview');service.page_view('ranking');assert seen==[]
+ import time
+ start=time.perf_counter();profile=service.profile_section({'id':pid});fast=time.perf_counter()-start
+ assert seen==[] and 'history' not in profile and 'weekly' not in profile
+ for section in ('graphs','teams','ai','tactics','prizes'):service.profile_section({'id':pid,'section':section})
+ assert seen==[]
+ start=time.perf_counter();reference=service.detail(pid);slow=time.perf_counter()-start
+ seen.clear();rows=[];cursor=None
+ while True:
+  part=service.profile_section(dict(id=pid,section='history',cursor=cursor));assert len(part['rows'])<=50;rows.extend(part['rows']);cursor=part['cursor']
+  if cursor is None:break
+ assert rows==list(reversed(reference['history']))
+ print('PROFILE_LAZY_BENCHMARK',json.dumps(dict(weeks=s['week'],base_bytes=len(json.dumps(profile).encode()),legacy_bytes=len(json.dumps(reference).encode()),base_seconds=round(fast,5),legacy_seconds=round(slow,5))))
+ seen.clear()
  service.page_view('results',{'week':2});assert seen==[2],seen
 finally:service.ArchivedWeek.materialize=original
 # Read models cannot mutate the saved game. Restore with the new protocol.
