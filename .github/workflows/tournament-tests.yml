@@ -92,6 +92,10 @@ jobs:
         run: python3 test_mixed_teams_v52.py
       - name: Verify long-save compact history and exact old-week replay
         run: python3 test_long_history_v531.py
+      - name: Verify lossless save compression, legacy compatibility and size/time benchmark
+        run: |
+          git fetch --no-tags --depth=1 origin f783b29af199938e702cfcfb56dbb287a90b8b43
+          python3 test_save_compression_v537.py
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
   suite_2:
