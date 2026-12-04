@@ -60,6 +60,15 @@ const save=()=>vm.runInContext('autosave()',context);
  assert.equal(store.get(latest.weekKeys[0]),'c');assert.equal(store.get(legacyKey),'old-long-c');
  assert.equal(repackTrace.length,2);
  assert.equal(activeTransactions,0);assert.equal(saveBlob,undefined);
+ // Mobile saves never invoke optional recompression, even with legacy history.
+ vm.runInContext('lowMemory=true',context);
+ const count=repackTrace.length;
+ await save();
+ assert.equal(repackTrace.length,count);
+ latest=store.get('v20-manifest-'+store.get('current_v20').revision);
+ assert.equal(latest.compressionCursor,1);
+ assert.equal(activeTransactions,0);
+ vm.runInContext('lowMemory=false',context);
  const before=new Map(store);corrupt=true;await assert.rejects(save(),/照合/);corrupt=false;assert.deepEqual(store,before);
  quota=true;await assert.rejects(save(),/quota/);quota=false;assert.deepEqual(store,before);
  store.set('current_v20',{revision:'other-tab'});await assert.rejects(save(),/別タブ/);

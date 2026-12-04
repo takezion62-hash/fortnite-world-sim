@@ -28,6 +28,9 @@ const HEAD='current_v20',CATALOG='generations_v20',KEEP=3;
 const manifestKey=id=>'v20-manifest-'+id;
 const weekKey=(id,i)=>'v20-week-'+id+'-'+i;
 let loadedHead=null,loadedManifest=null;
+// Conservative mobile profile. Never run optional historical maintenance on
+// a memory-constrained device while also retaining a live simulation state.
+let lowMemory=false;
 // Safari/WebKit may deactivate an IndexedDB transaction as soon as its
 // request callback returns. Advance the generator synchronously INSIDE
 // each success callback, never through an awaited Promise continuation.
@@ -73,7 +76,7 @@ async function autosave(progress=()=>{}){
  // At most one legacy immutable week per save. Read/decompress outside the
  // IndexedDB write transaction. Old generations keep their original records.
  let cursor=Math.min(previous?.compressionCursor??0,first),migration=null;
- if(cursor<first){
+ if(!lowMemory&&cursor<first){
   const index=cursor,key=weekKeys[index];
   try{
    progress('過去の週データを圧縮中 W'+(index+1)+' / '+first);
@@ -91,7 +94,9 @@ async function autosave(progress=()=>{}){
    progress('過去履歴の圧縮を見送り、通常保存を継続…');
   }
  }
- const baseCursor=cursor>=first?n:cursor;
+ // Mobile level-1 chunks are eligible for later desktop recompression.
+ // Never mark unprocessed chunks as migrated.
+ const baseCursor=lowMemory?cursor:cursor>=first?n:cursor;
  const entry={revision,week:n,day_offset:info.day_offset,total:info.total,event_count:info.event_count,created_at:new Date().toISOString()};
  const d=await db();
  // Stage, read back and verify changed records, then atomically publish the pointer.
@@ -117,8 +122,9 @@ async function autosave(progress=()=>{}){
    for(const [key,blob] of writes)yield (st.put(blob,key));
    yield (st.put(next,manifestKey(revision)));
    progress('保存直後の照合中…');
-   const stored=yield (st.get(manifestKey(revision)));
-   if(!validManifest(stored,revision)||!sameManifest(stored,next))throw Error('セーブ本体の照合に失敗');
+   // Release the large cloned core before reading each changed week.
+   {const stored=yield (st.get(manifestKey(revision)));
+    if(!validManifest(stored,revision)||!sameManifest(stored,next))throw Error('セーブ本体の照合に失敗');}
    for(const [key,blob] of writes)if((yield st.get(key))!==blob)throw Error('週データの照合に失敗');
    for(const key of keys.slice(0,first)){const k=yield (st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
    const keep=[entry,...oldList.filter(e=>e.revision!==revision)].slice(0,KEEP);
@@ -218,6 +224,7 @@ let queue=Promise.resolve();
 self.onmessage=({data:m})=>{queue=queue.then(()=>handle(m))};
 async function handle(m){try{
  if(!initPromise)initPromise=init();await initPromise;
+ if(m.lowMemory===true&&!lowMemory){lowMemory=true;py.runPython('service.SAVE_GZIP_LEVEL=1')}
  let result;
  const progress=v=>self.postMessage({id:m.id,progress:v});
  if(m.op==='restore')result=await restore(progress);
