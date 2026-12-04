@@ -40,6 +40,7 @@ for op,arg,reference in [('player',pid,service.detail(pid)),('event',eid,service
 # New event tables preserve exact ranks, tactics, payout, stage labels and scoped names.
 # Cover one representative per kind and pending/completed status in real saved data.
 seen_kinds=set()
+player_homes={p['id']:p['home'] for p in s['players']}
 for meta in legacy['events']:
  key=(meta['kind'],bool(meta.get('in_progress')))
  if key in seen_kinds:continue
@@ -53,12 +54,14 @@ for meta in legacy['events']:
    page=min(requested,max(0,(len(rows)-1)//50))
    assert v['rows']==rows[page*50:page*50+50] and v['count']==len(rows) and v['page']==page,(meta['id'],round_name)
    assert set(v['names'])=={i for r in v['rows'] for i in r['players']}
+   assert v['homes']=={i:player_homes[i] for r in v['rows'] for i in r['players']}
   if rows:
    q=rows[0]['players'][0].lower()
    lookup=service.names_for(i for r in rows for i in r['players'])
    expected=[r for r in rows if any(q in i.lower() or q in lookup[i].lower() for i in r['players'])]
    v=service.event_table(dict(id=meta['id'],round=round_name,query=q))
    assert v['rows']==expected[:50] and v['count']==len(expected)
+   assert v['homes']=={i:player_homes[i] for r in v['rows'] for i in r['players']}
    if round_name==first['round']:
     assert len(v['rows'])<=50
 # Scope check: overview and ranking must not inflate any archived week.

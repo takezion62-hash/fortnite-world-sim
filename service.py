@@ -729,8 +729,11 @@ def event_table(arg):
  count=len(rows);page=max(0,min(int(arg.get('page',0)),max(0,(count-1)//50)))
  visible=[{k:v for k,v in r.items() if k!='matches'} for r in rows[page*50:page*50+50]]
  final=rounds.get('決勝',[])
+ # Include only displayed players' simulated home regions, not the entire roster.
+ visible_ids={i for r in visible for i in r['players']}
+ visible_players=[p for p in state['players'] if p['id'] in visible_ids]
  return dict(meta,sessions=event_dates(week,k,state['division_v12_start']),round_labels=labels,round=selected,
-  page=page,count=count,total=total,rows=visible,names=names_for(i for r in visible for i in r['players']),
+  page=page,count=count,total=total,rows=visible,names={p['id']:p['name'] for p in visible_players},homes={p['id']:p['home'] for p in visible_players},
   finalists=len(final),paid_players=sum(len(r['players']) for r in final if r.get('prize_each',0)>0))
 def replay_race_rules(raw,round_name,segments,pending,team_count):
  # Rule metadata only: never derive a cutoff from the unrevealed final ranks or payouts.
