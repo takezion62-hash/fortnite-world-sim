@@ -61,7 +61,103 @@ function manifestRef(m){return m?{revision:m.revision,count:m.count,weekKeys:m.w
 function sameManifest(a,b){if(!a||!b||a.core!==b.core)return false;const {core:ac,...ar}=a,{core:bc,...br}=b;return JSON.stringify(ar)===JSON.stringify(br)}
 function validManifest(m,id){return m&&m.version===20&&m.revision===id&&Number.isInteger(m.count)&&m.count>=0&&typeof m.core==='string'&&Array.isArray(m.weekKeys)&&m.weekKeys.length===m.count&&new Set(m.weekKeys).size===m.count&&m.weekKeys.every(k=>typeof k==='string'&&k.startsWith('v20-week-'))&&(m.compressionCursor===undefined||(Number.isInteger(m.compressionCursor)&&m.compressionCursor>=0&&m.compressionCursor<=m.count))}
 async function listGenerations(){const list=await read(CATALOG);return Array.isArray(list)?list:[]}
+// Mobile staging uses the existing V20 records and a separate uncommitted
+// lease. No staged generation becomes visible until the final small transaction.
+const MOBILE_STAGE='pending_v20_mobile';
+async function autosaveMobile(progress){
+ const info=JSON.parse(py.runPython('json.dumps(service.save_info())'));
+ const n=info.week,completed=n-Number(Boolean(info.day_offset));
+ const revision=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+ const previous=loadedManifest,first=previous?Math.max(0,Math.min(savedCount,savedCompleted,n)):0;
+ const keys=previous?previous.weekKeys.slice(0,first):[];
+ for(let i=first;i<n;i++)keys.push(weekKey(revision,i));
+ const nextRef={revision,count:n,weekKeys:keys,compressionCursor:Math.min(previous?.compressionCursor??0,first)};
+ const entry={revision,week:n,day_offset:info.day_offset,total:info.total,event_count:info.event_count,created_at:new Date().toISOString()};
+ const staged=[manifestKey(revision),...keys.slice(first)];
+ const d=await db();
+ // The stage is superseded by another mobile writer, never by its partial data.
+ function* checkHead(st){
+  const head=yield st.get(HEAD);
+  if(!sameHead(head,loadedHead))throw Error('別タブでセーブが更新されました。再読み込みしてください');
+ }
+ function* checkLegacy(st){
+  if(!loadedHead&&loadedMeta){
+   const legacy=yield st.get('current_v19');
+   if(!legacy||legacy.count!==loadedMeta.count||legacy.core!==loadedMeta.core)throw Error('旧形式のセーブが別タブで更新されました');
+  }
+ }
+ function* checkStage(st){
+  yield* checkHead(st);
+  const stage=yield st.get(MOBILE_STAGE);
+  if(stage?.revision!==revision)throw Error('別タブで保存が開始されました。再読み込みしてください');
+ }
+ function* removeStage(st,stage){
+  if(!stage||typeof stage.revision!=='string'||!Array.isArray(stage.keys))return;
+  const head=yield st.get(HEAD),catalog=(yield st.get(CATALOG))||[];
+  if(head?.revision===stage.revision||catalog.some(x=>x.revision===stage.revision))return;
+  for(const key of stage.keys){
+   if(key===manifestKey(stage.revision)||(typeof key==='string'&&key.startsWith('v20-week-'+stage.revision+'-')&&/^\d+$/.test(key.slice(('v20-week-'+stage.revision+'-').length))))yield st.delete(key);
+  }
+ }
+ async function putVerified(key,value,manifest=false){
+  await transactionSteps(d,'readwrite',function*(st){
+   yield* checkStage(st);
+   yield st.put(value,key);
+   const stored=yield st.get(key);
+   if(manifest?(!validManifest(stored,revision)||!sameManifest(stored,value)):stored!==value)throw Error('保存データの照合に失敗');
+  });
+ }
+ try{
+  progress('分割保存の準備中…');
+  await transactionSteps(d,'readwrite',function*(st){
+   yield* checkHead(st);yield* checkLegacy(st);
+   yield* removeStage(st,yield st.get(MOBILE_STAGE));
+   yield st.put({revision,keys:staged},MOBILE_STAGE);
+  });
+  // Scope the large core and each week separately. Python compression is
+  // outside IndexedDB transactions; release each JS value before the next.
+  progress('セーブ本体を圧縮中…');
+  {
+   const core=py.runPython('service.save_core()');
+   progress('セーブ本体を個別保存中…');
+   await putVerified(staged[0],{version:20,...nextRef,core,...info,created_at:entry.created_at},true);
+  }
+  progress('セーブ本体の照合完了');
+  for(let i=first;i<n;i++){
+   progress('週データ圧縮 '+(i+1)+' / '+n+'週');
+   await putVerified(keys[i],py.runPython('service.save_week('+i+')'));
+   progress('週データ保存・照合済み '+(i+1)+' / '+n+'週');
+  }
+  progress('保存済みデータの存在確認・確定中…');
+  await transactionSteps(d,'readwrite',function*(st){
+   yield* checkStage(st);yield* checkLegacy(st);
+   for(const key of [staged[0],...keys])if((yield st.getKey(key))!==key)throw Error('保存データが不足');
+   const oldList=(yield st.get(CATALOG))||[];
+   const keep=[entry,...oldList.filter(e=>e.revision!==revision)].slice(0,KEEP);
+   const keepIds=new Set(keep.map(e=>e.revision)),keepKeys=new Set(keys),oldRefs=[];
+   // Only keep small references, never an array of cloned manifest cores.
+   for(const e of oldList){
+    const m=yield st.get(manifestKey(e.revision));
+    if(validManifest(m,e.revision))oldRefs.push(manifestRef(m));
+   }
+   for(const m of oldRefs)if(keepIds.has(m.revision))for(const k of m.weekKeys)keepKeys.add(k);
+   for(const m of oldRefs)if(!keepIds.has(m.revision)){yield st.delete(manifestKey(m.revision));for(const k of m.weekKeys)if(!keepKeys.has(k))yield st.delete(k)}
+   yield st.put(keep,CATALOG);yield st.put({revision},HEAD);yield st.delete(MOBILE_STAGE);
+  });
+ }catch(e){
+  // A failed/crashed attempt never changes HEAD. If a newer writer owns the
+  // lease, do not touch it. A crash is cleaned up by the next mobile attempt.
+  try{await transactionSteps(d,'readwrite',function*(st){
+   const stage=yield st.get(MOBILE_STAGE);
+   if(stage?.revision===revision){yield* removeStage(st,stage);yield st.delete(MOBILE_STAGE)}
+  })}catch(_){}
+  throw e;
+ }finally{d.close()}
+ loadedHead={revision};loadedManifest=nextRef;loadedMeta=null;savedCount=n;savedCompleted=completed;
+ return {verified:true,revision};
+}
 async function autosave(progress=()=>{}){
+ if(lowMemory)return autosaveMobile(progress);
  // In-memory state has already passed full or incremental engine validation.
  const info=JSON.parse(py.runPython('json.dumps(service.save_info())'));
  const n=info.week,completed=n-Number(Boolean(info.day_offset));

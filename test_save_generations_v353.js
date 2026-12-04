@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm');
 const source=fs.readFileSync('worker.js','utf8');
 new vm.Script(source);
-let store=new Map(),seq=0,state={week:1,day_offset:1,total:100,event_count:1},blobs=['a'],corrupt=false,quota=false,activeTransactions=0,mutateDuringDecode=false,decodeTrace=[],saveBlob,repackTrace=[],repackQuota=false;
+let store=new Map(),seq=0,state={week:1,day_offset:1,total:100,event_count:1},blobs=['a'],corrupt=false,quota=false,activeTransactions=0,mutateDuringDecode=false,decodeTrace=[],saveBlob,repackTrace=[],repackQuota=false,mobileTrace=[],failWeek=false;
 const context={self:{},console,crypto:{randomUUID:()=>String(++seq)},Date,Math,JSON,Map,Set,Promise,Error,setTimeout,queueMicrotask};
 vm.createContext(context);vm.runInContext(source,context);
 context.makeDB=()=>({close(){},transaction(name,mode){
@@ -13,7 +13,7 @@ context.makeDB=()=>({close(){},transaction(name,mode){
  const st={get:k=>request(()=>copy.get(k)),getKey:k=>request(()=>copy.has(k)?k:undefined),put:(v,k)=>request(()=>{if(quota)throw Error('quota');if(repackQuota&&v==='c'){const e=Error('migration quota');e.name='QuotaExceededError';throw e}copy.set(k,corrupt&&k.startsWith('v20-week-')?'bad':v);return k}),delete:k=>request(()=>copy.delete(k))};
  queueMicrotask(()=>{active=false});settle();return tx
 }});
-context.fakePy={globals:{set(k,v){saveBlob=v},delete(){saveBlob=undefined}},runPython(code){if(code.includes('restore_begin')||code.includes('restore_week')){assert.equal(activeTransactions,0,'Python must run outside IndexedDB transactions');decodeTrace.push([code,saveBlob]);if(mutateDuringDecode){store.set('current_v20',{revision:'other-tab'});mutateDuringDecode=false}return}if(code.includes('clear_restoring')){decodeTrace.push(['cleared']);return}if(code.includes('repack_blob')){assert.equal(activeTransactions,0);repackTrace.push(saveBlob);return saveBlob==='old-long-c'?'c':''}if(code.includes('save_info'))return JSON.stringify(state);if(code.includes('save_core'))return 'core-'+state.total;const m=code.match(/save_week\((\d+)\)/);if(m)return blobs[+m[1]];throw Error(code)}};
+context.fakePy={globals:{set(k,v){saveBlob=v},delete(){saveBlob=undefined}},runPython(code){if(code.includes('restore_begin')||code.includes('restore_week')){assert.equal(activeTransactions,0,'Python must run outside IndexedDB transactions');decodeTrace.push([code,saveBlob]);if(mutateDuringDecode){store.set('current_v20',{revision:'other-tab'});mutateDuringDecode=false}return}if(code.includes('clear_restoring')){decodeTrace.push(['cleared']);return}if(code.includes('repack_blob')){assert.equal(activeTransactions,0);repackTrace.push(saveBlob);return saveBlob==='old-long-c'?'c':''}if(code.includes('save_info'))return JSON.stringify(state);if(code.includes('save_core')){mobileTrace.push('core');return 'core-'+state.total}const m=code.match(/save_week\((\d+)\)/);if(m){assert.equal(activeTransactions,0);mobileTrace.push('week-'+m[1]);if(failWeek)throw Error('injected interruption');return blobs[+m[1]]}throw Error(code)}};
 vm.runInContext('db=async()=>makeDB();py=fakePy',context);
 const save=()=>vm.runInContext('autosave()',context);
 (async()=>{
@@ -68,6 +68,28 @@ const save=()=>vm.runInContext('autosave()',context);
  latest=store.get('v20-manifest-'+store.get('current_v20').revision);
  assert.equal(latest.compressionCursor,1);
  assert.equal(activeTransactions,0);
+ // A mobile attempt stages and verifies the core before compressing weeks.
+ const priorHead=store.get('current_v20').revision;
+ const priorCatalog=JSON.stringify(store.get('generations_v20'));
+ const priorRecords=new Map(store);
+ mobileTrace=[];failWeek=true;
+ await assert.rejects(save(),/injected interruption/);failWeek=false;
+ assert.equal(store.get('current_v20').revision,priorHead);
+ assert.equal(JSON.stringify(store.get('generations_v20')),priorCatalog);
+ assert.deepEqual(store,priorRecords);
+ assert.deepEqual(mobileTrace,['core','week-2']);
+ // A killed tab may leave records; the next attempt must safely remove only
+ // that unpublished revision, preserving every retained generation.
+ store.set('pending_v20_mobile',{revision:'crashed',keys:['v20-manifest-crashed','v20-week-crashed-0']});
+ store.set('v20-manifest-crashed',{core:'orphan'});store.set('v20-week-crashed-0','orphan');
+ const stages=[];await vm.runInContext('autosave(v=>recordStage(v))',Object.assign(context,{recordStage:v=>stages.push(v)}));
+ assert(!store.has('pending_v20_mobile')&&!store.has('v20-manifest-crashed')&&!store.has('v20-week-crashed-0'));
+ assert(stages.indexOf('セーブ本体の照合完了')<stages.indexOf('週データ圧縮 3 / 3週'));
+ assert(stages.includes('週データ保存・照合済み 3 / 3週'));
+ for(const e of store.get('generations_v20'))for(const k of store.get('v20-manifest-'+e.revision).weekKeys)assert(store.has(k));
+ const mobileBefore=new Map(store);
+ corrupt=true;await assert.rejects(save(),/照合/);corrupt=false;assert.deepEqual(store,mobileBefore);
+ quota=true;await assert.rejects(save(),/quota/);quota=false;assert.deepEqual(store,mobileBefore);
  vm.runInContext('lowMemory=false',context);
  const before=new Map(store);corrupt=true;await assert.rejects(save(),/照合/);corrupt=false;assert.deepEqual(store,before);
  quota=true;await assert.rejects(save(),/quota/);quota=false;assert.deepEqual(store,before);
