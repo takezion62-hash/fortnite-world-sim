@@ -2,9 +2,17 @@ let py, initPromise, savedCount=0, savedCompleted=0, initialized=false, loadedMe
 async function init(){
  importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
  py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
- const files=['ai.py','division_v12.py','engine.py','editorial.py','autonomous.py','tactics.py','daily_engine.py','format_teams.py','career_mode.py','service.py','initial.json','roster_expansion_07.json'];
- await Promise.all(files.map(async f=>{const resp=await fetch(new URL(f,self.location.href),{cache:'no-cache'});if(!resp.ok)throw Error('Missing '+f);py.FS.writeFile(f,await resp.text());}));
+ const files=['ai.py','division_v12.py','engine.py','editorial.py','autonomous.py','tactics.py','daily_engine.py','format_teams.py','career_mode.py','service.py','roster_expansion_07.json'];
+ await Promise.all(files.map(async f=>{const resp=await fetch(new URL(f,self.location.href),{cache:'no-cache'});if(!resp.ok)throw Error('Missing '+f);py.FS.writeFile(f,new Uint8Array(await resp.arrayBuffer()));}));
  py.runPython('import sys; sys.path.insert(0,"."); import service,json');
+}
+// New game seed is unnecessary when loading a saved game. Fetch once on demand.
+let initialReady=false;
+async function ensureInitial(){
+ if(initialReady)return;
+ const resp=await fetch(new URL('initial.json',self.location.href),{cache:'no-cache'});
+ if(!resp.ok)throw Error('Missing initial.json');
+ py.FS.writeFile('initial.json',new Uint8Array(await resp.arrayBuffer()));initialReady=true;
 }
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('fws05',1);r.onupgradeneeded=()=>r.result.createObjectStore('saves');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('保存領域が別画面で使用中'))})}
 async function read(key,connection=null){
@@ -300,8 +308,8 @@ async function restore(progress,selected=null){
  const snapshot=await readSnapshot(progress,selected);const {meta,legacy}=snapshot;let result;
  progress('保存内容と大会記録を照合中…');
  if(meta)result=py.runPython(pagedView?"json.dumps(service.restore_finish(browser='paged'),ensure_ascii=False)":'json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
- else if(legacy){input(legacy);result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged'),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}
- else result=py.runPython(pagedView?"json.dumps(service.initial(browser='paged'),ensure_ascii=False)":'json.dumps(service.initial(browser=True),ensure_ascii=False)');
+ else if(legacy){input(legacy);try{result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged'),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}finally{py.globals.delete?.('save_blob')}}
+ else {await ensureInitial();result=py.runPython(pagedView?"json.dumps(service.initial(browser='paged'),ensure_ascii=False)":'json.dumps(service.initial(browser=True),ensure_ascii=False)');}
  const parsed=JSON.parse(result);markLoaded(snapshot,Boolean(selected));return parsed
 }
 async function recover(op,progress){
@@ -360,6 +368,7 @@ async function handle(m){try{
   }catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('進行を中断しました（'+done+' / '+m.arg+'日分の保存確認済み）。保存済み世代から再開してください: '+String(e))}
  }
  else {
+ if(m.op==='reset')await ensureInitial();
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0;loadedManifest=null}
  if(!initialized&&!['reset','import'].includes(m.op))throw Error('セーブ未読込');
  if(m.op==='export'){result=py.runPython('service.dump()')}

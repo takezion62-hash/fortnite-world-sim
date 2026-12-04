@@ -173,8 +173,12 @@ def prepare_extra(s):
  if 'extra_start_week' not in s:
   s['extra_start_week']=s['week']+1
  s['prize_each_tables']['practice']=practice
- for r in R:
-  players=sorted((p for p in s['players'] if p['home']==r),key=lambda p:(-rating(p),p['id']))
+ # Existing division values are unchanged; only sort regions needing migration.
+ groups={r:[] for r in R}
+ for p in s['players']:groups[p['home']].append(p)
+ for players in groups.values():
+  if all('division' in p for p in players):continue
+  players.sort(key=lambda p:(-rating(p),p['id']))
   for i,p in enumerate(players):
    p.setdefault('division',1 if i<max(100,int(len(players)*.4)) else 2 if i<max(100,int(len(players)*.4))+(len(players)-max(100,int(len(players)*.4)))//2 else 3)
  s['rules']['extra_events']='Game-adapted Division 1/2/3, weekly promotion/relegation, Practice, Performance Evaluation; historic prizes approximate rounded dollar tables; new events begin at extra_start_week, no retroactive results.'

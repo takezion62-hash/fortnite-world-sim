@@ -18,12 +18,13 @@ def expand_roster(s):
  import random, unicodedata
  def norm(v):
   return ''.join(c for c in unicodedata.normalize('NFKC',v).lower() if unicodedata.category(c)[0] not in ('P','Z','S') and unicodedata.category(c)!='Cf')
- names={norm(p['name']) for p in s['players']}
+ names=None # Most current saves already contain all expansion IDs.
  for i,entry in enumerate(manifest['players'],1):
   home=entry['home'];pid=f'{home}-X07-{i:04}'
   if pid in existing:
    if existing[pid]['name']!=entry['name'] or existing[pid]['home']!=home:raise ValueError('Roster ID conflict: '+pid)
    continue
+  if names is None:names={norm(p['name']) for p in s['players']}
   if norm(entry['name']) in names:continue
   rng=random.Random(s['seed']+707000+i)
   base=rng.uniform(54,76) if 'ASIA ON TOUR' in entry['home_basis'] else rng.uniform(68,84)
@@ -226,7 +227,9 @@ def pack(obj):
     if buf:stream.write(buf);buf.clear()
     if len(data)>=SAVE_BUFFER:stream.write(data);return
    buf.extend(data)
-  def encode(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+  # Reuse one encoder for the thousands of small batches; preserve exact UTF-8.
+  encoder=json.JSONEncoder(ensure_ascii=False,separators=(',',':'))
+  def encode(value):return encoder.encode(value).encode('utf-8')
   def write(value):
    if isinstance(value,dict):
     emit(b'{')
