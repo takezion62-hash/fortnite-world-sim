@@ -212,34 +212,61 @@ def json_archive_default(value):
  if isinstance(value,ArchivedWeek):return value.materialize()
  raise TypeError(type(value).__name__)
 def dump():return json.dumps(state,ensure_ascii=False,separators=(',',':'),default=json_archive_default)
-# Chunked lossless autosaves. Encode just one week at a time to bound peak memory.
+# Keep the same gzip + base64 JSON wire format (also readable by older releases).
+# Level 3 balances compression ratio and interactive save cost. Coalesce small
+# writes in a bounded buffer, not one enormous JSON string.
+SAVE_GZIP_LEVEL=3
+SAVE_BUFFER=65536
 def pack(obj):
- # Write bounded JSON batches directly to gzip. Avoid full-size JSON str + UTF-8 copies.
  out=io.BytesIO()
- with gzip.GzipFile(fileobj=out,mode='wb',compresslevel=1,mtime=0) as stream:
+ with gzip.GzipFile(fileobj=out,mode='wb',compresslevel=SAVE_GZIP_LEVEL,mtime=0) as stream:
+  buf=bytearray()
+  def emit(data):
+   if len(buf)+len(data)>=SAVE_BUFFER:
+    if buf:stream.write(buf);buf.clear()
+    if len(data)>=SAVE_BUFFER:stream.write(data);return
+   buf.extend(data)
   def encode(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
   def write(value):
    if isinstance(value,dict):
-    stream.write(b'{')
+    emit(b'{')
     for index,(key,item) in enumerate(value.items()):
-     if index:stream.write(b',')
-     stream.write(encode(key if isinstance(key,str) else str(key)));stream.write(b':');write(item)
-    stream.write(b'}')
+     if index:emit(b',')
+     emit(encode(key if isinstance(key,str) else str(key)));emit(b':');write(item)
+    emit(b'}')
    elif isinstance(value,list):
-    stream.write(b'[')
+    emit(b'[')
     # Event records can contain huge arrays even when the enclosing list is short.
     if any(isinstance(item,dict) and ('entrants' in item or 'results' in item or 'rounds' in item or 'events' in item) for item in value):
      for index,item in enumerate(value):
-      if index:stream.write(b',')
+      if index:emit(b',')
       write(item)
     else:
      for offset in range(0,len(value),64):
-      if offset:stream.write(b',')
-      stream.write(encode(value[offset:offset+64])[1:-1])
-    stream.write(b']')
-   else:stream.write(encode(value))
+      if offset:emit(b',')
+      emit(encode(value[offset:offset+64])[1:-1])
+    emit(b']')
+   else:emit(encode(value))
   write(obj)
+  if buf:stream.write(buf)
  return base64.b64encode(out.getbuffer()).decode('ascii')
+def repack_blob(blob):
+ # Recompress a single previously validated week WITHOUT parsing its JSON,
+ # retaining the exact original UTF-8 bytes. gzip verifies CRC at EOF.
+ # Empty return means keep the existing immutable record. Never increase size.
+ raw=base64.b64decode(blob,validate=True)
+ if len(raw)<18 or raw[:3]!=b'\x1f\x8b\x08':raise ValueError('Invalid gzip save')
+ if raw[8]!=4:return '' # Our level-1 legacy gzip has XFL=4; level 3 has XFL=0.
+ out=io.BytesIO()
+ with gzip.GzipFile(fileobj=io.BytesIO(raw),mode='rb') as source:
+  with gzip.GzipFile(fileobj=out,mode='wb',compresslevel=SAVE_GZIP_LEVEL,mtime=0) as dest:
+   while True:
+    chunk=source.read(SAVE_BUFFER)
+    if not chunk:break
+    dest.write(chunk)
+ if out.tell()>=len(raw):return ''
+ candidate=base64.b64encode(out.getbuffer()).decode('ascii')
+ return candidate if len(candidate)<len(blob) else ''
 def unpack(blob):
  # Keep decompression buffers local. Release decoded gzip bytes before JSON parsing.
  with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(blob)),mode='rb') as stream:

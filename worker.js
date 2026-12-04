@@ -54,9 +54,9 @@ function transactionSteps(d,mode,steps){
  });
 }
 function sameHead(a,b){return (a?.revision||null)===(b?.revision||null)}
-function manifestRef(m){return m?{revision:m.revision,count:m.count,weekKeys:m.weekKeys}:null}
+function manifestRef(m){return m?{revision:m.revision,count:m.count,weekKeys:m.weekKeys,compressionCursor:m.compressionCursor??0}:null}
 function sameManifest(a,b){if(!a||!b||a.core!==b.core)return false;const {core:ac,...ar}=a,{core:bc,...br}=b;return JSON.stringify(ar)===JSON.stringify(br)}
-function validManifest(m,id){return m&&m.version===20&&m.revision===id&&Number.isInteger(m.count)&&m.count>=0&&typeof m.core==='string'&&Array.isArray(m.weekKeys)&&m.weekKeys.length===m.count&&new Set(m.weekKeys).size===m.count&&m.weekKeys.every(k=>typeof k==='string'&&k.startsWith('v20-week-'))}
+function validManifest(m,id){return m&&m.version===20&&m.revision===id&&Number.isInteger(m.count)&&m.count>=0&&typeof m.core==='string'&&Array.isArray(m.weekKeys)&&m.weekKeys.length===m.count&&new Set(m.weekKeys).size===m.count&&m.weekKeys.every(k=>typeof k==='string'&&k.startsWith('v20-week-'))&&(m.compressionCursor===undefined||(Number.isInteger(m.compressionCursor)&&m.compressionCursor>=0&&m.compressionCursor<=m.count))}
 async function listGenerations(){const list=await read(CATALOG);return Array.isArray(list)?list:[]}
 async function autosave(progress=()=>{}){
  // In-memory state has already passed full or incremental engine validation.
@@ -70,12 +70,40 @@ async function autosave(progress=()=>{}){
  progress('セーブ本体を圧縮中…');
  const core=py.runPython('service.save_core()');
  for(let i=first;i<n;i++){const key=weekKey(revision,i);weekKeys.push(key);chunks.push([key,py.runPython('service.save_week('+i+')')]);progress('保存データ準備 '+(i+1)+' / '+n+'週')}
- const next={version:20,revision,count:n,core,weekKeys,...info,created_at:new Date().toISOString()};
- const entry={revision,week:n,day_offset:info.day_offset,total:info.total,event_count:info.event_count,created_at:next.created_at};
+ // At most one legacy immutable week per save. Read/decompress outside the
+ // IndexedDB write transaction. Old generations keep their original records.
+ let cursor=Math.min(previous?.compressionCursor??0,first),migration=null;
+ if(cursor<first){
+  const index=cursor,key=weekKeys[index];
+  try{
+   progress('過去の週データを圧縮中 W'+(index+1)+' / '+first);
+   const old=await read(key);
+   if(typeof old!=='string')throw Error('過去の週データが不足');
+   input(old);
+   let smaller;
+   try{smaller=py.runPython('service.repack_blob(save_blob)')}finally{py.globals.delete?.('save_blob')}
+   if(typeof smaller!=='string')throw Error('圧縮結果が不正');
+   if(smaller&&smaller.length<old.length)migration={index,key,newKey:weekKey(revision,index),blob:smaller};
+   cursor++;
+  }catch(e){
+   // Compression is optional; don't prevent a normal checkpoint. The
+   // transaction below still checks all referenced records before commit.
+   progress('過去履歴の圧縮を見送り、通常保存を継続…');
+  }
+ }
+ const baseCursor=cursor>=first?n:cursor;
+ const entry={revision,week:n,day_offset:info.day_offset,total:info.total,event_count:info.event_count,created_at:new Date().toISOString()};
  const d=await db();
  // Stage, read back and verify changed records, then atomically publish the pointer.
  // Any quota/verification/conflict failure aborts the entire transaction.
- try{
+ async function publish(migrate){
+  const keys=weekKeys.slice(),writes=chunks.slice();
+  let compressionCursor=baseCursor;
+  if(migration){
+   if(migrate){keys[migration.index]=migration.newKey;writes.push([migration.newKey,migration.blob])}
+   else compressionCursor=migration.index; // retry later if optional write exceeds quota
+  }
+  const next={version:20,revision,count:n,core,weekKeys:keys,...info,compressionCursor,created_at:entry.created_at};
   await transactionSteps(d,'readwrite',function*(st){
    const head=yield (st.get(HEAD));
    if(!sameHead(head,loadedHead))throw Error('別タブでセーブが更新されました。再読み込みしてください');
@@ -86,19 +114,29 @@ async function autosave(progress=()=>{}){
    const oldList=(yield st.get(CATALOG))||[];
    const oldManifests=[];
    for(const e of oldList){const m=yield (st.get(manifestKey(e.revision)));if(validManifest(m,e.revision))oldManifests.push(manifestRef(m))}
-   for(const [key,blob] of chunks)yield (st.put(blob,key));
+   for(const [key,blob] of writes)yield (st.put(blob,key));
    yield (st.put(next,manifestKey(revision)));
    progress('保存直後の照合中…');
    const stored=yield (st.get(manifestKey(revision)));
    if(!validManifest(stored,revision)||!sameManifest(stored,next))throw Error('セーブ本体の照合に失敗');
-   for(const [key,blob] of chunks)if((yield st.get(key))!==blob)throw Error('週データの照合に失敗');
-   for(const key of weekKeys.slice(0,first)){const k=yield (st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
+   for(const [key,blob] of writes)if((yield st.get(key))!==blob)throw Error('週データの照合に失敗');
+   for(const key of keys.slice(0,first)){const k=yield (st.getKey(key));if(k!==key)throw Error('過去の週データが不足')}
    const keep=[entry,...oldList.filter(e=>e.revision!==revision)].slice(0,KEEP);
-   const keepIds=new Set(keep.map(e=>e.revision)),keepKeys=new Set(weekKeys);
+   const keepIds=new Set(keep.map(e=>e.revision)),keepKeys=new Set(keys);
    for(const m of oldManifests)if(keepIds.has(m.revision))for(const k of m.weekKeys)keepKeys.add(k);
    for(const m of oldManifests)if(!keepIds.has(m.revision)){yield (st.delete(manifestKey(m.revision)));for(const k of m.weekKeys)if(!keepKeys.has(k))yield (st.delete(k))}
    yield (st.put(keep,CATALOG));yield (st.put({revision},HEAD));
   });
+  return next;
+ }
+ let next;
+ try{
+  try{next=await publish(Boolean(migration))}
+  catch(e){
+   if(!migration||e?.name!=='QuotaExceededError')throw e;
+   progress('過去履歴の圧縮を見送り、通常保存を再試行…');
+   next=await publish(false);
+  }
  }finally{d.close()}
  loadedHead={revision};loadedManifest=manifestRef(next);loadedMeta=null;savedCount=n;savedCompleted=completed;return {verified:true,revision}
 }
