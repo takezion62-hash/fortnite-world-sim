@@ -16,8 +16,11 @@ def prepare(s,rating):
     s.setdefault('division_v12_start',s['week']+1)
     s['prize_each_tables']['division1']=PRIZES
     first=not any('regional_divisions' in p for p in s['players'])
-    for r in REGIONS:
-        ps=sorted((p for p in s['players'] if p['home']==r),key=lambda p:(-rating(p),p['id']))
+    groups={r:[] for r in REGIONS}
+    for p in s['players']:groups[p['home']].append(p)
+    for r,ps in groups.items():
+        if first or any('regional_divisions' not in p for p in ps):
+            ps.sort(key=lambda p:(-rating(p),p['id']))
         for i,p in enumerate(ps):
             if 'regional_divisions' not in p:
                 d={x:bottom(x) for x in REGIONS}
