@@ -237,6 +237,8 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin a7a0c73a43e5572cb7cd86debfac23fceba8a86b
           python3 test_ai_performance_v534.py
+          git fetch --no-tags --depth=1 origin 50163537665cf1ce49b779f625bca7b279e74f37
+          python3 test_daily_speed_v542.py
       - name: Verify all-region participation and migration
         run: python3 legacy_calendar_test.py test_unlimited_travel.py
       - name: Verify Reload Elite Series and choice policy
