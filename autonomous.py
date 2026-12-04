@@ -225,6 +225,9 @@ def make_registration(s,w,d,ps):
    elite_selection[(i,j)]=not any(k in elite_locked for k in (i,j)) and choice_rng.random()<.65*statistics.mean(probs)+.35*min(probs)
    if elite_selection[(i,j)]:elite_members.update((i,j))
  platform_selection=platform_choices(s,w,d,ps)
+ from engine import PLATFORM_CUPS
+ reserved_week=sw in (4,8) and d<=3
+ world_week=sw==12
  from format_teams import MIXED_EVENTS, mixed, anchor
  user_id=career_mode.active_id(s)
  # Preference reads learned family results, goal, style and specialty. These
@@ -237,7 +240,7 @@ def make_registration(s,w,d,ps):
   scored=[]
   for i in t:
    if i not in preferences:preferences[i]=preference(ps[i],kind)
-   scored.append(registration_score(ps[i],kind,dest,load[i],(sw in (4,8) and d<=3) or (sw==12 and i in locked),minimum,pref=preferences[i]))
+   scored.append(registration_score(ps[i],kind,dest,load[i],reserved_week or (world_week and i in locked),minimum,pref=preferences[i]))
   cross=kind in MIXED_EVENTS and len(t)>1 and mixed(t,ps)
   if cross and dest==anchor(t,ps):
    scored=[(min(.98,prob+.12*clamp((ps[i]['career']['autonomy']['energy']-15)/70,0,1)/(1+.13*load[i])) if ps[i]['home']!=dest else prob,reason) for i,(prob,reason) in zip(t,scored)]
@@ -245,15 +248,18 @@ def make_registration(s,w,d,ps):
   if user_id in t:
    idx=t.index(user_id);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
-  chances=[x[0] for x in scored];avg=chances[0] if len(chances)==1 else statistics.mean(chances);prob=.65*avg+.35*min(chances)
+  if len(scored)==1:
+   # Keep the exact blend arithmetic and RNG draw, but avoid a temporary list.
+   chance=scored[0][0];prob=.65*chance+.35*chance
+  else:
+   chances=[x[0] for x in scored];prob=.65*statistics.mean(chances)+.35*min(chances)
   yes=rng.random()<prob
   if veto:yes=False;prob=0.;scored=[(0.,'user_plan') for _ in t]
   if elite_day and kind in ('reload_elite','victory_duo_reload') and any(ps[i]['home']==dest for i in t):
    allowed=elite_selection.get(tuple(sorted(t)),False) if kind=='reload_elite' else not (any(i in elite_members for i in t) if separate else elite_selection.get(tuple(sorted(t)),False))
    if not allowed:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
-  if platform_selection and any(ps[i]['home']==dest for i in t):
-   from engine import PLATFORM_CUPS
+  if platform_selection and (kind in PLATFORM_CUPS or kind in ('victory_br','victory_duo_br','victory_squad_br')) and any(ps[i]['home']==dest for i in t):
    # Same local session: new cups and the existing BR cups cannot double-book.
    if kind in PLATFORM_CUPS:
     compatible=all(platform_selection.get(i)==kind and platform_eligible(ps[i],kind) for i in t)
@@ -262,12 +268,14 @@ def make_registration(s,w,d,ps):
    else:compatible=True
    if not compatible:
     yes=False;prob=0.;scored=[(0.,'event_choice') for _ in t]
+  logged_chance=None
   for i,(_,reason) in zip(t,scored):
    p=ps[i];a=p['career']['autonomy']['entry_policy'];home=p['home']==dest
    key=('entered_home' if home else 'entered_away') if yes else ('skipped_home' if home else 'declined_away')
    a[key]+=1
    if yes or home:
-    a['last']={'week':w,'day':d,'kind':kind,'region':dest,'entered':yes,'reason':reason,'chance':round(prob,3)}
+    if logged_chance is None:logged_chance=round(prob,3)
+    a['last']={'week':w,'day':d,'kind':kind,'region':dest,'entered':yes,'reason':reason,'chance':logged_chance}
     a['reasons'][reason]=a['reasons'].get(reason,0)+1
    if yes:load[i]+=1
   return yes

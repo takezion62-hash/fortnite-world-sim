@@ -133,7 +133,8 @@ def major_path(teams,ps,r,rng):
     for idx,ts in enumerate(seed,1):
         res,vr=knockout(ts,ps,r,rng,5,3);points=[tuple(x['players']) for x in res if not x['vr']][:slots];qualified+=vr+points
         heats.append({'heat':idx,'results':res,'vr_qualified':[list(t) for t in vr],'points_qualified':[list(t) for t in points]})
-    remaining=[t for t in teams if t not in set(qualified)];lcq=simulate(remaining,ps,r,rng,11,50,FN,1)
+    qualified_set=set(qualified)
+    remaining=[t for t in teams if t not in qualified_set];lcq=simulate(remaining,ps,r,rng,11,50,FN,1)
     lcl,vr=knockout([tuple(x['players']) for x in lcq[:50]],ps,r,rng,last,0);qualified+=vr
     assert len(set(qualified))==len(qualified)==50
     final=simulate(qualified,ps,r,rng,12,50,FN,4)

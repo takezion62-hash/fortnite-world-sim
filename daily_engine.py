@@ -130,8 +130,12 @@ def advance(s,days,previous=None,archive_week=None):
   for p in ps.values():
    if career_mode.eligible(p,w):out[p['home']].append((p['id'],))
   return out
- home=eligible_home(s['week']);duos=None;expanded_caps=e.victory_caps(s,week=s['week'])
- rosters,chemistry=format_teams.context(s,ps,s['week'])
+ duos=None
+ # At a week boundary the pre-update home lists, caps and format context
+ # would be discarded immediately. Build them only for the actual week.
+ if s['day_offset']:
+  home=eligible_home(s['week']);expanded_caps=e.victory_caps(s,week=s['week'])
+  rosters,chemistry=format_teams.context(s,ps,s['week'])
  for _ in range(days):
   d=s['day_offset']
   if d==0:
