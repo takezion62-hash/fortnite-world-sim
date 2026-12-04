@@ -30,7 +30,7 @@ const weekKey=(id,i)=>'v20-week-'+id+'-'+i;
 let loadedHead=null,loadedManifest=null;
 // Conservative mobile profile. Never run optional historical maintenance on
 // a memory-constrained device while also retaining a live simulation state.
-let lowMemory=false;
+let lowMemory=false,pagedView=false;
 // Safari/WebKit may deactivate an IndexedDB transaction as soon as its
 // request callback returns. Advance the generator synchronously INSIDE
 // each success callback, never through an awaited Promise continuation.
@@ -203,9 +203,9 @@ function markLoaded(snapshot,forceRewrite=false){
 async function restore(progress,selected=null){
  const snapshot=await readSnapshot(progress,selected);const {meta,legacy}=snapshot;let result;
  progress('保存内容と大会記録を照合中…');
- if(meta)result=py.runPython('json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
- else if(legacy){input(legacy);result=py.runPython('json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}
- else result=py.runPython('json.dumps(service.initial(browser=True),ensure_ascii=False)');
+ if(meta)result=py.runPython(pagedView?"json.dumps(service.restore_finish(browser='paged'),ensure_ascii=False)":'json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
+ else if(legacy){input(legacy);result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged'),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}
+ else result=py.runPython(pagedView?"json.dumps(service.initial(browser='paged'),ensure_ascii=False)":'json.dumps(service.initial(browser=True),ensure_ascii=False)');
  const parsed=JSON.parse(result);markLoaded(snapshot,Boolean(selected));return parsed
 }
 async function recover(op,progress){
@@ -215,8 +215,8 @@ async function recover(op,progress){
  const commit=op==='recovery_commit';
  progress('大会履歴から賞金・成績を検証中…');
  let result;
- if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_recovery('+ (commit?'True':'False') +')),ensure_ascii=False)');
- else{input(legacy);result=py.runPython('json.dumps(service.browser_view(service.recover_candidate(json.loads(save_blob),'+(commit?'True':'False')+')),ensure_ascii=False)')}
+ if(meta)result=py.runPython('json.dumps(service.browser_view(service.restore_recovery('+ (commit?'True':'False') + (pagedView?",browser='paged'":"") +')),ensure_ascii=False)');
+ else{input(legacy);result=py.runPython('json.dumps(service.browser_view(service.recover_candidate(json.loads(save_blob),'+(commit?'True':'False')+(pagedView?",browser='paged'":"")+')),ensure_ascii=False)')}
  if(commit)markLoaded(snapshot,true);
  return JSON.parse(result)
 }
@@ -224,6 +224,7 @@ let queue=Promise.resolve();
 self.onmessage=({data:m})=>{queue=queue.then(()=>handle(m))};
 async function handle(m){try{
  if(!initPromise)initPromise=init();await initPromise;
+ if(m.pagedView===true)pagedView=true;
  if(m.lowMemory===true&&!lowMemory){lowMemory=true;py.runPython('service.SAVE_GZIP_LEVEL=1')}
  let result;
  const progress=v=>self.postMessage({id:m.id,progress:v});
@@ -237,7 +238,7 @@ async function handle(m){try{
   py.globals.set('request_json',JSON.stringify({op:m.op,arg:m.arg??null}));
   // Both career commands validate their input before mutation; persist before returning UI state.
   py.runPython('req=json.loads(request_json); service.career_command(req["op"],req["arg"],browser=True)');
-  try{await autosave(progress);result=JSON.parse(py.runPython('json.dumps(service.summary(browser=True),ensure_ascii=False)'))}
+  try{await autosave(progress);result=JSON.parse(py.runPython(pagedView?"json.dumps(service.page_view('base'),ensure_ascii=False)":'json.dumps(service.summary(browser=True),ensure_ascii=False)'))}
   catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('育成設定の保存を確認できません。再読み込みしてください: '+String(e))}
  }
  else if(m.op==='advance_days'){
@@ -259,14 +260,14 @@ async function handle(m){try{
     progress('進行 '+done+' / '+m.arg+'日 · 保存確認済み');
    }
    progress('保存完了・表示データを準備中…');
-   result=JSON.parse(py.runPython('json.dumps(service.summary(browser=True),ensure_ascii=False)'));
+   result=JSON.parse(py.runPython(pagedView?"json.dumps(service.page_view('base'),ensure_ascii=False)":'json.dumps(service.summary(browser=True),ensure_ascii=False)'));
   }catch(e){initialized=false;try{py.runPython('service.discard_browser_state()')}catch(_){};throw Error('進行を中断しました（'+done+' / '+m.arg+'日分の保存確認済み）。保存済み世代から再開してください: '+String(e))}
  }
  else {
  if(m.op==='reset'||m.op==='import'){savedCount=0;savedCompleted=0;loadedManifest=null}
  if(!initialized&&!['reset','import'].includes(m.op))throw Error('セーブ未読込');
  if(m.op==='export'){result=py.runPython('service.dump()')}
- else {py.globals.set('request_json',JSON.stringify({op:m.op,arg:m.arg??null}));result=JSON.parse(py.runPython('req=json.loads(request_json); json.dumps(service.browser_view(service.dispatch(req["op"],req["arg"])),ensure_ascii=False)'))}
+ else {py.globals.set('request_json',JSON.stringify({op:m.op,arg:m.arg??null}));try{result=JSON.parse(py.runPython(pagedView?'json.dumps(service.page_dispatch(json.loads(request_json)),ensure_ascii=False)':'req=json.loads(request_json); json.dumps(service.browser_view(service.dispatch(req["op"],req["arg"])),ensure_ascii=False)'))}finally{py.globals.delete?.('request_json')}}
  if(m.op==='reset'||m.op==='import')initialized=true;
  }
  self.postMessage({id:m.id,result});

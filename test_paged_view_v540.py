@@ -1,0 +1,57 @@
+"""Page responses match the established summary without transferring unrelated rows."""
+import service,json
+service.initial();service.career_command('career_create',{'name':'Page test','home':'ASIA','specialty':'fighter','platform':'PC','difficulty':'normal','ability_mode':'fixed'})
+service.advance_days_browser(23)
+s=service.state;legacy=service.summary(browser=True)
+core=service.save_core();chunks=[service.save_week(i) for i in range(s['week'])]
+base=service.page_view('base');assert base['rosterCount']==len(legacy['roster'])
+assert not {'roster','events','news','editorial','orgs'}&base.keys()
+overview=service.page_view('overview')
+for key in ('total','overseas','weeks','region','types','travel','earners','victory_earners','team_cash_earners','eventCount','match_tactics','specialty_counts','newsCounts','mixed_team_counts','autonomy_goals','autonomy_actions'):
+ assert overview[key]==legacy[key],key
+assert overview['roster']==legacy['roster'][:10] and 'events' not in overview
+for sort in ('total','overseas','last','rating','lan'):
+ for region,query in [('ALL',''),('ASIA','a'),('EU','nonexistentquery')]:
+  rows=sorted((p for p in legacy['roster'] if (region=='ALL' or p['home']==region) and query in p['name'].lower()),key=lambda p:(-p[sort],p['id']))
+  for requested in (0,1,9999):
+   v=service.page_view('ranking',dict(region=region,query=query,sort=sort,page=requested))
+   index=min(requested,max(0,(len(rows)-1)//50))
+   assert v['roster']==rows[index*50:index*50+50] and v['rankingPage']==index and v['rankingCount']==len(rows)
+   assert 'events' not in v
+assert service.page_view('career')['career_mode']==legacy['career_mode']
+assert service.page_view('teams')['roster']==[p for p in legacy['roster'] if p['org']]
+for w in range(1,s['week']+1):
+ for section in ('results','live'):
+  v=service.page_view(section,{'week':w})
+  assert v['events']==[e for e in legacy['events'] if e['week']==w] and 'roster' not in v
+v=service.page_view('calendar',{'first':2,'last':3});assert v['calendar']==legacy['calendar']
+assert v['events']==[e for e in legacy['events'] if 2<=e['week']<=3]
+for filt in ('ALL','EDITORIAL','duo'):
+ rows=[n for n in service.scoped_news(s) if filt=='ALL' or (bool(n.get('title')) if filt=='EDITORIAL' else n['kind']==filt)]
+ v=service.page_view('news',{'filter':filt,'page':1});index=min(1,max(0,(len(rows)-1)//20))
+ assert v['newsEntries']==rows[index*20:index*20+20] and v['newsCount']==len(rows)
+ assert all(i in v['names'] for n in v['newsEntries'] for i in n.get('players',[]))
+eid=legacy['events'][0]['id'];pid=legacy['roster'][0]['id']
+for op,arg,reference in [('player',pid,service.detail(pid)),('event',eid,service.event(eid)),('replay',{'id':eid,'round':'決勝'},service.replay({'id':eid,'round':'決勝'}))]:
+ v=service.page_detail(op,arg);names=v.pop('_names');v.pop('_orgs')
+ assert v==reference
+ if op=='event':assert all(i in names for rows in v['rounds'].values() for row in rows for i in row['players'])
+ if op=='replay':assert all(i in names for row in v['rows'] for i in row['players'])
+# Scope check: overview and ranking must not inflate any archived week.
+original=service.ArchivedWeek.materialize
+seen=[]
+def counted(self):seen.append(self['week']);return original(self)
+service.ArchivedWeek.materialize=counted
+try:
+ service.page_view('overview');service.page_view('ranking');assert seen==[]
+ service.page_view('results',{'week':2});assert seen==[2],seen
+finally:service.ArchivedWeek.materialize=original
+# Read models cannot mutate the saved game. Restore with the new protocol.
+assert service.save_core()==core and [service.save_week(i) for i in range(s['week'])]==chunks
+service.discard_browser_state();service.restore_begin(core)
+for i,b in enumerate(chunks):service.restore_week(b,i<len(chunks)-1)
+assert service.restore_finish(browser='paged')==base
+assert service.summary(browser=True)==legacy
+def size(v):return len(json.dumps(v,ensure_ascii=False,separators=(',',':')).encode())
+print('PAGED_PAYLOAD_BENCHMARK',json.dumps(dict(players=base['rosterCount'],weeks=base['week'],previous_bytes=size(legacy),base_bytes=size(base),overview_bytes=size(overview),ranking_bytes=size(service.page_view('ranking')),results_bytes=size(service.page_view('results')),news_bytes=size(service.page_view('news')))))
+print('PAGED BROWSER EXACT SUMMARY RANKING CALENDAR NEWS DETAIL SAVE PASS')

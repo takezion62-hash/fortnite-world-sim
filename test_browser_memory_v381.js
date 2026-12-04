@@ -14,6 +14,6 @@ vm.runInContext("py=fakePy;initPromise=Promise.resolve();initialized=true;autosa
  assert.equal(vm.runInContext('initialized',ctx),false);
  await vm.runInContext("handle({id:3,op:'advance_days',arg:1})",ctx);
  assert.deepEqual(trace,['advance','save','discard']);
- assert(html.includes("if(!local&&op==='advance_days'){render();status('保存済み · ブラウザ')}"));
+ assert(html.includes("if(!local&&op==='advance_days'){if(await render())status('保存済み · ブラウザ')}"));
  console.log('BROWSER SAVE BEFORE SUMMARY AND FAILURE LOCK PASS')
 })().catch(e=>{console.error(e);process.exitCode=1});
