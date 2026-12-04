@@ -325,23 +325,25 @@ def accepts(p,pay,members):
  if not yes:a['offers_rejected']+=1
  return yes
 def daily(s,w,d,ps,events,pending):
- workload=Counter();paid=Counter();observed=Counter()
+ workload=Counter();paid=Counter();user_id=career_mode.active_id(s)
  policy_active=w>=s.get('entry_policy_start_week',10**12)
  for ev in events:
   r=ev['region']
-  for team in ev['entrants']:
-   for i in team:workload[i]+=1
   qr={tuple(x['players']):x['rank'] for x in ev['qualifier']}
   finals={tuple(x['players']):x for x in ev['results']}
+  qlen=len(qr);qden=max(1,qlen-1);fden=max(1,len(finals)-1);regional=r in REGIONS;kind=ev['kind']
   for team in ev['entrants']:
    t=tuple(team);row=finals.get(t)
-   score=.55+.45*(1-(row['rank']-1)/max(1,len(finals)-1)) if row else .55*(1-(qr.get(t,len(qr))-1)/max(1,len(qr)-1)) if qr else .1
+   score=.55+.45*(1-(row['rank']-1)/fden) if row else .55*(1-(qr.get(t,qlen)-1)/qden) if qr else .1
    prize=row.get('prize_each',0) if row else 0
    for i in team:
-    paid[i]+=prize;observed[i]+=1
-    if policy_active:observe_family(ps[i]['career']['autonomy'],ev['kind'],score,prize)
-    if r not in REGIONS:continue
-    a=ps[i]['career']['autonomy'];m=a['regions'].setdefault(r,{'entries':0,'paid':0,'prize':0,'score':.5})
+    workload[i]+=1;paid[i]+=prize
+    if not policy_active and not regional:continue
+    a=ps[i]['career']['autonomy']
+    if policy_active:observe_family(a,kind,score,prize)
+    if not regional:continue
+    m=a['regions'].get(r)
+    if m is None:m={'entries':0,'paid':0,'prize':0,'score':.5};a['regions'][r]=m
     m['entries']+=1;m['paid']+=int(prize>0);m['prize']+=prize;m['score']=round(.8*m['score']+.2*score,4)
  for ev in pending:
   if ev['last_offset']==d:
@@ -349,9 +351,9 @@ def daily(s,w,d,ps,events,pending):
     for i in team:workload[i]+=1
  today=(date(2026,4,1)+timedelta(days=(w-1)*7+d)).isoformat()
  for i,p in ps.items():
-  if career_mode.retired(p,w) or (career_mode.controlled(s,p) and p.get('joined_week',1)>w):continue
+  if career_mode.retired(p,w) or (i==user_id and p.get('joined_week',1)>w):continue
   c=p['career'];a=c['autonomy'];before=a['energy'];load=workload[i];focus=a['focus'];gain=0
-  override=career_mode.daily_override(s,p,load) if career_mode.controlled(s,p) else None
+  override=career_mode.daily_override(s,p,load) if i==user_id else None
   k=specialty(p);rest_threshold=72 if k=='consistent' else 58 if k=='fighter' else 65
   if load:
    action='competition';reason=f'本日{load}大会・ラウンドに参加';energy=before-(4.5 if k=='consistent' else 5)*load+3
@@ -372,7 +374,7 @@ def daily(s,w,d,ps,events,pending):
   a['goal_progress']=p['total']-a['goal_baseline']
   a['history'].append({'date':today,'action':action,'reason':reason,'focus':focus if action=='training' else None,'gain':gain,'energy':a['energy'],'entries':load,'prize':paid[i]})
   if len(a['history'])>14:del a['history'][:-14]
-  c['rating_history'][-1]=round(sum(p['abilities'][k]*v for k,v in zip(SKILLS,(.29,.27,.23,.15,.06))),3)
+  skills=p['abilities'];c['rating_history'][-1]=round(sum((skills['fighting']*.29,skills['rotation']*.27,skills['endgame']*.23,skills['consistency']*.15,skills['adaptability']*.06)),3)
 def validate(s):
  for p in s['players']:
   a=p['career'].get('autonomy')

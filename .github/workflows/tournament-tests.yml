@@ -112,6 +112,10 @@ jobs:
         run: python3 test_career_difficulty_v53.py
       - name: Verify autonomous career decisions and migration
         run: python3 legacy_calendar_test.py test_autonomous.py
+      - name: Verify optimized career growth, matching and contracts against prior engine
+        run: |
+          git fetch --no-tags --depth=1 origin f180e667b2fff165be4555c4a3a96b0d9fbc4661
+          python3 test_career_performance_v536.py
       - name: Compare old Victory Cup rules and verify progressed save migration
         run: python3 legacy_calendar_test.py test_victory_migration.py
       - name: Verify tournament and replay profile links

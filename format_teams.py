@@ -80,7 +80,8 @@ def form_mixed(s,w,slot,size,ps,byhome,ratings,keep,changes):
    others=[r for r in REGIONS if pools[r] and r not in regions]
    options=others or [r for r in REGIONS if pools[r]]
    candidates=[i for r in options for i in pools[r][:16]]
-   chosen=max(candidates,key=lambda i:-abs(ratings[lead]-ratings[i])*.65+6*interests[i]+(3 if ps[i]['career']['role'] not in {ps[m]['career']['role'] for m in members} else 0)+rr.uniform(-3,3))
+   member_roles={ps[m]['career']['role'] for m in members};lead_rating=ratings[lead]
+   chosen=max(candidates,key=lambda i:-abs(lead_rating-ratings[i])*.65+6*interests[i]+(3 if ps[i]['career']['role'] not in member_roles else 0)+rr.uniform(-3,3))
    r=ps[chosen]['home'];pools[r].remove(chosen);members.append(chosen);regions.add(r)
   members.sort();spread=max(ratings[i] for i in members)-min(ratings[i] for i in members)
   chem=round(max(45,min(94,78-.45*spread+4*statistics.mean(ps[i]['abilities']['adaptability'] for i in members)/100+rr.gauss(0,3))),2)
@@ -111,8 +112,11 @@ def update(s,w,ps):
    if seen:
     avg=statistics.mean(seen);score=round(.75*score+.25*avg,4);entries+=len(seen)
     chem=round(max(35,min(99,.85*chem+.15*(62+33*avg))),2)
-   loyalty=statistics.mean(ps[i]['career']['loyalty'] for i in t)
-   split=entries>0 and w-since>=4 and rng.random()<min(.30,.025+max(0,.55-score)*.4+max(0,75-chem)*.003)*(1-.55*loyalty)
+   # Young/unplayed teams cannot split: skip the unused exact mean.
+   split=False
+   if entries>0 and w-since>=4:
+    loyalty=statistics.mean(ps[i]['career']['loyalty'] for i in t)
+    split=rng.random()<min(.30,.025+max(0,.55-score)*.4+max(0,75-chem)*.003)*(1-.55*loyalty)
    if (split or t in released) and not (slot=='reload_elite' and t in qualified):
     changes.append({'week':w,'slot':slot,'action':'split','members':members});continue
    keep.append([members,chem,since,score,entries]);used.update(t)
@@ -141,7 +145,8 @@ def update(s,w,ps):
      candidates=range(start,len(pool))
      if lead==user_id:
       candidates=sorted(range(len(pool)),key=lambda j:(abs(ratings[lead]-ratings[pool[j]]),pool[j]))[:16]
-     chosen=max(candidates,key=lambda j:-abs(ratings[lead]-ratings[pool[j]])*.65+(4 if ps[pool[j]]['career']['role'] not in {ps[i]['career']['role'] for i in members} else 0)-(18 if any(ps[i].get('duo_id')==pool[j] for i in members) else 0)+rng.uniform(-8,8))
+     member_roles={ps[i]['career']['role'] for i in members};partners={ps[i].get('duo_id') for i in members};lead_rating=ratings[lead]
+     chosen=max(candidates,key=lambda j:-abs(lead_rating-ratings[pool[j]])*.65+(4 if ps[pool[j]]['career']['role'] not in member_roles else 0)-(18 if pool[j] in partners else 0)+rng.uniform(-8,8))
      members.append(pool.pop(chosen))
     members.sort();spread=max(ratings[i] for i in members)-min(ratings[i] for i in members)
     chem=round(max(45,min(98,83-.45*spread+3*(len({ps[i]['career']['role'] for i in members})>1)+rng.gauss(0,4))),2)
