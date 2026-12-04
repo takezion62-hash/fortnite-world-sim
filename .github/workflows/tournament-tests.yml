@@ -123,7 +123,9 @@ jobs:
       - name: Compare old Victory Cup rules and verify progressed save migration
         run: python3 legacy_calendar_test.py test_victory_migration.py
       - name: Verify tournament and replay profile links
-        run: node test_profile_links.js
+        run: |
+          node test_profile_links.js
+          node test_event_table_v544.js
       - name: Verify match commentary
         run: node test_commentary.js
       - name: Verify next-match tactics without spoilers

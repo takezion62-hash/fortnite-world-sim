@@ -18,7 +18,7 @@ vm.createContext(sandbox);vm.runInContext(script.slice(start,end),sandbox);
  assert.equal(JSON.stringify(requested),JSON.stringify([['profile_section',{id:'B',section:'base',cursor:null}]]));assert(elements.eventProfileDetail.innerHTML.includes('data-profile-part="history"'));assert.equal(paused,1);assert.equal(stopped,0);
  assert(elements.eventProfileDetail.innerHTML.includes('同名 &lt;A&gt;'));assert.equal(elements.detail.innerHTML,'unchanged tournament ranking');
  elements.eventProfileModal.open=false;close();assert.equal(elements.eventProfileDetail.innerHTML,'');await sandbox.openEventPlayer('B');assert.equal(requested.length,1);sandbox.invalidateProfiles();await sandbox.openEventPlayer('B');assert.equal(requested.length,2);
- assert(script.includes('playerLinks(r.players)'));
+ assert(script.includes('playerLinks(r.players,lookup)'));
  assert(script.includes('playerLinks(x.players)'));
  console.log('PROFILE LINKS PASS: solo/duo/trio/squad, escaped names, stable IDs, preserved ranking/replay');
 })().catch(e=>{console.error(e);process.exitCode=1});

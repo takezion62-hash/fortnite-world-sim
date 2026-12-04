@@ -669,6 +669,66 @@ def event(id):
   if e['id']==id:
    return dict(id=id,kind=e['kind'],region=e['region'],format=e['format'],pool=0,in_progress=True,sessions=event_dates(state['week'],e['kind'],state['division_v12_start']),rounds=dated_rounds(e['kind'],dict(e['rounds'])))
  raise ValueError('大会が見つかりません')
+def event_table(arg):
+ # Keep the old full event API intact. Read only one event and one selected
+ # round. Derived daily rankings still sort the entire selected round before
+ # pagination so global ranks and tie breakers are identical.
+ eid=arg['id'];raw=None;pending=False
+ for w in event_weeks(eid):
+  for e in w['events']:
+   if e['id']==eid:raw=e;week=w['week'];break
+  if raw is not None:break
+ if raw is None:
+  raw=next((e for e in state.get('daily_pending',[]) if e['id']==eid),None)
+  pending=True;week=state['week']
+ if raw is None:raise ValueError('大会が見つかりません')
+ k=raw['kind'];rounds={};segments={}
+ if pending:
+  rounds.update(raw['rounds'])
+  meta=dict(id=eid,kind=k,region=raw['region'],format=raw['format'],pool=0,in_progress=True)
+ else:
+  rounds['決勝']=raw['results']
+  if raw['qualifier']:rounds['予選']=raw['qualifier']
+  if 'stages' in raw:
+   st=raw['stages']
+   for heat in st['heats']:rounds['Heat '+str(heat['heat'])]=heat['results']
+   rounds['LCQ予選']=st['lcq'];rounds['Last Chance']=st['lcl']
+  meta=dict(id=eid,kind=k,region=raw['region'],format=raw['format'],pool=raw['pool'],in_progress=False)
+ # Match dated_rounds() exactly, including pending rounds and legacy saves.
+ if pending or raw.get('completed_offset') is not None:
+  if k=='major':
+   q='予選' if not pending else 'Play-In 累計'
+   if rounds.get(q):
+    for i in (1,2):segments['Play-In Day '+str(i)]=(q,1+(i-1)*11,i*11)
+   if not pending and raw['results']:
+    for i in (1,2):segments['決勝 Day '+str(i)]=('決勝',1+(i-1)*6,i*6)
+  elif k.startswith('division'):
+   q=('予選' if k=='division1' else '決勝') if not pending else '予選 累計'
+   if not rounds.get(q) and '予選 累計' in rounds:q='予選 累計'
+   if rounds.get(q) and len(rounds[q][0]['matches'])==22:
+    for i in (1,2):segments['Day '+str(i)]=(q,1+(i-1)*11,i*11)
+  elif k=='world' and not pending and raw['results']:
+   for i in (1,2):segments['決勝 Day '+str(i)]=('決勝',1+(i-1)*6,i*6)
+ labels=list(dict.fromkeys([*rounds,*segments]))
+ selected=arg.get('round')
+ if selected is None:
+  stage=arg.get('stage') or ''
+  preferred={'予選 Day 1':'Day 1','予選 Day 2':'Day 2','Heats':'Heat 1'}.get(stage,'LCQ予選' if 'LCQ' in stage else stage)
+  selected=preferred if preferred in labels else '予選 累計' if '予選 累計' in labels and '予選' in stage else labels[0]
+ if selected not in labels:raise ValueError('このラウンドはまだ開催されていません')
+ if selected in segments:
+  source,first,last=segments[selected];rows=day_rows(rounds[source],first,last)
+ else:rows=rounds[selected]
+ total=len(rows);query=str(arg.get('query') or '').strip().lower()[:200]
+ if query:
+  names={p['id']:p['name'].lower() for p in state['players']}
+  rows=[r for r in rows if any(query in names.get(i,'') or query in i.lower() for i in r['players'])]
+ count=len(rows);page=max(0,min(int(arg.get('page',0)),max(0,(count-1)//50)))
+ visible=[{k:v for k,v in r.items() if k!='matches'} for r in rows[page*50:page*50+50]]
+ final=rounds.get('決勝',[])
+ return dict(meta,sessions=event_dates(week,k,state['division_v12_start']),round_labels=labels,round=selected,
+  page=page,count=count,total=total,rows=visible,names=names_for(i for r in visible for i in r['players']),
+  finalists=len(final),paid_players=sum(len(r['players']) for r in final if r.get('prize_each',0)>0))
 def replay_race_rules(raw,round_name,segments,pending,team_count):
  # Rule metadata only: never derive a cutoff from the unrevealed final ranks or payouts.
  k=raw['kind'];r=raw['region'];n={'solo':1,'duo':2,'trio':3,'squad':4}[raw['format']]
@@ -802,6 +862,7 @@ def dispatch(op,arg=None):
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)
+ if op=='event_table':return event_table(arg)
  if op=='profile_section':return profile_section(arg)
  if op=='player':return detail(arg)
  if op=='event':return event(arg)
