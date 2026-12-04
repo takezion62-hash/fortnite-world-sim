@@ -206,7 +206,7 @@ def load(data,browser=False):
  global state
  s=json.loads(data) if isinstance(data,str) else data
  assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
- return summary(browser=browser)
+ return page_view('base') if browser=='paged' else summary(browser=browser)
 def initial(browser=False):return load(Path('initial.json').read_text(encoding='utf-8'),browser=browser)
 def json_archive_default(value):
  if isinstance(value,ArchivedWeek):return value.materialize()
@@ -352,7 +352,7 @@ def restore_raw():
 def clear_restoring():
  global restoring
  restoring=None
-def recover_candidate(s,commit=False):
+def recover_candidate(s,commit=False,browser=False):
  # Only rebuild derived player aggregates after the full event ledger passes validation.
  # Never invent missing matches, repair a broken event, or overwrite a save automatically.
  assert s['version']=='0.5'
@@ -361,10 +361,10 @@ def recover_candidate(s,commit=False):
  daily_engine.validate(s)
  autonomous.validate(s)
  engine.validate(s)
- if commit:return load(s)
+ if commit:return load(s,browser=browser)
  return dict(report=report['repair'],week=s['week'],event_count=report['events'],day_offset=s.get('day_offset',0))
-def restore_recovery(commit=False):
- try:return recover_candidate(restoring,commit)
+def restore_recovery(commit=False,browser=False):
+ try:return recover_candidate(restoring,commit,browser)
  finally:clear_restoring()
 
 def player(p):
@@ -475,6 +475,106 @@ def summary(browser=False):
  tactic_totals=collections.Counter()
  for p in ps:tactic_totals.update(p['career'].get('match_tactics',{}))
  return dict(calendar=calendar_rules(s),mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],career_mode=career_mode.summary(s,r),career_difficulties=career_mode.difficulty_options(),career_specialty_focus=career_mode.FOCUS,specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),current_date=current,last_completed_date=(date.fromisoformat(current)-timedelta(days=1)).isoformat() if s['week'] else None,completed_week=completed,day_offset=d,victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,events=events,news=s['news'][-700:],editorial=s.get('editorial',[]),newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),orgs=s['organizations'],eventCount=sum(event_count(w) for w in s['weeks']))
+
+# Page-scoped browser read model. The legacy summary and save formats remain intact.
+def names_for(ids):
+ wanted=set(ids)
+ return {p['id']:p['name'] for p in state['players'] if p['id'] in wanted}
+
+def page_base():
+ s=state;d=s.get('day_offset',0);completed=s['week']-int(d>0)
+ current=week_date(s['week'] if d else s['week']+1,d)
+ return dict(paged=True,rosterCount=len(s['players']),week=s['week'],season=s['season'],week_in_season=s['week_in_season'],current_date=current,completed_week=completed,day_offset=d,eventCount=sum(event_count(w) for w in s['weeks']))
+
+def scoped_events(first,last):
+ s=state;names={p['id']:p['name'] for p in s['players']};events=[]
+ for i in range(max(1,first),min(last,s['week'])+1):
+  w=s['weeks'][i-1]
+  for e in w['events']:
+   events.append(dict(week=i,sessions=event_dates(i,e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=e['pool'],entrants=len(e['entrants']),finalists=len(e['results']),qualifier_cap=e.get('qualifier_cap'),paid_players=sum(len(x['players']) for x in e['results'] if x['prize_each']>0),winner=[names[j] for j in e['results'][0]['players']],prize=e['results'][0]['prize_each']))
+  # The loop only retains the compact rows for each selected week.
+ if first<=s['week']<=last:
+  for e in s.get('daily_pending',[]):
+   events.append(dict(week=s['week'],sessions=event_dates(s['week'],e['kind'],s['division_v12_start']),id=e['id'],kind=e['kind'],region=e['region'],pool=0,entrants=len(e['entrants']),finalists=0,paid_players=0,winner=[],prize=0,in_progress=True,last_offset=e['last_offset']))
+ return events
+
+def scoped_news(s):
+ rows=[dict(n,newsDate=week_date(n['week']),seq=i) for i,n in enumerate(s['news'][-700:])]
+ rows.extend(dict(n,newsDate=n['date'],seq=10000+i) for i,n in enumerate(s.get('editorial',[])))
+ return sorted(rows,key=lambda n:(n['newsDate'],n['seq']),reverse=True)
+
+def page_overview():
+ # Weekly prize totals are derived from the validated player ledger.
+ # No historical event decompression or whole-roster transfer is needed.
+ s=state;ps=s['players'];r=[browser_player(p) for p in sorted(ps,key=lambda p:(-p['total'],p['id']))[:10]]
+ region={k:0 for k in REGIONS};types=collections.Counter();tactic_totals=collections.Counter()
+ pools=[0]*s['week']
+ for p in ps:
+  region[p['home']]+=p['total'];types.update(p['by_event']);tactic_totals.update(p['career'].get('match_tactics',{}))
+  for i,v in enumerate(p['weekly']):pools[i]+=v
+ weeks=[];old=0
+ for i,pool in enumerate(pools,1):
+  old+=pool;weeks.append(dict(week=i,start_date=week_date(i),end_date=week_date(i,6),pool=pool,total=old))
+ rows=scoped_news(s)
+ recent=[n for n in rows if n.get('title')][:4]+[n for n in rows if not n.get('title')][:3]
+ return dict(mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,newsEntries=recent,newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),names=names_for(i for n in recent for i in n.get('players',[])))
+
+def page_view(section,options=None):
+ options=options or {};s=state;ps=s['players'];base=page_base()
+ if section=='base':return base
+ if section=='overview':return dict(base,**page_overview(),orgs=s['organizations'])
+ if section=='ranking':
+  region=options.get('region','ALL');query=str(options.get('query','')).lower();sort=options.get('sort','total')
+  if sort not in ('total','overseas','last','rating','lan'):raise ValueError('invalid ranking sort')
+  def value(p):
+   if sort=='last':return p['weekly'][-1] if p['weekly'] else 0
+   if sort=='rating':return round(ai.rating(p),2)
+   return p[sort]
+  matches=sorted((p for p in ps if (region=='ALL' or p['home']==region) and query in p['name'].lower()),key=lambda p:(-value(p),p['id']))
+  count=len(matches);page=max(0,min(int(options.get('page',0)),max(0,(count-1)//50)))
+  return dict(base,roster=[browser_player(p) for p in matches[page*50:page*50+50]],rankingCount=count,rankingPage=page,orgs=s['organizations'])
+ if section=='career':
+  own=career_mode.active_id(s)
+  roster=[{'id':p['id'],'rating':round(ai.rating(p),2) if p['id']==own else 0} for p in sorted(ps,key=lambda p:(-p['total'],p['id']))] if own else []
+  c=career_mode.summary(s,roster)
+  return dict(base,career_mode=c,career_difficulties=career_mode.difficulty_options(),career_specialty_focus=career_mode.FOCUS,orgs=s['organizations'],names=names_for([c['duo']] if c and c['duo'] else []))
+ if section in ('results','live','calendar'):
+  if section=='calendar':
+   first=max(1,int(options.get('first',s['week'] or 1)));last=max(first,min(first+6,int(options.get('last',first))))
+   return dict(base,calendar=calendar_rules(s),events=scoped_events(first,last))
+  weeks=[dict(week=i,start_date=week_date(i),end_date=week_date(i,6)) for i in range(1,s['week']+1)]
+  week=max(0,min(s['week'],int(options.get('week') or s['week'])))
+  return dict(base,weeks=weeks,events=scoped_events(week,week))
+ if section=='news':
+  kind=options.get('filter','ALL')
+  rows=[n for n in scoped_news(s) if kind=='ALL' or (bool(n.get('title')) if kind=='EDITORIAL' else n['kind']==kind)]
+  count=len(rows);page=max(0,min(int(options.get('page',0)),max(0,(count-1)//20)));rows=rows[page*20:page*20+20]
+  return dict(base,newsEntries=rows,newsCount=count,newsPage=page,orgs=s['organizations'],names=names_for(i for n in rows for i in n.get('players',[])))
+ if section=='teams':
+  return dict(base,orgs=s['organizations'],roster=[browser_player(p) for p in sorted((p for p in ps if p['career']['org']),key=lambda p:(-p['total'],p['id']))])
+ if section=='save':return base
+ raise ValueError('unknown page')
+
+def page_detail(op,arg):
+ if op=='player':
+  result=detail(arg);ids={result.get('duo')}
+  for team in result.get('format_teams',[]):ids.update(m['id'] for m in team['members'])
+ elif op=='event':
+  result=event(arg);ids={i for rows in result['rounds'].values() for row in rows for i in row['players']}
+ elif op=='replay':
+  result=replay(arg);ids={i for row in result['rows'] for i in row['players']}
+ else:raise ValueError('unknown detail')
+ result['_names']=names_for(ids);result['_orgs']=state['organizations'] if op=='player' else {}
+ return result
+
+def page_dispatch(req):
+ op=req['op'];arg=req.get('arg')
+ if op=='page':return page_view(arg['section'],arg.get('options'))
+ if op in ('player','event','replay'):return page_detail(op,arg)
+ if op=='reset':return initial(browser='paged')
+ if op=='import':return load(arg,browser='paged')
+ return browser_view(dispatch(op,arg))
+
 # Browser overview requires only the fields used by ranking, teams and name lookup.
 # Detailed player endpoint, Python API and exported saves retain all fields.
 BROWSER_PLAYER_FIELDS=('id','name','home','total','overseas','lan','last','rating','org','salary')
