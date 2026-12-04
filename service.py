@@ -593,6 +593,40 @@ def detail(id):
    if len(hist)>=200:break
   if len(hist)>=200:break
  return dict(**player(p),retire_week=p.get('retire_week'),retired=career_mode.retired(p,state['week']),career_difficulty=p.get('career_difficulty'),career=p['career'],abilities=p['abilities'],by_event=p['by_event'],by_region=p['by_region'],history=list(reversed(hist)),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'),format_team_changes=[x for x in state.get('format_team_changes',[]) if id in x['members']])
+def profile_section(arg):
+ # Only history may expand an ArchivedWeek. All other sections use player state.
+ pid=arg['id'];section=arg.get('section','base')
+ p=next(p for p in state['players'] if p['id']==pid);c=p['career']
+ if section=='base':
+  result={k:v for k,v in player(p).items() if k!='weekly'}
+  result.update(retire_week=p.get('retire_week'),retired=career_mode.retired(p,state['week']),abilities=p['abilities'],
+   career={k:c[k] for k in ('fatigue','morale')},duo_name=names_for([p['duo_id']]).get(p['duo_id']),
+   org_name=state['organizations'].get(c['org'],{}).get('name'))
+  return result
+ if section=='graphs':return dict(weekly=p['weekly'],rating_history=c['rating_history'],joined_week=p.get('joined_week',1))
+ if section=='teams':return dict(duo=p['duo_id'],duo_name=names_for([p['duo_id']]).get(p['duo_id']),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'))
+ if section=='ai':return dict(autonomy=c.get('autonomy'),sim_platform=c.get('sim_platform'))
+ if section=='tactics':return dict(match_tactics=c.get('match_tactics',{}))
+ if section=='prizes':return dict(by_event=p['by_event'],by_region=p['by_region'],overseas=p['overseas'],lan=p['lan'])
+ if section!='history':raise ValueError('unknown profile section')
+ # Cursor points to the next event, not to an offset requiring a rescan.
+ # Keep at most one week's expanded records in memory; retain the old 200 limit.
+ cursor=arg.get('cursor')
+ wi,offset,count=(len(state['weeks'])-1,0,0) if cursor is None else cursor
+ if not all(type(x) is int for x in (wi,offset,count)) or not -1<=wi<len(state['weeks']) or offset<0 or not 0<=count<=200:raise ValueError('invalid history cursor')
+ rows=[]
+ while wi>=0 and len(rows)<50 and count<200:
+  w=state['weeks'][wi];events=w['events']
+  while offset<len(events) and len(rows)<50 and count<200:
+   e=events[-1-offset];offset+=1
+   match=next((x for x in e['results'] if pid in x['players']),None)
+   if match:rows.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=match['rank'],prize=match['prize_each'],vr=match['vr'],kills=match['kills'],points=match['points']))
+   elif any(pid in team for team in e['entrants']):rows.append(dict(week=w['week'],kind=e['kind'],region=e['region'],rank=None,prize=0,vr=0,kills=0,points=0))
+   else:continue
+   count+=1
+  if offset>=len(events):wi-=1;offset=0
+  del events
+ return dict(rows=rows,cursor=[wi,offset,count] if wi>=0 and count<200 else None)
 def day_rows(rs,first,last):
  out=[]
  for x in rs:
@@ -768,6 +802,7 @@ def dispatch(op,arg=None):
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)
+ if op=='profile_section':return profile_section(arg)
  if op=='player':return detail(arg)
  if op=='event':return event(arg)
  if op=='replay':return replay(arg)
