@@ -173,7 +173,9 @@ jobs:
       - name: Verify independent format teams and migration
         run: python3 test_format_teams_v37.py
       - name: Test daily stages and payout timing
-        run: python3 legacy_calendar_test.py test_daily_engine.py
+        run: |
+          python3 legacy_calendar_test.py test_daily_engine.py
+          python3 test_division_relegation_v550.py
       - name: Verify platform cups and concurrent tournament choices
         run: python3 legacy_calendar_test.py test_platform_cups.py
       - name: Verify decision policy and migration

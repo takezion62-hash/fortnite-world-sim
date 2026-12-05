@@ -9,7 +9,9 @@ def previous(name):
  return module
 old=previous('autonomous');old_tactics=previous('tactics')
 service.initial()
-s=service.state;ps={p['id']:p for p in s['players']}
+s=service.state;s['division_relegation_start_week']=10**12
+import division_v12;division_v12.prepare_relegation(s)
+ps={p['id']:p for p in s['players']}
 # Profile comparison includes all real-roster solos and representative teams.
 ids=list(ps)
 for i in ids:assert tactics.profile((i,),ps)==old_tactics.profile((i,),ps)

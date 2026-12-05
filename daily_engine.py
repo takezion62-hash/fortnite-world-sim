@@ -281,6 +281,7 @@ def advance(s,days,previous=None,archive_week=None):
      record('world','LAN',ts_of(x),[],f,e.world);pending.remove(x)
   if w>=s.get('extra_start_week',10**12):
    if sw in e.DIV_WEEKS:
+    relegation=dv.relegation_active(s,w)
     if d==3:
      assigned=assign(duos,ps,rng,.15,unlimited=unlimited,autonomous_mode=autonomous_mode,picker=picker,kind='division');fatigue=Counter()
      for r in e.ORDER:
@@ -289,32 +290,45 @@ def advance(s,days,previous=None,archive_week=None):
       for level,ts in groups.items():
        if not ts:continue
        kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
-       start('division'+str(level),r,ts,{'Day 1':sim(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue,target=50 if level==1 else dv.PROMOTION.get(level,50))},level=level,division_rules=2)
+       start('division'+str(level),r,ts,{'Day 1':sim(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue,target=50 if level==1 else dv.PROMOTION.get(level,50))},level=level,division_rules=3 if relegation else 2)
        for t in ts:
         for i in t:fatigue[i]+=1
     if d==4:
      fatigue=Counter()
-     for x in [y for y in pending if y['kind'].startswith('division')]:
+     division_pending=[y for y in pending if y['kind'].startswith('division')]
+     held={x['region'] for x in division_pending if x['division_rules']==3}
+     entered={r:set() for r in held}
+     for x in division_pending:
+      if x['region'] in entered:entered[x['region']].update(i for t in x['entrants'] for i in t)
       r=x['region'];level=x['level'];ts=ts_of(x);kp=2 if level==1 else 0 if level==dv.bottom(r) else 1
       first=x['rounds']['Day 1'];second=sim(ts,ps,r,rng,11,50,e.FN,kp,fatigue=fatigue,target=50 if level==1 else dv.PROMOTION.get(level,50))
       promote={tuple(y['players']) for rows in (first,second) for y in rows[:dv.PROMOTION.get(level,0)]}
       q=combine(first,second)
+      movements=dv.apply_movements(q,ps,r,level,w,promote) if x['division_rules']==3 else None
       if level==1:
        x['rounds']={'予選 累計':q};x['last_offset']=d
+       if movements is not None:x['division_movements']=movements
       else:
-       for y in q:
+       for y in q if movements is None else ():
         new=level-1 if tuple(y['players']) in promote else level
         y.update(division_before=level,division_after=new)
         for i in y['players']:ps[i]['regional_divisions'][r]=min(ps[i]['regional_divisions'][r],new)
-       record(x['kind'],r,ts,[],q,[],division_rules=2,division_movements={'promoted':len(promote),'relegated':0});pending.remove(x)
+       record(x['kind'],r,ts,[],q,[],division_rules=x['division_rules'],division_movements=movements if movements is not None else {'promoted':len(promote),'relegated':0});pending.remove(x)
       for t in ts:
        for i in t:fatigue[i]+=1
+     if held:dv.apply_absences(ps,w,entered,held,career_mode.eligible)
      for p in ps.values():p['division']=p['regional_divisions'][p['home']]
     if d==5:
      fatigue=Counter()
      for x in active('division1'):
       r=x['region'];q=x['rounds']['予選 累計'];finalists=rows_teams(q[:50]);f=sim(finalists,ps,r,rng,6,50,e.FN,4,fatigue=fatigue)
-      record('division1',r,ts_of(x),q,f,dv.PRIZES[r],division_rules=2);pending.remove(x)
+      meta={'division_rules':x['division_rules']}
+      if x['division_rules']==3:
+       by_team={tuple(row['players']):row for row in q[:50]}
+       for row in f:
+        row.update({k:by_team[tuple(row['players'])][k] for k in ('division_before','division_after','division_players')})
+       meta['division_movements']=x['division_movements']
+      record('division1',r,ts_of(x),q,f,dv.PRIZES[r],**meta);pending.remove(x)
       if unlimited:
        for team in finalists:
         for i in team:fatigue[i]+=1

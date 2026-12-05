@@ -76,7 +76,7 @@ def set_plan(s,arg):
  plan=validate_plan(arg);s['career_mode']['plan']=plan
 def entry_decision(s,p,kind,dest,prob,reason):
  # Home Division and already-entered/locked rounds remain existing obligations.
- if not controlled(s,p) or (kind=='division' and dest==p['home']):return prob,reason,False
+ if not controlled(s,p) or (kind=='division' and dest==p['home'] and s['week']<s.get('division_relegation_start_week',10**12)):return prob,reason,False
  plan=config(s)['plan'];mode=plan['mode']
  if mode in ('training','rest'):return 0.,'user_plan',True
  if mode=='auto':return prob,reason,False
