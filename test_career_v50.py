@@ -14,9 +14,9 @@ plan={'mode':'training','focus':'fighting','target':'ALL','region':'HOME'}
 service.career_command('career_plan',plan)
 service.advance_days(5);p=service.state['players'][-1]
 assert p['events_played']==0 and p['career']['autonomy']['days']==0
-# Registration veto and regional preference; home Division remains obligatory.
+# Registration veto and regional preference; new game rule permits home Division absence.
 assert cm.entry_decision(service.state,p,'cash','ASIA',.5,'opportunity')==(0.,'user_plan',True)
-assert cm.entry_decision(service.state,p,'division','ASIA',1.,'division_priority')==(1.,'division_priority',False)
+assert cm.entry_decision(service.state,p,'division','ASIA',1.,'division_priority')==(0.,'user_plan',True)
 service.advance_days_browser(1);s=service.state;p=s['players'][-1];assert p['career']['autonomy']['history'][-1]['action']=='training'
 assert p['career']['autonomy']['history'][-1]['focus']=='fighting' and p['career']['autonomy']['history'][-1]['gain']>0
 assert all(cm.PLAYER_ID not in t for e in s['weeks'][-1]['events'] for t in e['entrants'])
