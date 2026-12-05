@@ -424,7 +424,7 @@ def validate(s,previous=None,repair_aggregates=False,progress=None):
  # retains the full ledger so it can report and repair all differences.
  stream_weekly=previous is None and not repair_aggregates
  if stream_weekly:
-  for i,p in ps.items():assert len(p['weekly'])==s['week'], 'Invalid weekly length: '+i
+  for i,p in ps.items():assert len(p['weekly'])==s['week'], 'Player aggregate mismatch: '+i+' / Invalid weekly length'
  for j,w in enumerate(s['weeks'][start:],start):
   if progress:progress(j+1,s['week'])
   assert w['week']==j+1, 'Week sequence mismatch'
@@ -497,7 +497,7 @@ def validate(s,previous=None,repair_aggregates=False,progress=None):
     assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0
     level=int(kind[-1]);assert all(x['division_before']==level and 1<=x['division_after']<=3 and abs(x['division_after']-level)<=1 for x in e['results'])
   if stream_weekly:
-   for i,p in ps.items():assert p['weekly'][j]==wt[i,j+1], 'Historical weekly mismatch: '+i+' / W'+str(j+1)
+   for i,p in ps.items():assert p['weekly'][j]==wt[i,j+1], 'Player aggregate mismatch: '+i+' / Historical weekly mismatch: W'+str(j+1)
    wt.clear()
   # Drop the last decoded event before expanding the next archived week.
   e=None
