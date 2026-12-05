@@ -148,6 +148,7 @@ jobs:
         run: |
           python3 test_paged_view_v540.py
           node test_paged_view_v540.js
+          python3 test_period_ranking_v551.py
       - name: Verify dense-index simulation exactness and benchmark against previous version
         run: |
           git fetch --no-tags --depth=1 origin ffef55e7c19339fafc1ccf9c1398789d4a30ae8d

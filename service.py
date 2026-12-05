@@ -204,7 +204,8 @@ def apply_real_org_names(s):
  return s
 
 def load(data,browser=False):
- global state
+ global state,_period_cache
+ _period_cache=None
  s=json.loads(data) if isinstance(data,str) else data
  assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
  return page_view('base') if browser=='paged' else summary(browser=browser)
@@ -522,6 +523,55 @@ def page_overview():
  recent=[n for n in rows if n.get('title')][:4]+[n for n in rows if not n.get('title')][:3]
  return dict(mixed_team_counts=format_teams.mixed_summary(s),mixed_teams_start_week=s['mixed_teams_start_week'],specialty_counts=dict(collections.Counter(autonomous.specialty(p) for p in ps if 'specialty' in p['career']['autonomy'])),specialty_start_week=s['specialty_start_week'],match_tactics=dict(tactic_totals),autonomy_goals=dict(collections.Counter(p['career']['autonomy']['goal'] for p in ps)),autonomy_actions=dict(collections.Counter(p['career']['autonomy']['history'][-1]['action'] for p in ps if p['career']['autonomy']['history'])),travel=travel_summary(s),team_cash_earners=sum(any(p['by_event'].get(k,0)>0 for k in engine.TEAM_CASH) for p in ps),victory_earners=sum(any(p['by_event'].get(k,0)>0 for k in (*engine.VICTORY_LOBBIES,*(k for k,v in engine.MORE_CUPS.items() if v[4]),*(k for k,v in engine.PLATFORM_CUPS.items() if v[4]))) for p in ps),roster=r,total=sum(p['total'] for p in ps),overseas=sum(p['overseas'] for p in ps),earners=sum(p['total']>0 for p in ps),region=region,types=dict(types),weeks=weeks,newsEntries=recent,newsCounts=dict(collections.Counter(n['kind'] for n in s['news'])),names=names_for(i for n in recent for i in n.get('players',[])))
 
+# Bounded read-only ledger: at most one season (12 weeks), no raw rows retained.
+_period_cache=None
+def period_ledger(first,last):
+ global _period_cache
+ key=(first,last,state['week'],state.get('day_offset',0),len(state['players']))
+ if _period_cache is not None and _period_cache[0] is state and _period_cache[1]==key:return _period_cache[2]
+ homes={p['id']:p['home'] for p in state['players']}
+ weeks={}
+ for i in range(first,last+1):
+  totals=collections.Counter();away=collections.Counter();lan=collections.Counter()
+  for event in state['weeks'][i-1]['events']:
+   r=event['region']
+   for row in event['results']:
+    prize=row['prize_each']
+    if not prize:continue
+    for pid in row['players']:
+     totals[pid]+=prize
+     if r=='LAN':lan[pid]+=prize
+     elif r in REGIONS and homes[pid]!=r:away[pid]+=prize
+  weeks[i]=(totals,away,lan)
+ _period_cache=(state,key,weeks)
+ return weeks
+
+def period_ranking(arg):
+ s=state;mode=arg.get('mode','week');metric=arg.get('metric','overseas')
+ if mode not in ('week','season') or metric not in ('total','overseas','lan'):raise ValueError('invalid period ranking')
+ max_period=s['week'] if mode=='week' else (s['week']+11)//12
+ period=max(1,min(max(1,max_period),int(arg.get('period') or max_period or 1)))
+ first=period if mode=='week' else (period-1)*12+1
+ last=min(s['week'],first+(11 if mode=='season' else 0))
+ weeks=period_ledger(first,last)
+ totals=[collections.Counter() for _ in range(3)]
+ for counters in weeks.values():
+  for total,counter in zip(totals,counters):total.update(counter)
+ home=arg.get('home','ALL');q=str(arg.get('query') or '').strip().lower()[:200]
+ players=[p for p in s['players'] if p.get('joined_week',1)<=max(1,last) and (home=='ALL' or p['home']==home) and (q in p['name'].lower() or q in p['id'].lower())]
+ ids={p['id'] for p in players}
+ sort_index=('total','overseas','lan').index(metric)
+ players.sort(key=lambda p:(-totals[sort_index][p['id']],p['id']))
+ count=len(players);page=max(0,min(int(arg.get('page',0)),max(0,(count-1)//50)))
+ rows=[dict(id=p['id'],name=p['name'],home=p['home'],total=totals[0][p['id']],overseas=totals[1][p['id']],lan=totals[2][p['id']]) for p in players[page*50:page*50+50]]
+ trend=[dict(week=i,date=week_date(i),total=sum(v for pid,v in cs[0].items() if pid in ids),overseas=sum(v for pid,v in cs[1].items() if pid in ids),lan=sum(v for pid,v in cs[2].items() if pid in ids)) for i,cs in weeks.items()]
+ return dict(mode=mode,metric=metric,period=period,max_period=max_period,first=first,last=last,page=page,count=count,rows=rows,trend=trend,partial=bool(s.get('day_offset') and last==s['week']),sums={k:sum(x[k] for x in trend) for k in ('total','overseas','lan')})
+
+def profile_away_weeks(pid,season=None):
+ maximum=max(1,(state['week']+11)//12);season=max(1,min(maximum,int(season or maximum)))
+ first=(season-1)*12+1;last=min(state['week'],season*12)
+ return dict(season=season,max_season=maximum,rows=[dict(week=i,date=week_date(i),total=cs[0][pid],overseas=cs[1][pid],lan=cs[2][pid]) for i,cs in period_ledger(first,last).items()],partial=bool(state.get('day_offset') and last==state['week']))
+
 def page_view(section,options=None):
  options=options or {};s=state;ps=s['players'];base=page_base()
  if section=='base':return base
@@ -606,6 +656,7 @@ def profile_section(arg):
    career={k:c[k] for k in ('fatigue','morale')},duo_name=names_for([p['duo_id']]).get(p['duo_id']),
    org_name=state['organizations'].get(c['org'],{}).get('name'))
   return result
+ if section=='away_weeks':return profile_away_weeks(pid,arg.get('cursor'))
  if section=='graphs':return dict(weekly=p['weekly'],rating_history=c['rating_history'],joined_week=p.get('joined_week',1))
  if section=='teams':return dict(duo=p['duo_id'],duo_name=names_for([p['duo_id']]).get(p['duo_id']),format_teams=format_teams.detail(state,p),format_teams_start_week=state.get('format_teams_start_week'))
  if section=='ai':return dict(autonomy=c.get('autonomy'),sim_platform=c.get('sim_platform'))
@@ -824,7 +875,8 @@ def replay(arg):
  return dict(id=event_id,kind=k,region=raw['region'],round=round_name,matches=max((m[0] for x in compact for m in x['matches']),default=0),first_match=first,knockout=round_name.startswith('Heat ') or round_name=='Last Chance',race_rules=replay_race_rules(raw,round_name,segments,pending,len(compact)),rows=compact)
 
 def advance_days(n):
- global state
+ global state,_period_cache
+ _period_cache=None
  assert isinstance(n,int) and 1<=n<=84
  # Copy mutable state only. Completed event records are never changed by daily_engine.
  candidate=copy.deepcopy({k:v for k,v in state.items() if k!='weeks'})
@@ -834,9 +886,12 @@ def advance_days(n):
   candidate['weeks'][-1]=dict(last,events=list(last['events']))
  daily_engine.advance(candidate,n,previous=state);state=candidate;return summary()
 def discard_browser_state():
- global state
+ global state,_period_cache
+ _period_cache=None
  state=None;_week_summary_cache.clear();gc.collect()
 def advance_days_browser(n):
+ global _period_cache
+ _period_cache=None
  # Browser transaction boundary is the verified IndexedDB generation, not a second giant RAM copy.
  # Keep only the aggregate audit baseline; on any failure discard the uncommitted state.
  assert isinstance(n,int) and 1<=n<=84 and state is not None
@@ -857,6 +912,8 @@ def advance(n):
  assert isinstance(n,int) and 1<=n<=12
  return advance_days(n*7)
 def career_command(op,arg,browser=False):
+ global _period_cache
+ _period_cache=None
  if op=='career_create':career_mode.create(state,arg)
  elif op=='career_plan':career_mode.set_plan(state,arg)
  elif op=='career_delete':career_mode.retire(state,arg)
@@ -868,6 +925,7 @@ def dispatch(op,arg=None):
  if op=='state':return summary()
  if op=='advance':return advance(arg)
  if op=='advance_days':return advance_days(arg)
+ if op=='period_ranking':return period_ranking(arg)
  if op=='event_table':return event_table(arg)
  if op=='profile_section':return profile_section(arg)
  if op=='player':return detail(arg)
