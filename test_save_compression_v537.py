@@ -37,6 +37,19 @@ for i,w in enumerate(s['weeks']):
  del value
 del w,s
 expected=service.summary(browser=True)
+# A versioned UI field was introduced in v5.5.0. The pinned service predates
+# it, so compare its exact historical schema, not the new UI's extra key.
+# All common fields (including payouts, roster, calendar and events) must
+# still match; the new field is independently checked against the save.
+saved_core=service.unpack(new_blobs[0])
+assert expected['calendar']['division_relegation_start_week']==saved_core['division_relegation_start_week']
+expected_old=dict(expected,calendar=dict(expected['calendar']))
+del expected_old['calendar']['division_relegation_start_week']
+del saved_core
+def check_old_state():
+ assert old.unpack(old.save_core())==service.unpack(new_blobs[0])
+ for i,blob in enumerate(new_blobs[1:]):
+  assert old.unpack(old.save_week(i))==service.unpack(blob)
 eid=expected['events'][0]['id'];replay=service.replay({'id':eid,'round':'決勝'});event=service.event(eid)
 service.discard_browser_state();gc.collect()
 def restore(module,blobs):
@@ -45,7 +58,7 @@ def restore(module,blobs):
  return module.restore_finish(browser=True)
 def clear(module):
  module.discard_browser_state();gc.collect()
-old_view,t0=elapsed(restore,old,old_blobs);assert old_view==expected;clear(old)
+old_view,t0=elapsed(restore,old,old_blobs);assert old_view==expected_old;check_old_state();clear(old)
 new_view,t1=elapsed(restore,service,new_blobs);assert new_view==expected
 assert service.event(eid)==event and service.replay({'id':eid,'round':'決勝'})==replay
 # Verify exact persisted logical state after restoration and continuation from both formats.
@@ -60,7 +73,8 @@ assert service.unpack(service.save_core())==service.unpack(continued_core)
 for i,b in enumerate(continued_weeks):assert service.unpack(service.save_week(i))==service.unpack(b)
 clear(service)
 # Reverse compatibility: old release reads new blobs, retaining replay data.
-assert restore(old,new_blobs)==expected
+assert restore(old,new_blobs)==expected_old
+check_old_state()
 assert old.event(eid)==event and old.replay({'id':eid,'round':'決勝'})==replay
 clear(old)
 # V19 and V20 backup decode supports mixed compression levels in the same manifest.

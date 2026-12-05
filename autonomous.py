@@ -247,6 +247,10 @@ def make_registration(s,w,d,ps):
   veto=False
   if user_id in t:
    idx=t.index(user_id);prob,reason,veto=career_mode.entry_decision(s,ps[t[idx]],kind,dest,*scored[idx]);scored[idx]=(prob,reason)
+  # New game-only relegation rule makes home attendance a choice when exhausted.
+  # Keep legacy probabilities and random draw ordering unchanged before activation.
+  if kind=='division' and w>=s.get('division_relegation_start_week',10**12):
+   scored=[(min(prob,.82) if ps[i]['home']==dest and ps[i]['career']['autonomy']['energy']<35 and reason!='user_plan' else prob,'fatigue' if ps[i]['home']==dest and ps[i]['career']['autonomy']['energy']<35 and reason!='user_plan' else reason) for i,(prob,reason) in zip(t,scored)]
   # Partners agree on one entry; conservative blend prevents an exhausted teammate being ignored.
   if len(scored)==1:
    # Keep the exact blend arithmetic and RNG draw, but avoid a temporary list.
