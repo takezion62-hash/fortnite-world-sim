@@ -398,7 +398,7 @@ def advance(s,weeks):
 TEAM_CASH={'cash_duos':(2,50,25,(1,4,7,10)),'cash_trios':(3,33,20,(2,5,8,11)),'cash_squads':(4,25,15,(3,6,9,12))}
 TEAM_CASH_PRIZES={kind:{r:[max(50,cash[r][min(i,len(cash[r])-1)]//2) for i in range(paid)] for r in R} for kind,(_,_,paid,_) in TEAM_CASH.items()}
 
-def validate(s,previous=None,repair_aggregates=False):
+def validate(s,previous=None,repair_aggregates=False,progress=None):
  assert not repair_aggregates or previous is None
  differences=Counter();changed_players=0;old_total=0;old_appear=0
  ps={p['id']:p for p in s['players']};assert len(ps)==len(s['players'])==s['roster_size'] and s['week']==len(s['weeks']);tot=Counter();away=Counter();lan=Counter();wt=Counter();vr=Counter();wins=Counter();appear=Counter();bykind=defaultdict(Counter);byregion=defaultdict(Counter);eventids=set()
@@ -419,7 +419,14 @@ def validate(s,previous=None,repair_aggregates=False):
    skip=len(previous['weeks'][-1]['events']);previous_ids={x['id'] for x in previous['weeks'][-1]['events']}
    assert all(a is b for a,b in zip(s['weeks'][start]['events'][:skip],previous['weeks'][-1]['events']))
   assert all(a is b for a,b in zip(s['weeks'][:start],previous['weeks'][:start]))
+ # Full read-only audits compare each week's totals immediately rather than retaining
+ # a Counter keyed by every player/week for the entire history. Recovery still
+ # retains the full ledger so it can report and repair all differences.
+ stream_weekly=previous is None and not repair_aggregates
+ if stream_weekly:
+  for i,p in ps.items():assert len(p['weekly'])==s['week'], 'Player aggregate mismatch: '+i+' / Invalid weekly length'
  for j,w in enumerate(s['weeks'][start:],start):
+  if progress:progress(j+1,s['week'])
   assert w['week']==j+1, 'Week sequence mismatch'
   for e in w['events'][skip if j==start else 0:]:
    if previous is not None:
@@ -489,11 +496,17 @@ def validate(s,previous=None,repair_aggregates=False):
    elif kind.startswith('division'):
     assert not e['qualifier'] and len(e['results'])==len(ent) and payout==0
     level=int(kind[-1]);assert all(x['division_before']==level and 1<=x['division_after']<=3 and abs(x['division_after']-level)<=1 for x in e['results'])
+  if stream_weekly:
+   for i,p in ps.items():assert p['weekly'][j]==wt[i,j+1], 'Player aggregate mismatch: '+i+' / Historical weekly mismatch: W'+str(j+1)
+   wt.clear()
+  # Drop the last decoded event before expanding the next archived week.
+  e=None
+ if progress:progress(s['week'],s['week'])
  for i,p in ps.items():
   assert p['duo_id'] is None or (ps[p['duo_id']]['duo_id']==i and ps[p['duo_id']]['home']==p['home']), 'Invalid duo: '+i
   expected=dict(total=tot[i],overseas=away[i],lan=lan[i],vr=vr[i],wins=wins[i],events_played=appear[i],by_event=dict(bykind[i]),by_region=dict(byregion[i]))
   if previous is None:
-   expected['weekly']=[wt[i,w] for w in range(1,s['week']+1)]
+   if repair_aggregates:expected['weekly']=[wt[i,w] for w in range(1,s['week']+1)]
   else:
    assert len(p['weekly'])==s['week'], 'Invalid weekly length: '+i
    assert not prefix_weeks or p['weekly'][:prefix_weeks]==previous_players[i]['weekly'][:prefix_weeks], 'Historical weekly mismatch: '+i
