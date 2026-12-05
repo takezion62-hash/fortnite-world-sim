@@ -2,7 +2,7 @@
 import runpy,sys,service
 original_initial=service.initial
 original_load=service.load
-def legacy_calendar(data,browser=False):
+def legacy_calendar(data,browser=False,**kwargs):
  import json
  s=json.loads(data) if isinstance(data,str) else data
  s.setdefault('weekly_cups_start_week',10**12)
@@ -13,7 +13,7 @@ def legacy_calendar(data,browser=False):
  s.setdefault('specialty_start_week',10**12)
  s.setdefault('prize_boost_start_week',10**12)
  s.setdefault('division_relegation_start_week',10**12)
- return original_load(s,browser=browser)
+ return original_load(s,browser=browser,**kwargs)
 service.load=legacy_calendar
 def legacy_summary(s):
  s['calendar']['schedule']=s['calendar']['legacy_schedule']

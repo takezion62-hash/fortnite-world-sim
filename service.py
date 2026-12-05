@@ -339,7 +339,9 @@ def restore_week(blob,archived=False):
  restoring['weeks'].append(ArchivedWeek(blob) if archived else unpack(blob))
 def restore_finish(browser=False,progress=None):
  global restoring
- try:return load(restoring,browser=browser,progress=progress)
+ try:
+  if progress is None:return load(restoring,browser=browser)
+  return load(restoring,browser=browser,progress=progress)
  finally:restoring=None
 
 def decode_recovery_archive(archive):
