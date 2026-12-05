@@ -307,8 +307,15 @@ function markLoaded(snapshot,forceRewrite=false){
 async function restore(progress,selected=null){
  const snapshot=await readSnapshot(progress,selected);const {meta,legacy}=snapshot;let result;
  progress('保存内容と大会記録を照合中…');
- if(meta)result=py.runPython(pagedView?"json.dumps(service.restore_finish(browser='paged'),ensure_ascii=False)":'json.dumps(service.restore_finish(browser=True),ensure_ascii=False)');
- else if(legacy){input(legacy);try{result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged'),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True),ensure_ascii=False)')}finally{py.globals.delete?.('save_blob')}}
+ if(meta||legacy){
+  // Python runs synchronously inside this worker. Calling the JS callback from
+  // each audited week sends genuine progress to the independent main-thread watchdog.
+  py.globals.set('restore_progress',progress);
+  try{
+   if(meta)result=py.runPython(pagedView?"json.dumps(service.restore_finish(browser='paged',progress=restore_progress),ensure_ascii=False)":'json.dumps(service.restore_finish(browser=True,progress=restore_progress),ensure_ascii=False)');
+   else{input(legacy);result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged',progress=restore_progress),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True,progress=restore_progress),ensure_ascii=False)')}
+  }finally{py.globals.delete?.('restore_progress');py.globals.delete?.('save_blob')}
+ }
  else {await ensureInitial();result=py.runPython(pagedView?"json.dumps(service.initial(browser='paged'),ensure_ascii=False)":'json.dumps(service.initial(browser=True),ensure_ascii=False)');}
  const parsed=JSON.parse(result);markLoaded(snapshot,Boolean(selected));return parsed
 }

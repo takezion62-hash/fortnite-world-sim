@@ -98,6 +98,7 @@ jobs:
           python3 test_save_compression_v537.py
           git fetch --no-tags --depth=1 origin 7cf0dfc4ead29dfde520fef0b7da516591bbe2ff
           python3 test_startup_save_v545.py
+          python3 test_startup_audit_v552.py
       - name: Verify near-100-player finals and unchanged Victory/Unreal rules
         run: python3 test_final100_v38.py
   suite_2:

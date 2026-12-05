@@ -203,11 +203,22 @@ def apply_real_org_names(s):
  s['rules']['organization_labels']='Real esports organization names used in fictional regional recruitment slots; historical participation does not imply current Fortnite operations, affiliation, endorsement, or actual salary. Existing organization IDs and contracts preserved; historical display names relabeled.'
  return s
 
-def load(data,browser=False):
+def load(data,browser=False,progress=None):
  global state,_period_cache
  _period_cache=None
  s=json.loads(data) if isinstance(data,str) else data
- assert s['version']=='0.5';engine.validate(s);ai.validate_careers(s);s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s);engine.validate(s);ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
+ assert s['version']=='0.5'
+ def audit(stage):
+  if progress is None:return engine.validate(s)
+  progress(stage+'：照合開始')
+  return engine.validate(s,progress=lambda i,n:progress(stage+'：W'+str(i)+' / '+str(n)+'週'))
+ audit('保存内容の検証 1/2');ai.validate_careers(s)
+ if progress:progress('選手・大会ルールの移行中…')
+ s=expand_roster(s);s=apply_real_org_names(s);s=expand_orgs(s);s=engine.prepare_extra(s);s=engine.dv.prepare(s,engine.rating);s=engine.prepare_victory(s);s=daily_engine.prepare(s)
+ audit('保存内容の検証 2/2')
+ if progress:progress('選手・キャリア情報を検証中…')
+ ai.validate_careers(s);daily_engine.validate(s);autonomous.validate(s);career_mode.validate(s);state=s;_week_summary_cache.clear()
+ if progress:progress('表示データを準備中…')
  return page_view('base') if browser=='paged' else summary(browser=browser)
 def initial(browser=False):return load(Path('initial.json').read_text(encoding='utf-8'),browser=browser)
 def json_archive_default(value):
@@ -326,9 +337,9 @@ def restore_begin(blob):
  restoring=unpack(blob);restoring['weeks']=[]
 def restore_week(blob,archived=False):
  restoring['weeks'].append(ArchivedWeek(blob) if archived else unpack(blob))
-def restore_finish(browser=False):
+def restore_finish(browser=False,progress=None):
  global restoring
- try:return load(restoring,browser=browser)
+ try:return load(restoring,browser=browser,progress=progress)
  finally:restoring=None
 
 def decode_recovery_archive(archive):

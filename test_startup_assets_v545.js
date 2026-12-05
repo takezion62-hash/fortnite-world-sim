@@ -1,13 +1,13 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const source=fs.readFileSync('worker.js','utf8'),fetched=[],written=[],codes=[],messages=[];
 let failInitial=false;
-const ctx={URL,Uint8Array,JSON,Promise,console,Error,self:{location:{href:'https://example.test/worker.js'},postMessage:m=>messages.push(m)},importScripts(){},fetch:async url=>{let f=url.pathname.split('/').pop();fetched.push(f);return {ok:!(f==='initial.json'&&failInitial),arrayBuffer:async()=>new Uint8Array([123,125]).buffer}},loadPyodide:async()=>({FS:{writeFile:(f,bytes)=>{assert(bytes instanceof Uint8Array);written.push(f)}},runPython:code=>{codes.push(code);return code.includes('json.dumps')?'{"paged":true}':undefined}})};
+const ctx={URL,Uint8Array,JSON,Promise,console,Error,self:{location:{href:'https://example.test/worker.js'},postMessage:m=>messages.push(m)},importScripts(){},fetch:async url=>{let f=url.pathname.split('/').pop();fetched.push(f);return {ok:!(f==='initial.json'&&failInitial),arrayBuffer:async()=>new Uint8Array([123,125]).buffer}},loadPyodide:async()=>({FS:{writeFile:(f,bytes)=>{assert(bytes instanceof Uint8Array);written.push(f)}},globals:{set:(k,v)=>{ctx[k]=v},delete:k=>{delete ctx[k]}},runPython:code=>{codes.push(code);if(code.includes('progress=restore_progress'))ctx.restore_progress('audit W100 / 100');return code.includes('json.dumps')?'{"paged":true}':undefined}})};
 vm.createContext(ctx);vm.runInContext(source,ctx);
 (async()=>{
  await vm.runInContext('init()',ctx);
  assert(fetched.includes('roster_expansion_07.json')&&!fetched.includes('initial.json'));
  vm.runInContext("readSnapshot=async()=>({meta:{version:20},manifest:null,head:null,legacy:null});markLoaded=()=>{}",ctx);
- await vm.runInContext('restore(()=>{})',ctx);assert(!fetched.includes('initial.json'));
+ const progress=[];ctx.progress=v=>progress.push(v);await vm.runInContext('restore(progress)',ctx);assert(!fetched.includes('initial.json'));assert(progress.includes('audit W100 / 100'));assert(!('restore_progress' in ctx));
  vm.runInContext("readSnapshot=async()=>({meta:null,manifest:null,head:null,legacy:null})",ctx);
  failInitial=true;await assert.rejects(vm.runInContext('restore(()=>{})',ctx),/Missing initial.json/);
  failInitial=false;await vm.runInContext('restore(()=>{})',ctx);await vm.runInContext('restore(()=>{})',ctx);
