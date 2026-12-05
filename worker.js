@@ -295,7 +295,13 @@ async function readSnapshot(progress=()=>{},selected=null){
    }
   });
   return out;
- }catch(e){try{py.globals.delete?.('save_blob');py.runPython('service.clear_restoring()')}catch(_){};throw e}
+ }catch(e){
+  // A previous per-blob finally may already have deleted save_blob. Missing
+  // temporary bindings must never prevent clearing a failed partial restore.
+  try{py.globals.delete?.('save_blob')}catch(_){}
+  try{py.runPython('service.clear_restoring()')}catch(_){}
+  throw e
+ }
  finally{d.close()}
 }
 function markLoaded(snapshot,forceRewrite=false){
@@ -313,8 +319,12 @@ async function restore(progress,selected=null){
   py.globals.set('restore_progress',progress);
   try{
    if(meta)result=py.runPython(pagedView?"json.dumps(service.restore_finish(browser='paged',progress=restore_progress),ensure_ascii=False)":'json.dumps(service.restore_finish(browser=True,progress=restore_progress),ensure_ascii=False)');
-   else{input(legacy);result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged',progress=restore_progress),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True,progress=restore_progress),ensure_ascii=False)')}
-  }finally{py.globals.delete?.('restore_progress');py.globals.delete?.('save_blob')}
+   else{
+    input(legacy);
+    try{result=py.runPython(pagedView?"json.dumps(service.load(save_blob,browser='paged',progress=restore_progress),ensure_ascii=False)":'json.dumps(service.load(save_blob,browser=True,progress=restore_progress),ensure_ascii=False)')}
+    finally{py.globals.delete?.('save_blob')}
+   }
+  }finally{py.globals.delete?.('restore_progress')}
  }
  else {await ensureInitial();result=py.runPython(pagedView?"json.dumps(service.initial(browser='paged'),ensure_ascii=False)":'json.dumps(service.initial(browser=True),ensure_ascii=False)');}
  const parsed=JSON.parse(result);markLoaded(snapshot,Boolean(selected));return parsed
